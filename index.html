@@ -939,7 +939,7 @@
     outline: none;
   }
 
-  /* ==================== MODÜL 3: TABU (SADE MOBİL ODAK) ==================== */
+  /* ==================== MODÜL 3: TABU (SADE MOBİL ODAK + HAZIRIM EKRANI) ==================== */
   .tabu-mobile-wrap {
     max-width: 460px;
     margin: 0 auto;
@@ -980,6 +980,58 @@
   .tabu-score-chip.active-team {
     border-color: var(--accent);
     box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+
+  .tabu-ready-card {
+    background: linear-gradient(155deg, rgba(30, 44, 84, 0.94), rgba(13, 21, 40, 0.98));
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    border-radius: 24px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .tabu-ready-tag {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .tabu-ready-title {
+    font-size: clamp(1.5rem, 5.8vw, 2.05rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .tabu-ready-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    max-width: 340px;
+  }
+  .tabu-ready-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 2px 0 6px;
+  }
+  .tabu-ready-pill {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #e2e8f0;
   }
 
   .tabu-card {
@@ -1654,7 +1706,7 @@
     </div>
   </section>
 
-  <!-- ==================== MODÜL 3: TABU (ODAKLI MOBİL EKRAN) ==================== -->
+  <!-- ==================== MODÜL 3: TABU (ODAKLI MOBİL EKRAN + HAZIRIM KARTI) ==================== -->
   <section id="tabuGameScreen" class="hidden">
     <div class="tabu-mobile-wrap">
       <div class="tabu-top-bar">
@@ -1667,31 +1719,49 @@
 
       <div class="tabu-score-strip" id="tabuScoreStrip"></div>
 
-      <div class="tabu-pause-banner hidden" id="tabuPauseBanner">
-        ⏸️ Oyun Duraklatıldı
-      </div>
-
-      <div class="tabu-card tabu-lvl-a1" id="tabuActiveCard">
-        <div class="tabu-card-head">
-          <span id="tabuCardLevel">A1 • NOUN</span>
-          <span id="tabuCardPts">+1 / -1 PTS</span>
+      <!-- HAZIR MISIN? ARA EKRANI -->
+      <div class="tabu-ready-card" id="tabuReadyScreen">
+        <span class="tabu-ready-tag" id="tabuReadyBadge">SIRA DEVİR</span>
+        <div class="tabu-ready-title" id="tabuReadyTitle">Team A - Hazır mısın?</div>
+        <p class="tabu-ready-sub" id="tabuReadyDesc">Telefonu anlatıcıya ver. Hazır olduğunda butona bas ve süre başlasın.</p>
+        <div class="tabu-ready-meta">
+          <span class="tabu-ready-pill" id="tabuReadyRoundPill">Tur 1/3</span>
+          <span class="tabu-ready-pill" id="tabuReadyDurationPill">90 sn</span>
+          <span class="tabu-ready-pill">3 Pas Hakkı</span>
         </div>
-        <div class="tabu-card-body">
-          <div class="tabu-target-word" id="tabuTargetWord">WORD</div>
-          <div class="tabu-forbidden-label">Yasaklı Kelimeler</div>
-          <ul class="tabu-forbidden-list" id="tabuForbiddenList"></ul>
+        <button type="button" class="primary-btn" style="width:100%;padding:15px 20px;font-size:1.05rem;" onclick="confirmTabuReady()">
+          🚀 Hazırım, Başla!
+        </button>
+      </div>
+
+      <!-- AKTİF OYUN GÖRÜNÜMÜ -->
+      <div id="tabuActivePlayArea" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="tabu-pause-banner hidden" id="tabuPauseBanner">
+          ⏸️ Oyun Duraklatıldı
         </div>
-      </div>
 
-      <div class="tabu-main-actions">
-        <button type="button" class="act-btn tabu-btn-correct" id="btnTabuCorrect" onclick="handleTabuAction('correct')">✓ DOĞRU (+1)</button>
-        <button type="button" class="act-btn tabu-btn-taboo" id="btnTabuTaboo" onclick="handleTabuAction('taboo')">🚫 TABU (-1)</button>
-        <button type="button" class="act-btn tabu-btn-pass" id="btnTabuPass" onclick="handleTabuAction('pass')">↻ PAS (0)</button>
-      </div>
+        <div class="tabu-card tabu-lvl-a1" id="tabuActiveCard">
+          <div class="tabu-card-head">
+            <span id="tabuCardLevel">A1 • NOUN</span>
+            <span id="tabuCardPts">+1 / -1 PTS</span>
+          </div>
+          <div class="tabu-card-body">
+            <div class="tabu-target-word" id="tabuTargetWord">WORD</div>
+            <div class="tabu-forbidden-label">Yasaklı Kelimeler</div>
+            <ul class="tabu-forbidden-list" id="tabuForbiddenList"></ul>
+          </div>
+        </div>
 
-      <div class="tabu-sub-actions">
-        <button type="button" class="tabu-small-btn" id="btnTabuPause" onclick="toggleTabuPause()">⏸️ Duraklat</button>
-        <button type="button" class="tabu-small-btn" onclick="finishTabuGame()">🏁 Bitir</button>
+        <div class="tabu-main-actions">
+          <button type="button" class="act-btn tabu-btn-correct" id="btnTabuCorrect" onclick="handleTabuAction('correct')">✓ DOĞRU (+1)</button>
+          <button type="button" class="act-btn tabu-btn-taboo" id="btnTabuTaboo" onclick="handleTabuAction('taboo')">🚫 TABU (-1)</button>
+          <button type="button" class="act-btn tabu-btn-pass" id="btnTabuPass" onclick="handleTabuAction('pass')">↻ PAS (0)</button>
+        </div>
+
+        <div class="tabu-sub-actions">
+          <button type="button" class="tabu-small-btn" id="btnTabuPause" onclick="toggleTabuPause()">⏸️ Duraklat</button>
+          <button type="button" class="tabu-small-btn" onclick="finishTabuGame()">🏁 Bitir</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1971,6 +2041,7 @@ const state = {
   tabuTurnPassesUsed: 0,
   tabuRemainingTime: 90,
   tabuPaused: false,
+  tabuWaitingReady: false,
   tabuActive: false,
   tabuInterval: null,
   tabuCardPool: [],
@@ -2199,7 +2270,6 @@ function updateTopbarForScreen(screenId) {
   const isInSetup = screenId === 'setupScreen';
   const isTabu = state.activeModule === 'taboo';
 
-  // Oyun başladığında detaylar dişli ikonunda toplanır; ana menüde sadece Skor görünür
   document.getElementById('btnTopLeaderboard').classList.toggle('hidden', !isInSetup || isTabu);
   document.getElementById('btnTopHome').classList.toggle('hidden', isInSetup);
   document.getElementById('btnTopGear').classList.toggle('hidden', isInSetup);
@@ -3522,14 +3592,47 @@ function startTabuGame() {
   state.tabuTurnPassesUsed = 0;
   state.tabuRemainingTime = state.tabuDurationSec;
   state.tabuPaused = false;
+  state.tabuWaitingReady = true;
   state.tabuActive = true;
   state.tabuPlayedCards = [];
   state.tabuCardPool = buildTabuCardPool();
 
   showScreen('tabuGameScreen');
   drawNextTabuCard();
+  enterTabuReadyState(true);
   renderTabuHud();
   startTabuTimer();
+}
+
+function enterTabuReadyState(isInitialStart = false) {
+  state.tabuWaitingReady = true;
+  state.tabuPaused = false;
+
+  const holderName = state.tabuPlayMode === 'team'
+    ? (state.tabuActiveTeam === 'A' ? state.tabuTeamA : state.tabuTeamB)
+    : state.tabuSoloName;
+
+  const subInfo = state.tabuSubRounds > 0 ? ` • Ara ${state.tabuCurrentSubRound}/${state.tabuSubRounds}` : '';
+  document.getElementById('tabuReadyBadge').textContent = isInitialStart ? 'OYUN BAŞLANGICI' : 'SIRA DEVİR';
+  document.getElementById('tabuReadyTitle').textContent = `${holderName} - Hazır mısın?`;
+  document.getElementById('tabuReadyDesc').textContent = state.tabuPlayMode === 'team'
+    ? `Sıra ${holderName} takımında! Kartları görmek ve süreyi başlatmak için butona bas.`
+    : `Yeni tur başlıyor! Kartları görmek ve süreyi başlatmak için butona bas.`;
+  document.getElementById('tabuReadyRoundPill').textContent = `Tur ${state.tabuCurrentRound}/${state.tabuTotalRounds}${subInfo}`;
+  document.getElementById('tabuReadyDurationPill').textContent = `${state.tabuDurationSec} sn`;
+
+  document.getElementById('tabuReadyScreen').classList.remove('hidden');
+  document.getElementById('tabuActivePlayArea').classList.add('hidden');
+}
+
+function confirmTabuReady() {
+  if (!state.tabuActive || !state.tabuWaitingReady) return;
+  playSfx('check');
+  state.tabuWaitingReady = false;
+  state.tabuRemainingTime = state.tabuDurationSec;
+  document.getElementById('tabuReadyScreen').classList.add('hidden');
+  document.getElementById('tabuActivePlayArea').classList.remove('hidden');
+  renderTabuHud();
 }
 
 function drawNextTabuCard() {
@@ -3568,9 +3671,9 @@ function renderTabuHud() {
 
   const leftPass = Math.max(0, 3 - state.tabuTurnPassesUsed);
   document.getElementById('tabuPassLeftLabel').textContent = `Pas Hakkı: ${leftPass} / 3`;
-  document.getElementById('btnTabuPass').disabled = leftPass <= 0 || state.tabuPaused;
-  document.getElementById('btnTabuCorrect').disabled = state.tabuPaused;
-  document.getElementById('btnTabuTaboo').disabled = state.tabuPaused;
+  document.getElementById('btnTabuPass').disabled = leftPass <= 0 || state.tabuPaused || state.tabuWaitingReady;
+  document.getElementById('btnTabuCorrect').disabled = state.tabuPaused || state.tabuWaitingReady;
+  document.getElementById('btnTabuTaboo').disabled = state.tabuPaused || state.tabuWaitingReady;
 
   const strip = document.getElementById('tabuScoreStrip');
   if (state.tabuPlayMode === 'team') {
@@ -3600,7 +3703,7 @@ function startTabuTimer() {
   clearInterval(state.tabuInterval);
   renderTabuTimer();
   state.tabuInterval = setInterval(() => {
-    if (!state.tabuActive || state.tabuPaused) return;
+    if (!state.tabuActive || state.tabuPaused || state.tabuWaitingReady) return;
     state.tabuRemainingTime--;
     renderTabuTimer();
     if (state.tabuRemainingTime <= 0) handleTabuTurnTimeUp();
@@ -3613,12 +3716,12 @@ function renderTabuTimer() {
   const s = String(sec % 60).padStart(2, '0');
   const el = document.getElementById('tabuTimerDisplay');
   el.textContent = `${m}:${s}`;
-  el.classList.toggle('danger', sec <= 15 && !state.tabuPaused);
-  el.classList.toggle('paused', state.tabuPaused);
+  el.classList.toggle('danger', sec <= 15 && !state.tabuPaused && !state.tabuWaitingReady);
+  el.classList.toggle('paused', state.tabuPaused || state.tabuWaitingReady);
 }
 
 function toggleTabuPause() {
-  if (!state.tabuActive) return;
+  if (!state.tabuActive || state.tabuWaitingReady) return;
   state.tabuPaused = !state.tabuPaused;
   document.getElementById('tabuPauseBanner').classList.toggle('hidden', !state.tabuPaused);
   document.getElementById('btnTabuPause').textContent = state.tabuPaused ? '▶ Devam Et' : '⏸️ Duraklat';
@@ -3626,7 +3729,7 @@ function toggleTabuPause() {
 }
 
 function handleTabuAction(type) {
-  if (!state.tabuActive || state.tabuPaused || !state.tabuCurrentCard) return;
+  if (!state.tabuActive || state.tabuPaused || state.tabuWaitingReady || !state.tabuCurrentCard) return;
 
   if (type === 'pass') {
     if (state.tabuTurnPassesUsed >= 3) return;
@@ -3684,7 +3787,6 @@ function recordPlayedTabuCard(card, outcome) {
 }
 
 function handleTabuTurnTimeUp() {
-  clearInterval(state.tabuInterval);
   playSfx('stop');
 
   const stepsPerRound = state.tabuPlayMode === 'team'
@@ -3717,13 +3819,14 @@ function handleTabuTurnTimeUp() {
   document.getElementById('btnTabuPause').textContent = '⏸️ Duraklat';
 
   drawNextTabuCard();
+  enterTabuReadyState(false);
   renderTabuHud();
-  startTabuTimer();
 }
 
 function finishTabuGame() {
   state.tabuActive = false;
   state.tabuPaused = false;
+  state.tabuWaitingReady = false;
   clearInterval(state.tabuInterval);
   playSfx('finish');
 
@@ -3935,6 +4038,7 @@ function goHome() {
   state.wgInGuessWindow = false;
   state.tabuActive = false;
   state.tabuPaused = false;
+  state.tabuWaitingReady = false;
   state.answerRevealed = false;
   state.passCancelledForCurrent = false;
   clearInterval(state.timerInterval);

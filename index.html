@@ -1504,17 +1504,33 @@ function renderWheel() {
   }
 }
 
+function normalizeQuestionPrompt(rawPrompt, fallbackDef, fallbackTr) {
+  let text = String(rawPrompt || '').trim();
+  if (!text) {
+    const cleanDef = String(fallbackDef || '').replace(/\.$/, '').trim();
+    if (cleanDef) {
+      const lower = cleanDef.charAt(0).toLowerCase() + cleanDef.slice(1);
+      return `Which word means ${lower}?`;
+    }
+    return `What is the English word for "${fallbackTr || ''}"?`;
+  }
+
+  // Seviye ve kelime türü tekrarını temizle ("Which A1 noun means..." -> "Which means...")
+  text = text.replace(
+    /\b(Which|What)\s+(A1|A2|B1|B2)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi,
+    '$1 '
+  );
+  text = text.replace(
+    /\b(Which|What)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi,
+    '$1 '
+  );
+  text = text.replace(/\s+/g, ' ').trim();
+  return text;
+}
+
 function getQuestionText(item) {
   const w = item.wordData;
-  if (w.questionPrompt && w.questionPrompt.trim()) {
-    return w.questionPrompt.trim();
-  }
-  const cleanDef = (w.definition || '').replace(/\.$/, '').trim();
-  if (cleanDef) {
-    const lower = cleanDef.charAt(0).toLowerCase() + cleanDef.slice(1);
-    return `Which word means ${lower}?`;
-  }
-  return `Find the English word for "${w.tr}".`;
+  return normalizeQuestionPrompt(w.questionPrompt, w.definition, w.tr);
 }
 
 function triggerCheckAnswer() {

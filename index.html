@@ -783,6 +783,287 @@
   }
   .guess-input-row input:focus { border-color: var(--accent); }
 
+  /* ==================== MODÜL 3: TABU MOBİL STİLLERİ ==================== */
+  .tabu-mobile-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 24px;
+  }
+  .tabu-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .tabu-turn-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tabu-turn-meta strong {
+    font-size: 0.92rem;
+    color: #fff;
+  }
+  .tabu-turn-meta span {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .tabu-score-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+  }
+  .tabu-score-chip {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+  .tabu-score-chip.active-team {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+  }
+
+  /* Sabit Tabu Kart Tasarımı (Oyun & Arşiv Ekranında Aynı Görünüm) */
+  .tabu-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+    border: 2px solid rgba(255,255,255,0.18);
+    user-select: none;
+  }
+  .tabu-card-head {
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 900;
+    font-size: 0.78rem;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+  }
+  .tabu-card-body {
+    padding: 16px 18px 20px;
+    background: #0f172a;
+  }
+  .tabu-target-word {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: .5px;
+    color: #fff;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 2px dashed rgba(255,255,255,0.16);
+    text-align: center;
+  }
+  .tabu-forbidden-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .tabu-forbidden-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tabu-forbidden-list li {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #f8fafc;
+  }
+
+  /* Seviye Kart Renkleri: A1 Sarı, A2 Yeşil, B1 Mavi, B2 Kırmızı */
+  .tabu-lvl-a1 .tabu-card-head {
+    background: #fef08a;
+    color: #422006;
+  }
+  .tabu-lvl-a1 { border-color: #eab308; }
+
+  .tabu-lvl-a2 .tabu-card-head {
+    background: #86efac;
+    color: #052e16;
+  }
+  .tabu-lvl-a2 { border-color: #22c55e; }
+
+  .tabu-lvl-b1 .tabu-card-head {
+    background: #60a5fa;
+    color: #082f49;
+  }
+  .tabu-lvl-b1 { border-color: #3b82f6; }
+
+  .tabu-lvl-b2 .tabu-card-head {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  .tabu-lvl-b2 { border-color: #ef4444; }
+
+  .tabu-main-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tabu-btn-correct {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    padding: 16px;
+    font-size: 1.08rem;
+  }
+  .tabu-btn-taboo {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    padding: 15px 10px;
+    font-size: 1rem;
+  }
+  .tabu-btn-pass {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: #111827;
+    padding: 15px 10px;
+    font-size: 1rem;
+  }
+  .tabu-sub-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tabu-small-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .tabu-pause-banner {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid var(--orange);
+    color: #fde68a;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  /* Dişli (⚙️) Ayarlar Modalı */
+  .gear-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 8, 16, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 80;
+  }
+  .gear-modal {
+    width: 100%;
+    max-width: 380px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+  }
+
+  /* Kazanan Vurgusu & Konfeti */
+  .winner-banner {
+    background: linear-gradient(135deg, rgba(34,197,94,0.22), rgba(56,189,248,0.2));
+    border: 2px solid var(--green);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin: 14px 0;
+  }
+  .winner-banner .winner-label {
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #86efac;
+  }
+  .winner-banner .winner-name {
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: 900;
+    color: #fff;
+    margin: 4px 0;
+  }
+  .winner-banner .winner-pts {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #4ade80;
+  }
+  .loser-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .collapsible-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .played-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .played-card-item {
+    position: relative;
+  }
+  .played-card-tag {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .confetti-piece {
+    position: fixed;
+    top: -16px;
+    width: 10px;
+    height: 14px;
+    z-index: 95;
+    pointer-events: none;
+    border-radius: 2px;
+    animation: confettiFall 2.8s linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(680deg); opacity: 0; }
+  }
+
   .end-card {
     max-width: 960px;
     margin: 10px auto;
@@ -827,16 +1108,20 @@
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="mainTopbar">
   <div class="brand">
     <span class="brand-badge" id="topModuleBadge">ARENA • MODÜL 1</span>
     <span id="topModuleTitle">Passaparola</span>
   </div>
-  <div class="topbar-actions">
+  <div class="topbar-actions" id="standardTopbarActions">
     <button class="pill-btn active" id="btnSoundToggle" onclick="toggleSoundEnabled()">🔊 Ses</button>
     <button class="pill-btn" id="btnViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
     <button class="pill-btn" id="btnViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
-    <button class="pill-btn" onclick="openLeaderboard('passaparola')">🏆 Skor</button>
+    <button class="pill-btn" id="btnTopLeaderboard" onclick="openLeaderboard('passaparola')">🏆 Skor</button>
+    <button class="pill-btn" onclick="goHome()">🏠 Menü</button>
+  </div>
+  <div class="topbar-actions hidden" id="tabuTopbarActions">
+    <button class="pill-btn" onclick="openGearModal()">⚙️ Ayarlar</button>
     <button class="pill-btn" onclick="goHome()">🏠 Menü</button>
   </div>
 </header>
@@ -866,16 +1151,18 @@
         </div>
         <strong style="color:var(--muted);font-size:.85rem;" id="statusMod2">Seçmek için tıkla</strong>
       </div>
-      <div class="game-card locked">
-        <span class="tag">YAKINDA • MODÜL 3</span>
+      <div class="game-card" id="cardMod3" onclick="selectModule('taboo')">
+        <span class="tag">AKTİF • MODÜL 3</span>
         <div>
           <h3>Tabu & Yasaklı Kelimeler</h3>
-          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">Synonyms ve yasaklı kelimelerle takım anlatım oyunu.</p>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">Takımlı veya bireysel mobil anlatım oyunu; yasaklı kelimelere dikkat!</p>
         </div>
+        <strong style="color:var(--muted);font-size:.85rem;" id="statusMod3">Seçmek için tıkla</strong>
       </div>
     </div>
 
-    <div class="setup-grid">
+    <!-- MODÜL 1 & 2 KURULUM EKRANI -->
+    <div id="mod12SetupGrid" class="setup-grid">
       <div class="card">
         <h3>1. Oyun Modu ve Oyuncu Bilgisi</h3>
         <div class="seg-group">
@@ -1017,6 +1304,103 @@
         <h3>4. İpucu Seçimi ve Sıralaması</h3>
         <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Soru üstte görünür; seçili ek ipuçları belirlediğin sırayla açılır.</p>
         <div class="hint-list" id="hintOrderList"></div>
+      </div>
+    </div>
+
+    <!-- MODÜL 3: TABU KURULUM EKRANI (MOBİL ODAKLI) -->
+    <div id="tabuSetupGrid" class="setup-grid hidden">
+      <div class="card">
+        <h3>1. Mod ve Takım / Oyuncu</h3>
+        <div class="seg-group">
+          <button class="seg-btn active" id="tabuModeTeam" onclick="setTabuPlayMode('team')">👥 Takımlı</button>
+          <button class="seg-btn" id="tabuModeSolo" onclick="setTabuPlayMode('solo')">🙋 Bireysel</button>
+        </div>
+
+        <div id="tabuTeamNamesBox">
+          <div class="field">
+            <label>1. Takım Adı</label>
+            <input class="input" id="inputTeamA" value="Team A" />
+          </div>
+          <div class="field">
+            <label>2. Takım Adı</label>
+            <input class="input" id="inputTeamB" value="Team B" />
+          </div>
+        </div>
+
+        <div id="tabuSoloNameBox" class="hidden">
+          <div class="field">
+            <label>Oyuncu Adı</label>
+            <input class="input" id="inputSoloPlayer" placeholder="Adını yaz..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Tur Süresi (Varsayılan 90 sn, En Fazla 300 sn)</h3>
+        <div class="dial-wrap">
+          <div class="dial-circle">
+            <svg width="156" height="156">
+              <circle cx="78" cy="78" r="66" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"></circle>
+              <circle id="tabuDialProgress" cx="78" cy="78" r="66" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="290"></circle>
+            </svg>
+            <div class="dial-value">
+              <strong id="tabuDialSecondsText">90</strong>
+              <span>saniye</span>
+            </div>
+          </div>
+          <div class="dial-controls">
+            <button class="dial-step" onclick="adjustTabuTimer(-15)">−15</button>
+            <button class="dial-step" onclick="adjustTabuTimer(-5)">−5</button>
+            <button class="dial-step" onclick="adjustTabuTimer(5)">+5</button>
+            <button class="dial-step" onclick="adjustTabuTimer(15)">+15</button>
+          </div>
+          <div class="chips" style="margin-top:6px;">
+            <button class="chip" onclick="setTabuTimerSeconds(60)">60 sn</button>
+            <button class="chip active" onclick="setTabuTimerSeconds(90)">90 sn</button>
+            <button class="chip" onclick="setTabuTimerSeconds(120)">120 sn</button>
+            <button class="chip" onclick="setTabuTimerSeconds(300)">300 sn</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Tur ve Ara Tur Ayarı</h3>
+        <div class="field">
+          <label>Toplam Tur Sayısı (3 – 10 Tur)</label>
+          <div class="dial-controls" style="justify-content:flex-start;gap:12px;">
+            <button class="dial-step" onclick="adjustTabuRounds(-1)">−</button>
+            <strong id="tabuRoundsValue" style="font-size:1.4rem;color:var(--accent);min-width:64px;text-align:center;">3 Tur</strong>
+            <button class="dial-step" onclick="adjustTabuRounds(1)">+</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label>Ara Tur Sayısı (0 – 5 Ara Tur)</label>
+          <div class="dial-controls" style="justify-content:flex-start;gap:12px;">
+            <button class="dial-step" onclick="adjustTabuSubRounds(-1)">−</button>
+            <strong id="tabuSubRoundsValue" style="font-size:1.4rem;color:var(--orange);min-width:84px;text-align:center;">1 Ara Tur</strong>
+            <button class="dial-step" onclick="adjustTabuSubRounds(1)">+</button>
+          </div>
+          <p style="font-size:.78rem;color:var(--muted);margin-top:6px;">Tur geçişlerinde pas hakkı yoktur; ara turlar tur akışı içinde ek mola/geçiş olarak uygulanır.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. CEFR Seviyesi & Yasaklı Kelime Kuralı</h3>
+        <div class="field">
+          <label>Seviye Seçin (Kart Rengi: A1 Sarı, A2 Yeşil, B1 Mavi, B2 Kırmızı)</label>
+          <div class="chips" id="tabuLevelChips">
+            <button class="chip active" data-tlvl="A1" onclick="toggleTabuLevel(this)">A1 (4 Yasak)</button>
+            <button class="chip" data-tlvl="A2" onclick="toggleTabuLevel(this)">A2 (4 Yasak)</button>
+            <button class="chip" data-tlvl="B1" onclick="toggleTabuLevel(this)">B1 (5 Yasak)</button>
+            <button class="chip" data-tlvl="B2" onclick="toggleTabuLevel(this)">B2 (5 Yasak)</button>
+            <button class="chip" data-tlvl="ALL" onclick="toggleTabuLevel(this)">A1–B2 Karma</button>
+          </div>
+        </div>
+        <div style="font-size:.82rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;line-height:1.45;">
+          • <strong>Türler:</strong> Yalnızca <strong>Noun</strong> ve <strong>Verb</strong><br>
+          • <strong>Puan:</strong> Doğru <strong>+1</strong>, Tabu <strong>-1</strong>, Pas <strong>0</strong> (Turda 3 Pas hakkı)
+        </div>
       </div>
     </div>
 
@@ -1178,6 +1562,88 @@
     </div>
   </section>
 
+  <!-- MODÜL 3: TABU OYUN EKRANI (SADE MOBİL ARAYÜZ) -->
+  <section id="tabuGameScreen" class="hidden">
+    <div class="tabu-mobile-wrap">
+      <div class="tabu-top-bar">
+        <div class="tabu-turn-meta">
+          <strong id="tabuTurnLabel">Tur 1/3 • Team A</strong>
+          <span id="tabuPassLeftLabel">Pas Hakkı: 3 / 3</span>
+        </div>
+        <div class="timer-display" id="tabuTimerDisplay">01:30</div>
+      </div>
+
+      <div class="tabu-score-strip" id="tabuScoreStrip"></div>
+
+      <div class="tabu-pause-banner hidden" id="tabuPauseBanner">
+        ⏸️ Oyun Duraklatıldı
+      </div>
+
+      <div class="tabu-card tabu-lvl-a1" id="tabuActiveCard">
+        <div class="tabu-card-head">
+          <span id="tabuCardLevel">A1 • NOUN</span>
+          <span id="tabuCardPts">+1 / -1 PTS</span>
+        </div>
+        <div class="tabu-card-body">
+          <div class="tabu-target-word" id="tabuTargetWord">WORD</div>
+          <div class="tabu-forbidden-label">Yasaklı Kelimeler</div>
+          <ul class="tabu-forbidden-list" id="tabuForbiddenList"></ul>
+        </div>
+      </div>
+
+      <div class="tabu-main-actions">
+        <button type="button" class="act-btn tabu-btn-correct" id="btnTabuCorrect" onclick="handleTabuAction('correct')">✓ DOĞRU (+1)</button>
+        <button type="button" class="act-btn tabu-btn-taboo" id="btnTabuTaboo" onclick="handleTabuAction('taboo')">🚫 TABU (-1)</button>
+        <button type="button" class="act-btn tabu-btn-pass" id="btnTabuPass" onclick="handleTabuAction('pass')">↻ PAS (0)</button>
+      </div>
+
+      <div class="tabu-sub-actions">
+        <button type="button" class="tabu-small-btn" id="btnTabuPause" onclick="toggleTabuPause()">⏸️ Duraklat</button>
+        <button type="button" class="tabu-small-btn" onclick="finishTabuGame()">🏁 Bitir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODÜL 3: TABU BİTİŞ EKRANI -->
+  <section id="tabuEndScreen" class="end-card hidden" style="max-width:480px;">
+    <h2>🏁 Tabu Bitti</h2>
+
+    <div class="winner-banner" id="tabuWinnerBanner">
+      <div class="winner-label">KAZANAN</div>
+      <div class="winner-name" id="tabuWinnerName">Team A</div>
+      <div class="winner-pts" id="tabuWinnerScore">0 Puan</div>
+      <div class="loser-box" id="tabuLoserInfo"></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+      <button type="button" class="pill-btn" style="padding:12px;text-align:left;" onclick="toggleCollapsible('tabuDetailsCollapse')">
+        ▾ Detaylar (Tur & İstatistik)
+      </button>
+      <div class="collapsible-box hidden" id="tabuDetailsCollapse">
+        <div id="tabuDetailsContent" style="font-size:.86rem;line-height:1.55;color:var(--muted);"></div>
+      </div>
+
+      <button type="button" class="pill-btn active" style="padding:12px;text-align:center;" onclick="openTabuPlayedCardsScreen()">
+        🃏 Oynanan Kartları Görüntüle (<span id="tabuPlayedCountBtn">0</span>)
+      </button>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+      <button class="primary-btn" style="padding:13px 22px;font-size:.98rem;" onclick="startTabuGame()">🔄 Tekrar Oyna</button>
+      <button class="pill-btn" style="padding:13px 18px;" onclick="goHome()">🏠 Ana Menü</button>
+    </div>
+  </section>
+
+  <!-- MODÜL 3: OYNANAN KARTLAR AYRI KAYDIRILABİLİR EKRAN -->
+  <section id="tabuCardsArchiveScreen" class="end-card hidden" style="max-width:480px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+      <h3>🃏 Oynanan Kartlar</h3>
+      <button type="button" class="pill-btn" onclick="showScreen('tabuEndScreen')">← Bitiş Ekranı</button>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Kartlar oyun ekranındaki sabit kart görünümüyle listelenir.</p>
+    <div class="played-cards-grid" id="tabuPlayedCardsList"></div>
+  </section>
+
   <section id="passPromptScreen" class="end-card hidden" style="text-align:center;">
     <h2>İlk Tur Tamamlandı!</h2>
     <p style="color:var(--muted);margin:10px 0 20px;">Çemberde <strong id="remainingPassCount" style="color:var(--orange);">0</strong> adet turuncu (Pas) harf bekliyor.</p>
@@ -1268,53 +1734,73 @@
 
 </div>
 
+<!-- DİŞLİ (⚙️) AYARLAR MODALI -->
+<div class="gear-modal-backdrop hidden" id="gearModalBackdrop" onclick="if(event.target===this) closeGearModal()">
+  <div class="gear-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3>⚙️ Oyun Ayarları</h3>
+      <button type="button" class="pill-btn" onclick="closeGearModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>Ses Efektleri</label>
+      <button type="button" class="pill-btn active" style="width:100%;padding:10px;" id="modalSoundBtn" onclick="toggleSoundEnabled(); syncGearModalUI();">🔊 Ses Açık</button>
+    </div>
+    <div class="field">
+      <label>Aktif Tur Bilgisi</label>
+      <div id="gearTurnInfo" style="font-size:.84rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;">—</div>
+    </div>
+    <button type="button" class="primary-btn" style="width:100%;padding:11px;font-size:.92rem;margin-top:6px;" onclick="closeGearModal()">Tamam</button>
+  </div>
+</div>
+
 <script>
 const EMBEDDED_API_URL = 'https://script.google.com/macros/s/AKfycbyF5zXRIgRspq2dcfrL_XdizxHYCyiIWUZdBC5q7BPNhBLz0EJU8L213XkTLf0xYvqB3Q/exec';
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const CONTAINS_LETTERS = ['Q', 'X', 'Z'];
 const WG_LENGTH_LADDER = [4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10];
 const WG_ALLOWED_POS = ['noun', 'verb', 'adj', 'adjective', 'adv', 'adverb'];
+const TABU_ALLOWED_POS = ['noun', 'verb'];
 
 const FALLBACK_WORDS = [
-  { word: 'apple', level: 'A1', pos: 'Noun', tr: 'elma', definition: 'A round fruit with red, green, or yellow skin.', synonyms: '', antonyms: '', questionPrompt: 'What is a round fruit with red, green, or yellow skin?' },
-  { word: 'book', level: 'A1', pos: 'Noun', tr: 'kitap', definition: 'A set of printed pages fastened together inside a cover.', synonyms: '', antonyms: '', questionPrompt: 'What has printed pages inside a cover that you read?' },
-  { word: 'cat', level: 'A1', pos: 'Noun', tr: 'kedi', definition: 'A small animal with fur and four legs kept as a pet.', synonyms: '', antonyms: '', questionPrompt: 'What is a small furry pet that says meow?' },
-  { word: 'dog', level: 'A1', pos: 'Noun', tr: 'köpek', definition: 'A common animal with four legs that barks.', synonyms: '', antonyms: '', questionPrompt: 'What is a four-legged pet that barks?' },
-  { word: 'eat', level: 'A1', pos: 'Verb', tr: 'yemek yemek', definition: 'To put food into the mouth and chew and swallow it.', synonyms: 'consume', antonyms: '', questionPrompt: 'What do you do when you put food in your mouth and swallow it?' },
-  { word: 'friend', level: 'A1', pos: 'Noun', tr: 'arkadaş', definition: 'A person you know well and like.', synonyms: 'buddy, pal', antonyms: 'enemy', questionPrompt: 'Who is someone you know well and like spending time with?' },
+  { word: 'apple', level: 'A1', pos: 'Noun', tr: 'elma', definition: 'A round fruit with red, green, or yellow skin.', synonyms: 'fruit', antonyms: '', category: 'Food / Nature', questionPrompt: 'What is a round fruit with red, green, or yellow skin?' },
+  { word: 'book', level: 'A1', pos: 'Noun', tr: 'kitap', definition: 'A set of printed pages fastened together inside a cover.', synonyms: 'novel, volume', antonyms: '', category: 'Education', questionPrompt: 'What has printed pages inside a cover that you read?' },
+  { word: 'cat', level: 'A1', pos: 'Noun', tr: 'kedi', definition: 'A small animal with fur and four legs kept as a pet.', synonyms: 'kitten, feline', antonyms: 'dog', category: 'Animals', questionPrompt: 'What is a small furry pet that says meow?' },
+  { word: 'dog', level: 'A1', pos: 'Noun', tr: 'köpek', definition: 'A common animal with four legs that barks.', synonyms: 'puppy, hound', antonyms: 'cat', category: 'Animals', questionPrompt: 'What is a four-legged pet that barks?' },
+  { word: 'eat', level: 'A1', pos: 'Verb', tr: 'yemek yemek', definition: 'To put food into the mouth and chew and swallow it.', synonyms: 'consume, chew', antonyms: 'starve, fast', category: 'Action / Food', questionPrompt: 'What do you do when you put food in your mouth and swallow it?' },
+  { word: 'friend', level: 'A1', pos: 'Noun', tr: 'arkadaş', definition: 'A person you know well and like.', synonyms: 'buddy, pal, companion', antonyms: 'enemy, foe', category: 'People / Social', questionPrompt: 'Who is someone you know well and like spending time with?' },
   { word: 'good', level: 'A1', pos: 'Adj', tr: 'iyi', definition: 'Of a high standard or pleasant.', synonyms: 'nice, fine', antonyms: 'bad', questionPrompt: 'How do you describe something nice and of a high standard?' },
-  { word: 'house', level: 'A1', pos: 'Noun', tr: 'ev', definition: 'A building where people live.', synonyms: 'home', antonyms: '', questionPrompt: 'What is a building where people live?' },
-  { word: 'ice', level: 'A1', pos: 'Noun', tr: 'buz', definition: 'Water frozen into a solid state.', synonyms: '', antonyms: '', questionPrompt: 'What is water when it freezes into a hard solid?' },
-  { word: 'jump', level: 'A1', pos: 'Verb', tr: 'zıplamak, atlamak', definition: 'To push yourself off the ground into the air.', synonyms: 'leap, hop', antonyms: '', questionPrompt: 'What do you do when you push off the ground into the air?' },
-  { word: 'key', level: 'A1', pos: 'Noun', tr: 'anahtar', definition: 'A metal piece used to open a lock or start a car.', synonyms: '', antonyms: '', questionPrompt: 'What do you use to unlock a door?' },
-  { word: 'love', level: 'A1', pos: 'Verb', tr: 'sevmek', definition: 'To feel strong affection for someone or something.', synonyms: 'like, adore', antonyms: 'hate', questionPrompt: 'What do you feel when you care deeply for someone or something?' },
-  { word: 'milk', level: 'A1', pos: 'Noun', tr: 'süt', definition: 'A white liquid produced by cows.', synonyms: '', antonyms: '', questionPrompt: 'What is the white drink that comes from cows?' },
-  { word: 'name', level: 'A1', pos: 'Noun', tr: 'isim, ad', definition: 'The word or words that a person or thing is known by.', synonyms: '', antonyms: '', questionPrompt: 'What is a person or thing called?' },
-  { word: 'open', level: 'A1', pos: 'Verb', tr: 'açmak', definition: 'To move a door or window so things can go through.', synonyms: '', antonyms: 'close', questionPrompt: 'What do you do to a door so people can walk through?' },
-  { word: 'pen', level: 'A1', pos: 'Noun', tr: 'tükenmez kalem', definition: 'An instrument for writing or drawing with ink.', synonyms: '', antonyms: '', questionPrompt: 'What do you write with using ink?' },
+  { word: 'house', level: 'A1', pos: 'Noun', tr: 'ev', definition: 'A building where people live.', synonyms: 'home, building, cabin', antonyms: '', category: 'Places / Living', questionPrompt: 'What is a building where people live?' },
+  { word: 'ice', level: 'A1', pos: 'Noun', tr: 'buz', definition: 'Water frozen into a solid state.', synonyms: 'frost, glacier', antonyms: 'steam, heat', category: 'Nature / Weather', questionPrompt: 'What is water when it freezes into a hard solid?' },
+  { word: 'jump', level: 'A1', pos: 'Verb', tr: 'zıplamak, atlamak', definition: 'To push yourself off the ground into the air.', synonyms: 'leap, hop, bounce', antonyms: 'land, crouch', category: 'Action / Movement', questionPrompt: 'What do you do when you push off the ground into the air?' },
+  { word: 'key', level: 'A1', pos: 'Noun', tr: 'anahtar', definition: 'A metal piece used to open a lock or start a car.', synonyms: 'opener, latchkey', antonyms: 'lock', category: 'Objects / Tools', questionPrompt: 'What do you use to unlock a door?' },
+  { word: 'love', level: 'A1', pos: 'Verb', tr: 'sevmek', definition: 'To feel strong affection for someone or something.', synonyms: 'like, adore, cherish', antonyms: 'hate, detest', category: 'Emotion / Action', questionPrompt: 'What do you feel when you care deeply for someone or something?' },
+  { word: 'milk', level: 'A1', pos: 'Noun', tr: 'süt', definition: 'A white liquid produced by cows.', synonyms: 'cream, dairy', antonyms: '', category: 'Food / Drink', questionPrompt: 'What is the white drink that comes from cows?' },
+  { word: 'name', level: 'A1', pos: 'Noun', tr: 'isim, ad', definition: 'The word or words that a person or thing is known by.', synonyms: 'title, label', antonyms: '', category: 'Identity', questionPrompt: 'What is a person or thing called?' },
+  { word: 'open', level: 'A1', pos: 'Verb', tr: 'açmak', definition: 'To move a door or window so things can go through.', synonyms: 'unlock, unfasten', antonyms: 'close, shut', category: 'Action / Movement', questionPrompt: 'What do you do to a door so people can walk through?' },
+  { word: 'pen', level: 'A1', pos: 'Noun', tr: 'tükenmez kalem', definition: 'An instrument for writing or drawing with ink.', synonyms: 'marker, stylus', antonyms: '', category: 'School / Objects', questionPrompt: 'What do you write with using ink?' },
   { word: 'quiet', level: 'A1', pos: 'Adj', tr: 'sessiz, sakin', definition: 'Making very little or no noise.', synonyms: 'silent', antonyms: 'noisy, loud', questionPrompt: 'How do you describe a place with very little or no noise?' },
-  { word: 'run', level: 'A1', pos: 'Verb', tr: 'koşmak', definition: 'To move faster than a walk using your legs.', synonyms: 'jog, sprint', antonyms: 'walk', questionPrompt: 'What do you do when you move faster than a walk?' },
-  { word: 'school', level: 'A1', pos: 'Noun', tr: 'okul', definition: 'A place where children go to be educated.', synonyms: '', antonyms: '', questionPrompt: 'Where do students go to study and learn?' },
-  { word: 'tree', level: 'A1', pos: 'Noun', tr: 'ağaç', definition: 'A tall plant with a wooden trunk and branches.', synonyms: '', antonyms: '', questionPrompt: 'What tall plant has a wooden trunk and branches?' },
-  { word: 'umbrella', level: 'A1', pos: 'Noun', tr: 'şemsiye', definition: 'An object used to protect yourself from rain or sun.', synonyms: '', antonyms: '', questionPrompt: 'What do you hold over your head when it rains?' },
+  { word: 'run', level: 'A1', pos: 'Verb', tr: 'koşmak', definition: 'To move faster than a walk using your legs.', synonyms: 'jog, sprint, dash', antonyms: 'walk, crawl', category: 'Action / Movement', questionPrompt: 'What do you do when you move faster than a walk?' },
+  { word: 'school', level: 'A1', pos: 'Noun', tr: 'okul', definition: 'A place where children go to be educated.', synonyms: 'academy, college', antonyms: '', category: 'Education', questionPrompt: 'Where do students go to study and learn?' },
+  { word: 'tree', level: 'A1', pos: 'Noun', tr: 'ağaç', definition: 'A tall plant with a wooden trunk and branches.', synonyms: 'timber, oak, pine', antonyms: '', category: 'Nature / Plants', questionPrompt: 'What tall plant has a wooden trunk and branches?' },
+  { word: 'umbrella', level: 'A1', pos: 'Noun', tr: 'şemsiye', definition: 'An object used to protect yourself from rain or sun.', synonyms: 'parasol, canopy', antonyms: '', category: 'Objects / Weather', questionPrompt: 'What do you hold over your head when it rains?' },
   { word: 'very', level: 'A1', pos: 'Adv', tr: 'çok', definition: 'Used to add force to an adjective or adverb.', synonyms: 'extremely', antonyms: '', questionPrompt: 'What word makes "good" stronger in "___ good"?' },
-  { word: 'water', level: 'A1', pos: 'Noun', tr: 'su', definition: 'A clear liquid without color or taste that we drink.', synonyms: '', antonyms: '', questionPrompt: 'What clear liquid do we drink every day?' },
-  { word: 'box', level: 'A1', pos: 'Noun', tr: 'kutu', definition: 'A container with flat sides and a lid.', synonyms: '', antonyms: '', questionPrompt: 'What container has flat sides and a lid?' },
+  { word: 'water', level: 'A1', pos: 'Noun', tr: 'su', definition: 'A clear liquid without color or taste that we drink.', synonyms: 'liquid, fluid, rain', antonyms: '', category: 'Nature / Drink', questionPrompt: 'What clear liquid do we drink every day?' },
+  { word: 'box', level: 'A1', pos: 'Noun', tr: 'kutu', definition: 'A container with flat sides and a lid.', synonyms: 'crate, carton, chest', antonyms: '', category: 'Objects / Containers', questionPrompt: 'What container has flat sides and a lid?' },
   { word: 'yellow', level: 'A1', pos: 'Adj', tr: 'sarı', definition: 'Having the color of lemon or gold.', synonyms: '', antonyms: '', questionPrompt: 'What color is a ripe lemon or the sun?' },
-  { word: 'zoo', level: 'A1', pos: 'Noun', tr: 'hayvanat bahçesi', definition: 'A park where wild animals are kept for people to see.', synonyms: '', antonyms: '', questionPrompt: 'Where can you see many wild animals in one place?' },
-  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect.', synonyms: 'advantage', antonyms: 'disadvantage', questionPrompt: 'What is a helpful or good effect?' },
-  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To find a number or amount by using math.', synonyms: 'compute', antonyms: '', questionPrompt: 'What do you do when you find a total using numbers?' },
-  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek', definition: 'To leave a place or thing permanently.', synonyms: 'leave, desert', antonyms: 'keep, stay', questionPrompt: 'What does it mean to leave a place or thing for good?' },
-  { word: 'bridge', level: 'A1', pos: 'Noun', tr: 'köprü', definition: 'A structure built over a river, road, or railway for people to cross.', synonyms: '', antonyms: '', questionPrompt: 'What is built over a river so people can cross it?' },
-  { word: 'garden', level: 'A1', pos: 'Noun', tr: 'bahçe', definition: 'A piece of ground next to a house with flowers, plants, or grass.', synonyms: 'yard', antonyms: '', questionPrompt: 'Where do flowers and plants grow next to a house?' },
-  { word: 'silver', level: 'A2', pos: 'Noun', tr: 'gümüş', definition: 'A shiny grey-white precious metal used for coins and jewelry.', synonyms: '', antonyms: 'gold', questionPrompt: 'What shiny grey-white metal is used for coins and jewelry?' },
-  { word: 'journey', level: 'A2', pos: 'Noun', tr: 'yolculuk', definition: 'The act of traveling from one place to another.', synonyms: 'trip, travel', antonyms: '', questionPrompt: 'What do you call traveling from one place to another?' },
-  { word: 'discover', level: 'A2', pos: 'Verb', tr: 'keşfetmek', definition: 'To find something for the first time.', synonyms: 'find, uncover', antonyms: 'hide', questionPrompt: 'What do you do when you find something for the first time?' },
-  { word: 'mountain', level: 'A1', pos: 'Noun', tr: 'dağ', definition: 'A very high, steep hill.', synonyms: 'peak', antonyms: 'valley', questionPrompt: 'What is a very high, steep natural elevation of land?' },
-  { word: 'customer', level: 'A2', pos: 'Noun', tr: 'müşteri', definition: 'A person who buys goods or services from a shop or business.', synonyms: 'client, buyer', antonyms: 'seller', questionPrompt: 'Who buys things from a store or business?' },
+  { word: 'zoo', level: 'A1', pos: 'Noun', tr: 'hayvanat bahçesi', definition: 'A park where wild animals are kept for people to see.', synonyms: 'safari, park, wildlife', antonyms: '', category: 'Places / Animals', questionPrompt: 'Where can you see many wild animals in one place?' },
+  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect.', synonyms: 'advantage, gain, profit', antonyms: 'disadvantage, loss', category: 'Abstract / Value', questionPrompt: 'What is a helpful or good effect?' },
+  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To find a number or amount by using math.', synonyms: 'compute, count, estimate, measure', antonyms: 'guess', category: 'Action / Math', questionPrompt: 'What do you do when you find a total using numbers?' },
+  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek', definition: 'To leave a place or thing permanently.', synonyms: 'leave, desert, forsake, quit', antonyms: 'keep, stay, protect, rescue', category: 'Action / Movement', questionPrompt: 'What does it mean to leave a place or thing for good?' },
+  { word: 'bridge', level: 'A1', pos: 'Noun', tr: 'köprü', definition: 'A structure built over a river, road, or railway for people to cross.', synonyms: 'viaduct, span, crossing', antonyms: '', category: 'Places / Structure', questionPrompt: 'What is built over a river so people can cross it?' },
+  { word: 'garden', level: 'A1', pos: 'Noun', tr: 'bahçe', definition: 'A piece of ground next to a house with flowers, plants, or grass.', synonyms: 'yard, lawn, courtyard', antonyms: '', category: 'Places / Nature', questionPrompt: 'Where do flowers and plants grow next to a house?' },
+  { word: 'silver', level: 'A2', pos: 'Noun', tr: 'gümüş', definition: 'A shiny grey-white precious metal used for coins and jewelry.', synonyms: 'metal, bullion, pewter', antonyms: 'gold', category: 'Materials', questionPrompt: 'What shiny grey-white metal is used for coins and jewelry?' },
+  { word: 'journey', level: 'A2', pos: 'Noun', tr: 'yolculuk', definition: 'The act of traveling from one place to another.', synonyms: 'trip, travel, voyage, tour', antonyms: 'stay', category: 'Travel / Movement', questionPrompt: 'What do you call traveling from one place to another?' },
+  { word: 'discover', level: 'A2', pos: 'Verb', tr: 'keşfetmek', definition: 'To find something for the first time.', synonyms: 'find, uncover, detect, spot', antonyms: 'hide, conceal, miss', category: 'Action / Discovery', questionPrompt: 'What do you do when you find something for the first time?' },
+  { word: 'mountain', level: 'A1', pos: 'Noun', tr: 'dağ', definition: 'A very high, steep hill.', synonyms: 'peak, summit, ridge', antonyms: 'valley', category: 'Nature / Geography', questionPrompt: 'What is a very high, steep natural elevation of land?' },
+  { word: 'customer', level: 'A2', pos: 'Noun', tr: 'müşteri', definition: 'A person who buys goods or services from a shop or business.', synonyms: 'client, buyer, shopper', antonyms: 'seller, vendor', category: 'Business / People', questionPrompt: 'Who buys things from a store or business?' },
   { word: 'friendly', level: 'A1', pos: 'Adj', tr: 'arkadaş canlısı', definition: 'Kind and pleasant to others.', synonyms: 'kind, warm', antonyms: 'unfriendly, cold', questionPrompt: 'How do you describe someone kind and pleasant to others?' },
-  { word: 'solution', level: 'B1', pos: 'Noun', tr: 'çözüm', definition: 'A way of solving a problem or dealing with a difficult situation.', synonyms: 'answer, fix', antonyms: 'problem', questionPrompt: 'What is a way to solve a problem?' },
-  { word: 'celebrate', level: 'A2', pos: 'Verb', tr: 'kutlamak', definition: 'To do something special for an important event or holiday.', synonyms: 'observe, honor', antonyms: '', questionPrompt: 'What do you do on a birthday or special holiday?' },
+  { word: 'solution', level: 'B1', pos: 'Noun', tr: 'çözüm', definition: 'A way of solving a problem or dealing with a difficult situation.', synonyms: 'answer, fix, remedy, resolution', antonyms: 'problem, issue, crisis', category: 'Abstract / Problem', questionPrompt: 'What is a way to solve a problem?' },
+  { word: 'celebrate', level: 'A2', pos: 'Verb', tr: 'kutlamak', definition: 'To do something special for an important event or holiday.', synonyms: 'observe, honor, mark, party', antonyms: 'mourn, ignore', category: 'Action / Event', questionPrompt: 'What do you do on a birthday or special holiday?' },
   { word: 'important', level: 'A1', pos: 'Adj', tr: 'önemli', definition: 'Having great value, meaning, or effect.', synonyms: 'significant, key', antonyms: 'unimportant, minor', questionPrompt: 'How do you describe something that matters a lot?' }
 ];
 
@@ -1363,7 +1849,35 @@ const state = {
   wgGuessInterval: null,
   wgInGuessWindow: false,
   wgGuessRemaining: 15,
-  wgActive: false
+  wgActive: false,
+
+  // Tabu (Modül 3) state
+  tabuPlayMode: 'team',
+  tabuTeamA: 'Team A',
+  tabuTeamB: 'Team B',
+  tabuSoloName: '',
+  tabuDurationSec: 90,
+  tabuTotalRounds: 3,
+  tabuSubRounds: 1,
+  tabuLevels: ['A1'],
+  tabuCurrentRound: 1,
+  tabuCurrentSubRound: 1,
+  tabuTurnIndex: 0,
+  tabuActiveTeam: 'A',
+  tabuScoreA: 0,
+  tabuScoreB: 0,
+  tabuScoreSolo: 0,
+  tabuCorrectCount: 0,
+  tabuTabooCount: 0,
+  tabuPassCount: 0,
+  tabuTurnPassesUsed: 0,
+  tabuRemainingTime: 90,
+  tabuPaused: false,
+  tabuActive: false,
+  tabuInterval: null,
+  tabuCardPool: [],
+  tabuCurrentCard: null,
+  tabuPlayedCards: []
 };
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -1372,6 +1886,8 @@ window.addEventListener('DOMContentLoaded', () => {
   renderHintOrderList();
   updateDialUI();
   updateWgDialUI();
+  updateTabuDialUI();
+  updateTabuRoundLabels();
   updateTournamentPoolBadge();
   selectModule('passaparola');
   fetchWordsFromSheet();
@@ -1419,7 +1935,7 @@ function playSfx(kind) {
     playTone(523.25, 0.14, 'triangle', 0, 0.18);
     playTone(659.25, 0.16, 'triangle', 0.11, 0.18);
     playTone(783.99, 0.28, 'triangle', 0.22, 0.2);
-  } else if (kind === 'wrong') {
+  } else if (kind === 'wrong' || kind === 'taboo') {
     playTone(233.08, 0.18, 'sawtooth', 0, 0.14);
     playTone(174.61, 0.28, 'sawtooth', 0.15, 0.15);
   } else if (kind === 'pass') {
@@ -1450,6 +1966,7 @@ function toggleSoundEnabled() {
   state.soundEnabled = !state.soundEnabled;
   localStorage.setItem('passaparola_sound_enabled', String(state.soundEnabled));
   updateSoundToggleUI();
+  syncGearModalUI();
 }
 
 function updateSoundToggleUI() {
@@ -1463,30 +1980,59 @@ function updateSoundToggleUI() {
 function selectModule(mod) {
   state.activeModule = mod;
   const isPass = mod === 'passaparola';
+  const isWg = mod === 'wordgame';
+  const isTabu = mod === 'taboo';
+
   document.getElementById('cardMod1').classList.toggle('selected', isPass);
-  document.getElementById('cardMod2').classList.toggle('selected', !isPass);
+  document.getElementById('cardMod2').classList.toggle('selected', isWg);
+  document.getElementById('cardMod3').classList.toggle('selected', isTabu);
+
   document.getElementById('statusMod1').textContent = isPass ? '✓ Seçili — Aşağıdan başlat' : 'Seçmek için tıkla';
   document.getElementById('statusMod1').style.color = isPass ? 'var(--accent)' : 'var(--muted)';
-  document.getElementById('statusMod2').textContent = !isPass ? '✓ Seçili — Aşağıdan başlat' : 'Seçmek için tıkla';
-  document.getElementById('statusMod2').style.color = !isPass ? 'var(--accent)' : 'var(--muted)';
+  document.getElementById('statusMod2').textContent = isWg ? '✓ Seçili — Aşağıdan başlat' : 'Seçmek için tıkla';
+  document.getElementById('statusMod2').style.color = isWg ? 'var(--accent)' : 'var(--muted)';
+  document.getElementById('statusMod3').textContent = isTabu ? '✓ Seçili — Aşağıdan başlat' : 'Seçmek için tıkla';
+  document.getElementById('statusMod3').style.color = isTabu ? 'var(--accent)' : 'var(--muted)';
+
+  document.getElementById('mod12SetupGrid').classList.toggle('hidden', isTabu);
+  document.getElementById('tabuSetupGrid').classList.toggle('hidden', !isTabu);
+
+  // Tabu'da tahta modu ve liderlik tablosu yok; doğrudan mobil odak
+  document.getElementById('standardTopbarActions').classList.toggle('hidden', isTabu);
+  document.getElementById('tabuTopbarActions').classList.toggle('hidden', !isTabu);
+  if (isTabu) {
+    document.body.classList.add('mobile-view');
+  } else {
+    document.body.classList.toggle('mobile-view', state.deviceMode === 'mobile');
+  }
 
   document.getElementById('passaparolaTimeControls').classList.toggle('hidden', !isPass);
-  document.getElementById('wordGameTimeControls').classList.toggle('hidden', isPass);
+  document.getElementById('wordGameTimeControls').classList.toggle('hidden', !isWg);
   document.getElementById('passFlowField').classList.toggle('hidden', !isPass);
-  document.getElementById('wgRulesInfoField').classList.toggle('hidden', isPass);
+  document.getElementById('wgRulesInfoField').classList.toggle('hidden', !isWg);
 
-  if (!isPass) {
-    setTournamentMode(false);
-  }
+  if (!isPass) setTournamentMode(false);
   document.getElementById('teacherTournamentToggle').classList.toggle('hidden', !(isPass && state.playMode === 'teacher'));
 
-  document.getElementById('topModuleBadge').textContent = isPass ? 'ARENA • MODÜL 1' : 'ARENA • MODÜL 2';
-  document.getElementById('topModuleTitle').textContent = isPass ? 'Passaparola' : 'Word Game';
-  document.getElementById('btnStartArena').textContent = isPass ? '🚀 Passaparola Oyununu Başlat' : '🚀 Kelime Oyununu Başlat';
+  if (isPass) {
+    document.getElementById('topModuleBadge').textContent = 'ARENA • MODÜL 1';
+    document.getElementById('topModuleTitle').textContent = 'Passaparola';
+    document.getElementById('btnStartArena').textContent = '🚀 Passaparola Oyununu Başlat';
+  } else if (isWg) {
+    document.getElementById('topModuleBadge').textContent = 'ARENA • MODÜL 2';
+    document.getElementById('topModuleTitle').textContent = 'Word Game';
+    document.getElementById('btnStartArena').textContent = '🚀 Kelime Oyununu Başlat';
+  } else {
+    document.getElementById('topModuleBadge').textContent = 'MODÜL 3 • MOBİL';
+    document.getElementById('topModuleTitle').textContent = 'Tabu';
+    document.getElementById('btnStartArena').textContent = '🚀 Tabu Oyununu Başlat';
+  }
 }
 
 function startSelectedGame() {
-  if (state.activeModule === 'wordgame') {
+  if (state.activeModule === 'taboo') {
+    startTabuGame();
+  } else if (state.activeModule === 'wordgame') {
     startWordGame();
   } else {
     startGame();
@@ -1506,7 +2052,9 @@ function resetTournamentUsedPool() {
 
 function setDeviceMode(mode) {
   state.deviceMode = mode;
-  document.body.classList.toggle('mobile-view', mode === 'mobile');
+  if (state.activeModule !== 'taboo') {
+    document.body.classList.toggle('mobile-view', mode === 'mobile');
+  }
   document.getElementById('btnViewSmart').classList.toggle('active', mode === 'smartboard');
   document.getElementById('btnViewMobile').classList.toggle('active', mode === 'mobile');
   document.getElementById('stageContainer').className = mode === 'smartboard' ? 'stage-smartboard' : 'stage-mobile';
@@ -2210,7 +2758,6 @@ function buildWordGameDeck() {
       matches = fallbackPool.filter(w => cleanWord(w).length === targetLen && !usedWords.has(cleanWord(w)));
     }
     if (!matches.length) {
-      // Yakın uzunluktan seçip gerekirse orijinal havuzdan tamamla
       const anyLen = levelPool.filter(w => !usedWords.has(cleanWord(w)));
       matches = anyLen.length ? anyLen : fallbackPool;
     }
@@ -2230,7 +2777,7 @@ function buildWordGameDeck() {
       earnedPoints: 0,
       wordData: chosen,
       revealedClueCount: 0,
-      status: 'pending' // 'correct' | 'wrong' | 'pending'
+      status: 'pending'
     };
   });
 }
@@ -2430,7 +2977,6 @@ function wgStopTimer() {
 
   if (!isTeacher) {
     document.getElementById('wgMicState').textContent = 'Press Push to Talk to answer';
-    // Mobilde varsayılan olarak telefon klavyesini açmıyoruz
     if (state.deviceMode !== 'mobile') {
       document.getElementById('wgTypingRow').classList.remove('hidden');
       setTimeout(() => document.getElementById('wgGuessInput').focus(), 50);
@@ -2668,6 +3214,518 @@ function finishWordGame(reason) {
   showScreen('endScreen');
 }
 
+/* ==================== MODÜL 3: TABU & YASAKLI KELİMELER ==================== */
+
+function setTabuPlayMode(mode) {
+  state.tabuPlayMode = mode;
+  document.getElementById('tabuModeTeam').classList.toggle('active', mode === 'team');
+  document.getElementById('tabuModeSolo').classList.toggle('active', mode === 'solo');
+  document.getElementById('tabuTeamNamesBox').classList.toggle('hidden', mode !== 'team');
+  document.getElementById('tabuSoloNameBox').classList.toggle('hidden', mode !== 'solo');
+}
+
+function adjustTabuTimer(delta) {
+  setTabuTimerSeconds(Math.min(300, Math.max(30, state.tabuDurationSec + delta)));
+}
+
+function setTabuTimerSeconds(sec) {
+  state.tabuDurationSec = Math.min(300, Math.max(30, sec));
+  updateTabuDialUI();
+}
+
+function updateTabuDialUI() {
+  document.getElementById('tabuDialSecondsText').textContent = state.tabuDurationSec;
+  const max = 300;
+  const circumference = 414.69;
+  const offset = circumference - (state.tabuDurationSec / max) * circumference;
+  document.getElementById('tabuDialProgress').style.strokeDashoffset = offset;
+}
+
+function adjustTabuRounds(delta) {
+  state.tabuTotalRounds = Math.min(10, Math.max(3, state.tabuTotalRounds + delta));
+  updateTabuRoundLabels();
+}
+
+function adjustTabuSubRounds(delta) {
+  state.tabuSubRounds = Math.min(5, Math.max(0, state.tabuSubRounds + delta));
+  updateTabuRoundLabels();
+}
+
+function updateTabuRoundLabels() {
+  document.getElementById('tabuRoundsValue').textContent = `${state.tabuTotalRounds} Tur`;
+  document.getElementById('tabuSubRoundsValue').textContent = `${state.tabuSubRounds} Ara Tur`;
+}
+
+function toggleTabuLevel(btn) {
+  const lvl = btn.dataset.tlvl;
+  const allBtns = [...document.querySelectorAll('#tabuLevelChips .chip')];
+  if (lvl === 'ALL') {
+    state.tabuLevels = ['A1', 'A2', 'B1', 'B2'];
+    allBtns.forEach(b => b.classList.toggle('active', b.dataset.tlvl === 'ALL'));
+  } else {
+    document.querySelector('#tabuLevelChips .chip[data-tlvl="ALL"]').classList.remove('active');
+    btn.classList.toggle('active');
+    const activeLvls = allBtns
+      .filter(b => b.classList.contains('active') && b.dataset.tlvl !== 'ALL')
+      .map(b => b.dataset.tlvl);
+    state.tabuLevels = activeLvls.length ? activeLvls : ['A1'];
+    if (!activeLvls.length) {
+      document.querySelector('#tabuLevelChips .chip[data-tlvl="A1"]').classList.add('active');
+    }
+  }
+}
+
+function isCleanTabooCandidate(wordStr) {
+  const clean = String(wordStr || '').trim().toLowerCase();
+  return /^[a-z]+$/.test(clean) && clean.length >= 2;
+}
+
+function sanitizeTabooToken(tok, targetLower) {
+  const clean = String(tok || '').trim().toLowerCase().replace(/[^a-z]/g, '');
+  if (!clean || clean.length < 2) return '';
+  if (clean === targetLower) return '';
+  if (clean.startsWith(targetLower) || targetLower.startsWith(clean)) return '';
+  return clean;
+}
+
+function buildTabooWordsForEntry(entry, allPool) {
+  const lvl = String(entry.level || 'A1').toUpperCase();
+  const targetCount = (lvl === 'B1' || lvl === 'B2') ? 5 : 4;
+  const targetLower = String(entry.word || '').trim().toLowerCase();
+  const result = [];
+  const used = new Set([targetLower]);
+
+  const addToken = raw => {
+    if (result.length >= targetCount) return;
+    const tok = sanitizeTabooToken(raw, targetLower);
+    if (tok && !used.has(tok)) {
+      used.add(tok);
+      result.push(tok.toUpperCase());
+    }
+  };
+
+  // 1. Synonyms & Antonyms
+  String(entry.synonyms || '').split(/[,;/|]+/).forEach(addToken);
+  String(entry.antonyms || '').split(/[,;/|]+/).forEach(addToken);
+
+  // 2. Semantic category words from pool
+  const catLower = String(entry.category || entry.semanticCategory || '').trim().toLowerCase();
+  if (catLower) {
+    const sameCat = allPool.filter(w =>
+      String(w.category || w.semanticCategory || '').trim().toLowerCase() === catLower &&
+      String(w.word || '').trim().toLowerCase() !== targetLower
+    );
+    sameCat.sort(() => Math.random() - 0.5).forEach(w => addToken(w.word));
+
+    catLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).forEach(addToken);
+  }
+
+  // 3. Same level / same POS fallback words
+  const sameLevelPos = allPool.filter(w =>
+    String(w.level || '').toUpperCase() === lvl &&
+    String(w.pos || '').toLowerCase() === String(entry.pos || '').toLowerCase()
+  );
+  sameLevelPos.sort(() => Math.random() - 0.5).forEach(w => addToken(w.word));
+
+  // 4. Guaranteed filler tokens if still short
+  const fillers = ['thing', 'action', 'place', 'event', 'idea', 'state', 'object', 'person', 'work', 'life'];
+  fillers.forEach(addToken);
+
+  return result.slice(0, targetCount);
+}
+
+function buildTabuCardPool() {
+  const allowedLevels = state.tabuLevels.map(l => l.toUpperCase());
+  const isNounOrVerb = w => TABU_ALLOWED_POS.includes(String(w.pos || '').toLowerCase().trim());
+
+  let pool = state.wordBank.filter(w =>
+    allowedLevels.includes(String(w.level || '').toUpperCase()) &&
+    isNounOrVerb(w) &&
+    isCleanTabooCandidate(w.word)
+  );
+
+  const fallbackNv = FALLBACK_WORDS.filter(w => isNounOrVerb(w) && isCleanTabooCandidate(w.word));
+  if (pool.length < 15) {
+    pool = [...pool, ...fallbackNv];
+  }
+
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.map(entry => {
+    const lvl = String(entry.level || 'A1').toUpperCase();
+    return {
+      word: String(entry.word || '').trim().toUpperCase(),
+      level: lvl,
+      pos: String(entry.pos || 'Noun').trim(),
+      forbidden: buildTabooWordsForEntry(entry, pool),
+      outcome: null // 'correct' | 'taboo' | 'pass'
+    };
+  });
+}
+
+function startTabuGame() {
+  playStartSound();
+  state.activeModule = 'taboo';
+  document.body.classList.add('mobile-view');
+
+  state.tabuTeamA = (document.getElementById('inputTeamA').value || 'Team A').trim();
+  state.tabuTeamB = (document.getElementById('inputTeamB').value || 'Team B').trim();
+  state.tabuSoloName = (document.getElementById('inputSoloPlayer').value || 'Player').trim();
+
+  state.tabuCurrentRound = 1;
+  state.tabuCurrentSubRound = 1;
+  state.tabuTurnIndex = 0;
+  state.tabuActiveTeam = 'A';
+  state.tabuScoreA = 0;
+  state.tabuScoreB = 0;
+  state.tabuScoreSolo = 0;
+  state.tabuCorrectCount = 0;
+  state.tabuTabooCount = 0;
+  state.tabuPassCount = 0;
+  state.tabuTurnPassesUsed = 0;
+  state.tabuRemainingTime = state.tabuDurationSec;
+  state.tabuPaused = false;
+  state.tabuActive = true;
+  state.tabuPlayedCards = [];
+  state.tabuCardPool = buildTabuCardPool();
+
+  showScreen('tabuGameScreen');
+  drawNextTabuCard();
+  renderTabuHud();
+  startTabuTimer();
+}
+
+function drawNextTabuCard() {
+  if (!state.tabuCardPool.length) {
+    state.tabuCardPool = buildTabuCardPool();
+  }
+  state.tabuCurrentCard = state.tabuCardPool.pop();
+  renderTabuCard(state.tabuCurrentCard);
+}
+
+function renderTabuCard(card) {
+  if (!card) return;
+  const cardEl = document.getElementById('tabuActiveCard');
+  cardEl.className = 'tabu-card';
+  const lvlKey = (card.level || 'A1').toLowerCase();
+  cardEl.classList.add(['a1', 'a2', 'b1', 'b2'].includes(lvlKey) ? `tabu-lvl-${lvlKey}` : 'tabu-lvl-a1');
+
+  document.getElementById('tabuCardLevel').textContent = `${card.level} • ${card.pos.toUpperCase()}`;
+  document.getElementById('tabuCardPts').textContent = `${card.forbidden.length} TABU`;
+  document.getElementById('tabuTargetWord').textContent = card.word;
+
+  const listEl = document.getElementById('tabuForbiddenList');
+  listEl.innerHTML = '';
+  card.forbidden.forEach(fw => {
+    const li = document.createElement('li');
+    li.textContent = fw;
+    listEl.appendChild(li);
+  });
+}
+
+function renderTabuHud() {
+  const activeHolder = state.tabuPlayMode === 'team'
+    ? (state.tabuActiveTeam === 'A' ? state.tabuTeamA : state.tabuTeamB)
+    : state.tabuSoloName;
+
+  const subInfo = state.tabuSubRounds > 0 ? ` • Ara ${state.tabuCurrentSubRound}/${state.tabuSubRounds}` : '';
+  document.getElementById('tabuTurnLabel').textContent = `Tur ${state.tabuCurrentRound}/${state.tabuTotalRounds}${subInfo} • ${activeHolder}`;
+
+  const leftPass = Math.max(0, 3 - state.tabuTurnPassesUsed);
+  document.getElementById('tabuPassLeftLabel').textContent = `Pas Hakkı: ${leftPass} / 3`;
+  document.getElementById('btnTabuPass').disabled = leftPass <= 0 || state.tabuPaused;
+  document.getElementById('btnTabuCorrect').disabled = state.tabuPaused;
+  document.getElementById('btnTabuTaboo').disabled = state.tabuPaused;
+
+  const strip = document.getElementById('tabuScoreStrip');
+  if (state.tabuPlayMode === 'team') {
+    strip.innerHTML = `
+      <div class="tabu-score-chip ${state.tabuActiveTeam === 'A' ? 'active-team' : ''}">
+        <span>${escapeHtml(state.tabuTeamA)}</span>
+        <strong style="color:var(--accent);">${state.tabuScoreA}</strong>
+      </div>
+      <div class="tabu-score-chip ${state.tabuActiveTeam === 'B' ? 'active-team' : ''}">
+        <span>${escapeHtml(state.tabuTeamB)}</span>
+        <strong style="color:var(--accent);">${state.tabuScoreB}</strong>
+      </div>
+    `;
+  } else {
+    strip.innerHTML = `
+      <div class="tabu-score-chip active-team">
+        <span>${escapeHtml(state.tabuSoloName)}</span>
+        <strong style="color:var(--accent);">${state.tabuScoreSolo} Puan</strong>
+      </div>
+    `;
+  }
+
+  renderTabuTimer();
+}
+
+function startTabuTimer() {
+  clearInterval(state.tabuInterval);
+  renderTabuTimer();
+  state.tabuInterval = setInterval(() => {
+    if (!state.tabuActive || state.tabuPaused) return;
+    state.tabuRemainingTime--;
+    renderTabuTimer();
+    if (state.tabuRemainingTime <= 0) {
+      handleTabuTurnTimeUp();
+    }
+  }, 1000);
+}
+
+function renderTabuTimer() {
+  const sec = Math.max(0, state.tabuRemainingTime);
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  const el = document.getElementById('tabuTimerDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('danger', sec <= 15 && !state.tabuPaused);
+  el.classList.toggle('paused', state.tabuPaused);
+}
+
+function toggleTabuPause() {
+  if (!state.tabuActive) return;
+  state.tabuPaused = !state.tabuPaused;
+  document.getElementById('tabuPauseBanner').classList.toggle('hidden', !state.tabuPaused);
+  document.getElementById('btnTabuPause').textContent = state.tabuPaused ? '▶ Devam Et' : '⏸️ Duraklat';
+  renderTabuHud();
+}
+
+function handleTabuAction(type) {
+  if (!state.tabuActive || state.tabuPaused || !state.tabuCurrentCard) return;
+
+  if (type === 'pass') {
+    if (state.tabuTurnPassesUsed >= 3) return;
+    state.tabuTurnPassesUsed++;
+    state.tabuPassCount++;
+    playSfx('pass');
+    recordPlayedTabuCard(state.tabuCurrentCard, 'pass');
+    drawNextTabuCard();
+    renderTabuHud();
+    return;
+  }
+
+  if (type === 'correct') {
+    state.tabuCorrectCount++;
+    if (state.tabuPlayMode === 'team') {
+      if (state.tabuActiveTeam === 'A') state.tabuScoreA += 1;
+      else state.tabuScoreB += 1;
+    } else {
+      state.tabuScoreSolo += 1;
+    }
+    playSfx('correct');
+    recordPlayedTabuCard(state.tabuCurrentCard, 'correct');
+    drawNextTabuCard();
+    renderTabuHud();
+    return;
+  }
+
+  if (type === 'taboo') {
+    // Orijinal Tabu kuralı: kart anında yanar (-1 puan) ve doğrudan sonraki karta geçilir
+    state.tabuTabooCount++;
+    if (state.tabuPlayMode === 'team') {
+      if (state.tabuActiveTeam === 'A') state.tabuScoreA -= 1;
+      else state.tabuScoreB -= 1;
+    } else {
+      state.tabuScoreSolo -= 1;
+    }
+    playSfx('taboo');
+    recordPlayedTabuCard(state.tabuCurrentCard, 'taboo');
+    drawNextTabuCard();
+    renderTabuHud();
+  }
+}
+
+function recordPlayedTabuCard(card, outcome) {
+  state.tabuPlayedCards.push({
+    word: card.word,
+    level: card.level,
+    pos: card.pos,
+    forbidden: [...card.forbidden],
+    outcome,
+    round: state.tabuCurrentRound,
+    subRound: state.tabuCurrentSubRound,
+    holder: state.tabuPlayMode === 'team'
+      ? (state.tabuActiveTeam === 'A' ? state.tabuTeamA : state.tabuTeamB)
+      : state.tabuSoloName
+  });
+}
+
+function handleTabuTurnTimeUp() {
+  clearInterval(state.tabuInterval);
+  playSfx('stop');
+
+  const stepsPerRound = state.tabuPlayMode === 'team'
+    ? (2 * Math.max(1, state.tabuSubRounds))
+    : Math.max(1, state.tabuSubRounds);
+
+  state.tabuTurnIndex++;
+  if (state.tabuTurnIndex >= stepsPerRound) {
+    state.tabuTurnIndex = 0;
+    state.tabuCurrentRound++;
+  }
+
+  if (state.tabuCurrentRound > state.tabuTotalRounds) {
+    finishTabuGame();
+    return;
+  }
+
+  if (state.tabuSubRounds > 0) {
+    state.tabuCurrentSubRound = ((state.tabuTurnIndex) % state.tabuSubRounds) + 1;
+  }
+
+  if (state.tabuPlayMode === 'team') {
+    state.tabuActiveTeam = state.tabuActiveTeam === 'A' ? 'B' : 'A';
+  }
+
+  state.tabuTurnPassesUsed = 0;
+  state.tabuRemainingTime = state.tabuDurationSec;
+  state.tabuPaused = false;
+  document.getElementById('tabuPauseBanner').classList.add('hidden');
+  document.getElementById('btnTabuPause').textContent = '⏸️ Duraklat';
+
+  drawNextTabuCard();
+  renderTabuHud();
+  startTabuTimer();
+}
+
+function finishTabuGame() {
+  state.tabuActive = false;
+  state.tabuPaused = false;
+  clearInterval(state.tabuInterval);
+  playSfx('finish');
+
+  const banner = document.getElementById('tabuWinnerBanner');
+  const winnerNameEl = document.getElementById('tabuWinnerName');
+  const winnerScoreEl = document.getElementById('tabuWinnerScore');
+  const loserInfoEl = document.getElementById('tabuLoserInfo');
+
+  if (state.tabuPlayMode === 'team') {
+    if (state.tabuScoreA > state.tabuScoreB) {
+      winnerNameEl.textContent = `🏆 ${state.tabuTeamA}`;
+      winnerScoreEl.textContent = `${state.tabuScoreA} Puan`;
+      loserInfoEl.textContent = `${state.tabuTeamB}: ${state.tabuScoreB} Puan`;
+    } else if (state.tabuScoreB > state.tabuScoreA) {
+      winnerNameEl.textContent = `🏆 ${state.tabuTeamB}`;
+      winnerScoreEl.textContent = `${state.tabuScoreB} Puan`;
+      loserInfoEl.textContent = `${state.tabuTeamA}: ${state.tabuScoreA} Puan`;
+    } else {
+      winnerNameEl.textContent = `🤝 Berabere`;
+      winnerScoreEl.textContent = `${state.tabuScoreA} Puan`;
+      loserInfoEl.textContent = `${state.tabuTeamA}: ${state.tabuScoreA} • ${state.tabuTeamB}: ${state.tabuScoreB}`;
+    }
+  } else {
+    winnerNameEl.textContent = `🏆 ${state.tabuSoloName}`;
+    winnerScoreEl.textContent = `${state.tabuScoreSolo} Puan`;
+    loserInfoEl.textContent = `Doğru: ${state.tabuCorrectCount} • Tabu: ${state.tabuTabooCount} • Pas: ${state.tabuPassCount}`;
+  }
+
+  document.getElementById('tabuDetailsContent').innerHTML = `
+    • Mod: <strong>${state.tabuPlayMode === 'team' ? 'Takımlı' : 'Bireysel'}</strong><br>
+    • Tur / Ara Tur: <strong>${state.tabuTotalRounds} Tur / ${state.tabuSubRounds} Ara Tur</strong><br>
+    • Tur Süresi: <strong>${state.tabuDurationSec} sn</strong><br>
+    • Toplam Doğru: <strong style="color:var(--green);">${state.tabuCorrectCount}</strong> • Tabu: <strong style="color:var(--red);">${state.tabuTabooCount}</strong> • Pas: <strong style="color:var(--orange);">${state.tabuPassCount}</strong>
+  `;
+
+  document.getElementById('tabuDetailsCollapse').classList.add('hidden');
+  document.getElementById('tabuPlayedCountBtn').textContent = state.tabuPlayedCards.length;
+
+  launchConfetti();
+  showScreen('tabuEndScreen');
+}
+
+function toggleCollapsible(id) {
+  document.getElementById(id).classList.toggle('hidden');
+}
+
+function openTabuPlayedCardsScreen() {
+  const list = document.getElementById('tabuPlayedCardsList');
+  list.innerHTML = '';
+
+  if (!state.tabuPlayedCards.length) {
+    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:16px;">Henüz oynanmış kart bulunmuyor.</p>';
+    showScreen('tabuCardsArchiveScreen');
+    return;
+  }
+
+  state.tabuPlayedCards.forEach((item, idx) => {
+    const lvlKey = (item.level || 'A1').toLowerCase();
+    const lvlClass = ['a1', 'a2', 'b1', 'b2'].includes(lvlKey) ? `tabu-lvl-${lvlKey}` : 'tabu-lvl-a1';
+    const badge = item.outcome === 'correct'
+      ? '<span class="played-card-tag st-correct">✓ DOĞRU (+1)</span>'
+      : item.outcome === 'taboo'
+      ? '<span class="played-card-tag st-wrong">🚫 TABU (-1)</span>'
+      : '<span class="played-card-tag st-pass">↻ PAS (0)</span>';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'played-card-item';
+    wrap.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        ${badge}
+        <small style="color:var(--muted);font-weight:700;">#${idx + 1} • ${escapeHtml(item.holder)}</small>
+      </div>
+      <div class="tabu-card ${lvlClass}">
+        <div class="tabu-card-head">
+          <span>${item.level} • ${item.pos.toUpperCase()}</span>
+          <span>TUR ${item.round}</span>
+        </div>
+        <div class="tabu-card-body">
+          <div class="tabu-target-word">${escapeHtml(item.word)}</div>
+          <div class="tabu-forbidden-label">Yasaklı Kelimeler</div>
+          <ul class="tabu-forbidden-list">
+            ${item.forbidden.map(fw => `<li>${escapeHtml(fw)}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+    list.appendChild(wrap);
+  });
+
+  showScreen('tabuCardsArchiveScreen');
+}
+
+function launchConfetti() {
+  const colors = ['#22c55e', '#38bdf8', '#facc15', '#ef4444', '#a855f7'];
+  for (let i = 0; i < 42; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDelay = `${Math.random() * 0.65}s`;
+    piece.style.animationDuration = `${2.1 + Math.random() * 1.2}s`;
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3600);
+  }
+}
+
+function openGearModal() {
+  syncGearModalUI();
+  document.getElementById('gearModalBackdrop').classList.remove('hidden');
+}
+
+function closeGearModal() {
+  document.getElementById('gearModalBackdrop').classList.add('hidden');
+}
+
+function syncGearModalUI() {
+  const btn = document.getElementById('modalSoundBtn');
+  if (btn) {
+    btn.textContent = state.soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+    btn.classList.toggle('active', state.soundEnabled);
+    btn.classList.toggle('muted', !state.soundEnabled);
+  }
+  const info = document.getElementById('gearTurnInfo');
+  if (info && state.tabuActive) {
+    info.textContent = `Tur ${state.tabuCurrentRound}/${state.tabuTotalRounds} • Süre: ${state.tabuDurationSec} sn • Pas hakkı: ${Math.max(0, 3 - state.tabuTurnPassesUsed)}/3`;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
 /* ==================== ORTAK SKOR, LİDERLİK VE NAVİGASYON ==================== */
 
 async function sendResultToSheets(payload) {
@@ -2726,12 +3784,17 @@ function goHome() {
   state.gameActive = false;
   state.wgActive = false;
   state.wgInGuessWindow = false;
+  state.tabuActive = false;
+  state.tabuPaused = false;
   state.answerRevealed = false;
   state.passCancelledForCurrent = false;
   clearInterval(state.timerInterval);
   clearInterval(state.wgMainInterval);
   clearInterval(state.wgGuessInterval);
+  clearInterval(state.tabuInterval);
   stopRecognitionNow();
+  closeGearModal();
+  selectModule(state.activeModule || 'passaparola');
   showScreen('setupScreen');
 }
 
@@ -2794,7 +3857,17 @@ async function openLeaderboard(boardType) {
 }
 
 function showScreen(id) {
-  ['setupScreen', 'gameScreen', 'wordGameScreen', 'passPromptScreen', 'endScreen', 'leaderboardView'].forEach(s => {
+  [
+    'setupScreen',
+    'gameScreen',
+    'wordGameScreen',
+    'tabuGameScreen',
+    'tabuEndScreen',
+    'tabuCardsArchiveScreen',
+    'passPromptScreen',
+    'endScreen',
+    'leaderboardView'
+  ].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
 }

@@ -35,47 +35,60 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 20px;
-    background: rgba(11, 18, 32, 0.85);
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(11, 18, 32, 0.92);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 40;
+    flex-wrap: wrap;
+  }
+  body.mobile-view .topbar {
+    position: relative;
+    padding: 8px 12px;
+    gap: 6px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
+  }
+  body.mobile-view .brand span:last-child {
+    font-size: 0.85rem;
   }
   .brand-badge {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
-    padding: 4px 10px;
+    padding: 3px 8px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: .5px;
   }
   .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
   }
   .pill-btn {
     background: var(--panel-2);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 7px 13px;
+    padding: 6px 11px;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     transition: .2s;
+  }
+  body.mobile-view .pill-btn {
+    padding: 5px 9px;
+    font-size: 0.75rem;
   }
   .pill-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
   .pill-btn.active { background: var(--accent); color: #06101f; border-color: var(--accent); }
@@ -84,11 +97,14 @@
   .container {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 18px;
+    padding: 16px;
+  }
+  body.mobile-view .container {
+    padding: 10px;
   }
   .hidden { display: none !important; }
 
-  .arena-header { text-align: center; margin: 10px 0 24px; }
+  .arena-header { text-align: center; margin: 10px 0 22px; }
   .arena-header h1 { font-size: clamp(1.5rem, 3vw, 2.3rem); margin-bottom: 6px; }
   .arena-header p { color: var(--muted); font-size: 0.95rem; }
 
@@ -126,14 +142,14 @@
 
   .setup-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
   }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 20px;
+    padding: 18px;
   }
   .card h3 {
     font-size: 1.05rem;
@@ -309,19 +325,19 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     background: var(--panel);
     border: 1px solid var(--border);
-    padding: 12px 18px;
-    border-radius: 16px;
-    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 12px;
   }
-  .hud-stats { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .hud-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .stat-pill {
-    padding: 6px 12px;
-    border-radius: 10px;
+    padding: 5px 10px;
+    border-radius: 9px;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     background: var(--panel-2);
   }
   .stat-green { color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
@@ -329,11 +345,11 @@
   .stat-orange { color: var(--orange); border: 1px solid rgba(245,158,11,0.35); }
 
   .timer-display {
-    font-size: 1.65rem;
+    font-size: 1.4rem;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
-    padding: 6px 18px;
-    border-radius: 12px;
+    padding: 5px 14px;
+    border-radius: 11px;
     background: #09101e;
     border: 1px solid var(--accent);
     color: var(--accent);
@@ -343,27 +359,30 @@
 
   .stage-smartboard {
     display: grid;
-    grid-template-columns: minmax(440px, 1.05fr) minmax(420px, 0.95fr);
-    gap: 22px;
+    grid-template-columns: minmax(420px, 1.05fr) minmax(400px, 0.95fr);
+    gap: 20px;
     align-items: center;
-    min-height: calc(100vh - 180px);
+    min-height: calc(100vh - 170px);
   }
   .stage-mobile {
-    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 170px);
+    align-items: stretch;
+    gap: 12px;
+    padding-bottom: 24px;
   }
 
   .wheel-box {
     position: relative;
-    width: min(560px, 90vw);
-    height: min(560px, 90vw);
+    width: min(520px, 88vw);
+    height: min(520px, 88vw);
     margin: 0 auto;
     display: grid;
     place-items: center;
+  }
+  .stage-mobile .wheel-box {
+    width: min(270px, 72vw);
+    height: min(270px, 72vw);
   }
   .wheel-center-info {
     width: 44%;
@@ -376,36 +395,33 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 14px;
+    padding: 10px;
     box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
   }
   .wheel-center-letter {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-size: clamp(1.8rem, 4.5vw, 3.4rem);
     font-weight: 900;
     color: var(--accent);
     line-height: 1;
   }
   .wheel-center-rule {
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     color: var(--muted);
-    margin-top: 6px;
+    margin-top: 4px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: .6px;
+    letter-spacing: .5px;
   }
   .letter-node {
     position: absolute;
-    width: clamp(34px, 4.3vw, 46px);
-    height: clamp(34px, 4.3vw, 46px);
     border-radius: 50%;
     background: var(--idle);
     border: 2px solid rgba(255,255,255,0.22);
     color: #fff;
     font-weight: 800;
-    font-size: clamp(0.85rem, 1.3vw, 1.05rem);
     display: grid;
     place-items: center;
-    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
     cursor: pointer;
     user-select: none;
   }
@@ -413,57 +429,36 @@
   .letter-node.wrong { background: var(--red); border-color: #fecaca; color: #fff; }
   .letter-node.pass { background: var(--orange); border-color: #fde68a; color: #1c1917; }
   .letter-node.active {
-    transform: scale(1.32);
-    border: 3px solid #fff;
-    box-shadow: 0 0 22px var(--accent);
+    transform: scale(1.28);
+    border: 2.5px solid #fff;
+    box-shadow: 0 0 18px var(--accent);
     z-index: 10;
   }
 
   .question-panel {
     background: var(--panel);
     border: 1px solid rgba(56,189,248,0.35);
-    border-radius: 22px;
-    padding: 24px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-    transform-origin: left center;
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  }
-  .stage-smartboard .question-panel.folding {
-    transform: perspective(1000px) rotateY(-65deg) scaleX(0.75);
-    opacity: 0.15;
-  }
-
-  .stage-mobile .question-panel {
-    position: fixed;
-    left: 50%;
-    top: 52%;
-    width: min(92vw, 480px);
-    transform: translate(-50%, -50%) scale(1);
-    transform-origin: center center;
-    z-index: 30;
+    border-radius: 20px;
     padding: 20px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    transition: transform 0.25s ease, opacity 0.22s ease;
   }
-  .stage-mobile .question-panel.folding {
-    transform: translate(-50%, -50%) scale(0.18) rotate(-8deg);
-    opacity: 0;
-    pointer-events: none;
+  .stage-mobile .question-panel {
+    position: relative;
+    width: 100%;
+    padding: 15px;
+    border-radius: 16px;
   }
-  .mobile-reopen-btn {
-    margin-top: 14px;
-    background: var(--accent);
-    color: #06101f;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 12px;
-    font-weight: 800;
-    cursor: pointer;
+  .question-panel.folding {
+    opacity: 0.25;
+    transform: scale(0.98);
   }
 
   .q-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 10px;
     flex-wrap: wrap;
   }
@@ -471,110 +466,109 @@
     background: rgba(56,189,248,0.16);
     color: var(--accent);
     border: 1px solid rgba(56,189,248,0.4);
-    padding: 6px 12px;
-    border-radius: 10px;
+    padding: 5px 11px;
+    border-radius: 9px;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
   .level-badge {
     background: var(--panel-2);
     color: var(--muted);
     padding: 5px 10px;
     border-radius: 8px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
   }
 
   .main-question-banner {
-    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(99,102,241,0.14));
-    border: 1px solid rgba(56,189,248,0.3);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(99,102,241,0.15));
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
   }
   .main-question-banner small {
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     color: var(--accent);
     font-weight: 800;
     margin-bottom: 4px;
   }
   .main-question-banner p {
-    font-size: clamp(1.08rem, 1.9vw, 1.38rem);
+    font-size: clamp(1rem, 2.2vw, 1.32rem);
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.38;
     color: #fff;
   }
 
   .answer-reveal-box {
     background: rgba(34, 197, 94, 0.14);
     border: 2px solid var(--green);
-    border-radius: 14px;
-    padding: 12px 16px;
-    margin-bottom: 12px;
+    border-radius: 13px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
   .answer-reveal-box small {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
     color: #86efac;
   }
   .answer-word {
-    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
     font-weight: 900;
     color: #4ade80;
-    letter-spacing: 0.4px;
   }
   .answer-tr {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     color: #e2e8f0;
     font-weight: 600;
   }
 
-  .clue-stack { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; }
+  .clue-stack { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
   .clue-box {
     background: var(--panel-2);
     border-left: 4px solid var(--accent);
-    padding: 12px 15px;
-    border-radius: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
   }
   .clue-box small {
     display: block;
     color: var(--accent);
     font-weight: 700;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
-  .clue-box p { font-size: clamp(0.98rem, 1.6vw, 1.18rem); line-height: 1.4; font-weight: 600; }
+  .clue-box p { font-size: clamp(0.92rem, 1.8vw, 1.12rem); line-height: 1.35; font-weight: 600; }
 
   .next-clue-btn {
     background: rgba(99,102,241,0.18);
     border: 1px dashed var(--accent-2);
     color: #c7d2fe;
-    padding: 10px 14px;
-    border-radius: 11px;
+    padding: 9px 12px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     width: 100%;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .next-clue-btn:hover { background: rgba(99,102,241,0.28); }
 
-  .teacher-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .teacher-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .act-btn {
     border: none;
-    border-radius: 15px;
-    padding: 17px 14px;
-    font-size: 1.08rem;
+    border-radius: 13px;
+    padding: 14px 12px;
+    font-size: 1rem;
     font-weight: 900;
     cursor: pointer;
     color: #fff;
@@ -589,14 +583,14 @@
   .btn-check {
     grid-column: span 2;
     background: linear-gradient(135deg, #0ea5e9, #2563eb);
-    font-size: 1.15rem;
+    font-size: 1.05rem;
   }
   .btn-check.revealed {
     background: linear-gradient(135deg, #1e293b, #334155);
     border: 1px solid #4ade80;
     color: #86efac;
   }
-  .btn-correct { background: linear-gradient(135deg, var(--green), var(--green-dark)); grid-column: span 2; font-size: 1.22rem; }
+  .btn-correct { background: linear-gradient(135deg, var(--green), var(--green-dark)); grid-column: span 2; font-size: 1.12rem; }
   .btn-pass { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #111827; }
   .btn-wrong { background: linear-gradient(135deg, var(--red), var(--red-dark)); }
   .btn-undo {
@@ -604,26 +598,26 @@
     background: var(--panel-2);
     border: 1px solid var(--border);
     color: var(--muted);
-    padding: 11px;
-    font-size: 0.9rem;
+    padding: 10px;
+    font-size: 0.86rem;
   }
 
-  .student-controls { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .student-controls { display: flex; flex-direction: column; gap: 10px; align-items: center; }
   .mic-status {
     width: 100%;
     background: #0b1326;
-    border: 1px solid var(--border);
-    padding: 14px;
-    border-radius: 14px;
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 13px;
+    border-radius: 13px;
     text-align: center;
   }
   .mic-wave {
     display: inline-block;
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: var(--green);
-    margin-right: 8px;
+    margin-right: 7px;
     animation: pulse 1s infinite;
   }
 
@@ -633,11 +627,11 @@
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 24px;
+    padding: 22px;
   }
   .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 12px;
     margin: 18px 0;
   }
@@ -650,8 +644,8 @@
     border-radius: 14px;
     margin: 16px 0;
   }
-  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
   th { background: var(--panel-2); color: var(--muted); position: sticky; top: 0; }
   .status-dot {
     display: inline-block;
@@ -674,15 +668,15 @@
 <header class="topbar">
   <div class="brand">
     <span class="brand-badge">ARENA • MODÜL 1</span>
-    <span>İngilizce Kelime Oyunları — Passaparola</span>
+    <span>Passaparola</span>
   </div>
   <div class="topbar-actions">
-    <button class="pill-btn active" id="btnSoundToggle" onclick="toggleSoundEnabled()">🔊 Ses Açık</button>
-    <button class="pill-btn" id="btnViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Akıllı Tahta</button>
+    <button class="pill-btn active" id="btnSoundToggle" onclick="toggleSoundEnabled()">🔊 Ses</button>
+    <button class="pill-btn" id="btnViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
     <button class="pill-btn" id="btnViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
-    <button class="pill-btn" onclick="openModal('leaderboardView')">🏆 Leaderboard</button>
-    <button class="pill-btn" onclick="openModal('apiView')">🔗 Google Sheets API</button>
-    <button class="pill-btn" onclick="goHome()">🏠 Ana Menü</button>
+    <button class="pill-btn" onclick="openModal('leaderboardView')">🏆 Skor</button>
+    <button class="pill-btn" onclick="openModal('apiView')">🔗 API</button>
+    <button class="pill-btn" onclick="goHome()">🏠 Menü</button>
   </div>
 </header>
 
@@ -723,7 +717,7 @@
       <div class="card">
         <h3>1. Oyun Modu ve Oyuncu Bilgisi</h3>
         <div class="seg-group">
-          <button class="seg-btn active" id="modeTeacher" onclick="setPlayMode('teacher')">👨‍🏫 Teacher Mode<br><small style="font-weight:400;color:var(--muted)">Akıllı Tahta / Butonlu</small></button>
+          <button class="seg-btn active" id="modeTeacher" onclick="setPlayMode('teacher')">👨‍🏫 Teacher Mode<br><small style="font-weight:400;color:var(--muted)">Butonlu / Tahta</small></button>
           <button class="seg-btn" id="modeStudent" onclick="setPlayMode('student')">🎙️ Student Mode<br><small style="font-weight:400;color:var(--muted)">Sesli / Mikrofonlu</small></button>
         </div>
 
@@ -802,7 +796,7 @@
       <div class="card">
         <h3>3. Seviye (Oxford 3000) ve Pas Akışı</h3>
         <div class="field">
-          <label>CEFR Seviyesi Seçin</label>
+          <label>CEFR Seviyesi Seçin (Seçilen seviyeye kesin sadık kalınır)</label>
           <div class="chips" id="levelChips">
             <button class="chip active" data-lvl="A1" onclick="toggleLevel(this)">A1</button>
             <button class="chip" data-lvl="A2" onclick="toggleLevel(this)">A2</button>
@@ -843,15 +837,13 @@
   <section id="gameScreen" class="hidden">
     <div class="game-hud">
       <div class="hud-stats">
-        <strong id="hudPlayerInfo" style="color:var(--accent);">Oyuncu</strong>
-        <span class="stat-pill stat-green">✓ Doğru: <span id="hudCorrect">0</span></span>
-        <span class="stat-pill stat-red">✕ Yanlış: <span id="hudWrong">0</span></span>
-        <span class="stat-pill stat-orange">↻ Pas: <span id="hudPass">0</span></span>
+        <strong id="hudPlayerInfo" style="color:var(--accent);font-size:.85rem;">Oyuncu</strong>
+        <span class="stat-pill stat-green">✓ <span id="hudCorrect">0</span></span>
+        <span class="stat-pill stat-red">✕ <span id="hudWrong">0</span></span>
+        <span class="stat-pill stat-orange">↻ <span id="hudPass">0</span></span>
       </div>
       <div class="timer-display" id="hudTimer">02:00</div>
-      <div style="display:flex;gap:8px;">
-        <button class="pill-btn" onclick="finishGame('manual')">🏁 Oyunu Bitir</button>
-      </div>
+      <button class="pill-btn" onclick="finishGame('manual')">🏁 Bitir</button>
     </div>
 
     <div id="stageContainer" class="stage-smartboard">
@@ -862,7 +854,6 @@
             <div class="wheel-center-rule" id="centerRule">STARTS WITH A</div>
           </div>
         </div>
-        <button id="mobileReopenBtn" class="mobile-reopen-btn hidden" onclick="toggleMobileCard(true)">Soruyu Aç</button>
       </div>
 
       <div class="question-panel" id="questionPanel">
@@ -898,12 +889,12 @@
 
         <div class="student-controls hidden" id="studentControls">
           <div class="mic-status">
-            <div><span class="mic-wave"></span><strong id="micStateText">Dinleniyor... İngilizce cevabı söyleyin</strong></div>
-            <div id="heardTranscript" style="color:var(--accent);font-size:.9rem;margin-top:6px;">Algılanan: —</div>
+            <div><span class="mic-wave"></span><strong id="micStateText">Mikrofon hazırlanıyor...</strong></div>
+            <div id="heardTranscript" style="color:var(--accent);font-size:.95rem;font-weight:700;margin-top:6px;">Algılanan: —</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
-            <button class="act-btn btn-pass" onclick="markAnswer('pass')">↻ Pas Geç</button>
-            <button class="act-btn btn-wrong" onclick="markAnswer('wrong')">✕ Bilemedim</button>
+            <button type="button" class="pill-btn" style="padding:11px;" onclick="restartMicNow()">🎙️ Mikrofonu Yenile</button>
+            <button type="button" class="act-btn btn-pass" style="padding:11px;" onclick="markAnswer('pass')">↻ Pas Geç</button>
           </div>
         </div>
       </div>
@@ -1030,32 +1021,35 @@ const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const CONTAINS_LETTERS = ['Q', 'X', 'Z'];
 
 const FALLBACK_WORDS = [
-  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek, bırakmak', definition: 'To leave a place, thing, or person, usually forever.', synonyms: 'leave, desert, forsake', antonyms: 'stay, keep, retain', questionPrompt: 'Which verb means to leave a place, thing, or person, usually forever?' },
-  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect, or something intended to help.', synonyms: 'advantage, profit, gain', antonyms: 'disadvantage, harm', questionPrompt: 'Which noun means a helpful or good effect?' },
-  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To judge the number or amount of something by using information.', synonyms: 'compute, estimate, measure', antonyms: 'guess', questionPrompt: 'Which verb describes judging a number or amount using information?' },
-  { word: 'decade', level: 'B1', pos: 'Noun', tr: 'on yıl', definition: 'A period of ten years.', synonyms: 'ten years', antonyms: '', questionPrompt: 'Which noun describes a period of ten years?' },
-  { word: 'eager', level: 'B1', pos: 'Adj', tr: 'istekli, hevesli', definition: 'Wanting very much to do or have something.', synonyms: 'keen, enthusiastic', antonyms: 'reluctant', questionPrompt: 'Which adjective describes wanting very much to do or have something?' },
-  { word: 'familiar', level: 'B1', pos: 'Adj', tr: 'tanıdık, aşina', definition: 'Easy to recognize because of being seen or heard before.', synonyms: 'well-known', antonyms: 'unfamiliar, strange', questionPrompt: 'Which adjective describes being easy to recognize from past experience?' },
-  { word: 'generous', level: 'B1', pos: 'Adj', tr: 'cömert', definition: 'Willing to give money, help, or kindness freely.', synonyms: 'kind, giving', antonyms: 'selfish, mean', questionPrompt: 'Which adjective describes being willing to give help or money freely?' },
-  { word: 'hesitate', level: 'B2', pos: 'Verb', tr: 'tereddüt etmek', definition: 'To pause before acting or speaking because you are unsure.', synonyms: 'pause, delay', antonyms: 'proceed', questionPrompt: 'Which verb refers to pausing before acting because you are unsure?' },
-  { word: 'improve', level: 'A1', pos: 'Verb', tr: 'geliştirmek, iyileştirmek', definition: 'To make or become better.', synonyms: 'enhance, develop', antonyms: 'worsen', questionPrompt: 'Which verb means to make or become better?' },
-  { word: 'journey', level: 'A2', pos: 'Noun', tr: 'yolculuk, seyahat', definition: 'Travelling from one place to another.', synonyms: 'trip, voyage', antonyms: '', questionPrompt: 'Which noun means travelling from one place to another?' },
-  { word: 'knowledge', level: 'A2', pos: 'Noun', tr: 'bilgi', definition: 'Facts, information, and skills gained through learning or experience.', synonyms: 'understanding, awareness', antonyms: 'ignorance', questionPrompt: 'Which noun means facts and information gained through learning or experience?' },
-  { word: 'local', level: 'A2', pos: 'Adj', tr: 'yerel, mahalli', definition: 'Belonging to a nearby area or neighborhood.', synonyms: 'regional', antonyms: 'global, international', questionPrompt: 'Which adjective means belonging to a nearby area or neighborhood?' },
-  { word: 'maintain', level: 'B2', pos: 'Verb', tr: 'sürdürmek, bakım yapmak', definition: 'To keep something in good condition or continue it.', synonyms: 'preserve, sustain', antonyms: 'neglect', questionPrompt: 'Which verb refers to keeping something in good condition or continuing it?' },
-  { word: 'necessary', level: 'A2', pos: 'Adj', tr: 'gerekli, zorunlu', definition: 'Needed in order to achieve something.', synonyms: 'essential, required', antonyms: 'unnecessary, optional', questionPrompt: 'Which adjective means needed in order to achieve something?' },
-  { word: 'obvious', level: 'B1', pos: 'Adj', tr: 'açık, bariz', definition: 'Easy to see or understand without doubt.', synonyms: 'clear, evident', antonyms: 'hidden, unclear', questionPrompt: 'Which adjective describes being easy to see or understand without doubt?' },
-  { word: 'predict', level: 'B1', pos: 'Verb', tr: 'tahmin etmek, öngörmek', definition: 'To say what will happen in the future.', synonyms: 'forecast, foresee', antonyms: '', questionPrompt: 'Which verb describes saying what will happen in the future?' },
-  { word: 'liquid', level: 'B1', pos: 'Noun', tr: 'sıvı', definition: 'A substance that flows freely like water.', synonyms: 'fluid', antonyms: 'solid, gas', questionPrompt: 'Which noun describes a substance that flows freely like water?' },
-  { word: 'reliable', level: 'B1', pos: 'Adj', tr: 'güvenilir', definition: 'Able to be trusted to do what is expected.', synonyms: 'trustworthy, dependable', antonyms: 'unreliable', questionPrompt: 'Which adjective describes being able to be trusted to do what is expected?' },
-  { word: 'silent', level: 'B1', pos: 'Adj', tr: 'sessiz', definition: 'Completely quiet with no sound.', synonyms: 'quiet, noiseless', antonyms: 'loud, noisy', questionPrompt: 'Which adjective describes being completely quiet with no sound?' },
-  { word: 'temporary', level: 'B2', pos: 'Adj', tr: 'geçici', definition: 'Lasting for only a limited period of time.', synonyms: 'short-term, brief', antonyms: 'permanent', questionPrompt: 'Which adjective refers to lasting for only a limited period of time?' },
-  { word: 'urgent', level: 'B2', pos: 'Adj', tr: 'acil', definition: 'Requiring immediate attention or action.', synonyms: 'pressing, critical', antonyms: 'unimportant', questionPrompt: 'Which adjective refers to requiring immediate attention or action?' },
-  { word: 'valuable', level: 'B1', pos: 'Adj', tr: 'değerli, kıymetli', definition: 'Worth a lot of money or very useful.', synonyms: 'precious, useful', antonyms: 'worthless', questionPrompt: 'Which adjective describes being worth a lot of money or very useful?' },
-  { word: 'wealthy', level: 'B1', pos: 'Adj', tr: 'zengin, varlıklı', definition: 'Having plenty of money or property.', synonyms: 'rich, affluent', antonyms: 'poor', questionPrompt: 'Which adjective describes having plenty of money or property?' },
-  { word: 'taxi', level: 'A1', pos: 'Noun', tr: 'taksi', definition: 'A car with a driver that takes passengers where they want to go for a fare.', synonyms: 'cab', antonyms: '', questionPrompt: 'Which noun means a car with a driver that takes passengers for a fare?' },
-  { word: 'youth', level: 'B1', pos: 'Noun', tr: 'gençlik', definition: 'The time of life when someone is young.', synonyms: 'adolescence', antonyms: 'old age', questionPrompt: 'Which noun describes the time of life when someone is young?' },
-  { word: 'amazing', level: 'A1', pos: 'Adj', tr: 'şaşırtıcı, harika', definition: 'Causing great surprise or admiration.', synonyms: 'wonderful, incredible', antonyms: 'ordinary, boring', questionPrompt: 'Which adjective means causing great surprise or admiration?' }
+  { word: 'apple', level: 'A1', pos: 'Noun', tr: 'elma', definition: 'A round fruit with red, green, or yellow skin.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a round fruit with red or green skin?' },
+  { word: 'book', level: 'A1', pos: 'Noun', tr: 'kitap', definition: 'A set of printed pages fastened together inside a cover.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun has printed pages inside a cover that you read?' },
+  { word: 'cat', level: 'A1', pos: 'Noun', tr: 'kedi', definition: 'A small animal with fur and four legs kept as a pet.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a small furry pet that says meow?' },
+  { word: 'dog', level: 'A1', pos: 'Noun', tr: 'köpek', definition: 'A common animal with four legs that barks.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a loyal four-legged pet that barks?' },
+  { word: 'eat', level: 'A1', pos: 'Verb', tr: 'yemek yemek', definition: 'To put food into the mouth and chew and swallow it.', synonyms: 'consume', antonyms: '', questionPrompt: 'Which A1 verb means taking food into your mouth and swallowing it?' },
+  { word: 'friend', level: 'A1', pos: 'Noun', tr: 'arkadaş', definition: 'A person you know well and like.', synonyms: 'buddy, pal', antonyms: 'enemy', questionPrompt: 'Which A1 noun means someone you like and spend time with?' },
+  { word: 'good', level: 'A1', pos: 'Adj', tr: 'iyi', definition: 'Of a high standard or pleasant.', synonyms: 'nice, fine', antonyms: 'bad', questionPrompt: 'Which A1 adjective means pleasant or of a high standard?' },
+  { word: 'house', level: 'A1', pos: 'Noun', tr: 'ev', definition: 'A building where people live.', synonyms: 'home', antonyms: '', questionPrompt: 'Which A1 noun is a building where a family lives?' },
+  { word: 'ice', level: 'A1', pos: 'Noun', tr: 'buz', definition: 'Water frozen into a solid state.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is water frozen into a hard solid?' },
+  { word: 'jump', level: 'A1', pos: 'Verb', tr: 'zıplamak, atlamak', definition: 'To push yourself off the ground into the air.', synonyms: 'leap, hop', antonyms: '', questionPrompt: 'Which A1 verb means pushing off the ground into the air?' },
+  { word: 'key', level: 'A1', pos: 'Noun', tr: 'anahtar', definition: 'A metal piece used to open a lock or start a car.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is used to unlock a door?' },
+  { word: 'love', level: 'A1', pos: 'Verb', tr: 'sevmek', definition: 'To feel strong affection for someone or something.', synonyms: 'like, adore', antonyms: 'hate', questionPrompt: 'Which A1 verb means having strong affection for someone or something?' },
+  { word: 'milk', level: 'A1', pos: 'Noun', tr: 'süt', definition: 'A white liquid produced by cows.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a white drink that comes from cows?' },
+  { word: 'name', level: 'A1', pos: 'Noun', tr: 'isim, ad', definition: 'The word or words that a person or thing is known by.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is what a person or thing is called?' },
+  { word: 'open', level: 'A1', pos: 'Verb', tr: 'açmak', definition: 'To move a door or window so things can go through.', synonyms: '', antonyms: 'close', questionPrompt: 'Which A1 verb means moving a door so you can enter?' },
+  { word: 'pen', level: 'A1', pos: 'Noun', tr: 'tükenmez kalem', definition: 'An instrument for writing or drawing with ink.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is used for writing with ink on paper?' },
+  { word: 'quiet', level: 'A1', pos: 'Adj', tr: 'sessiz, sakin', definition: 'Making very little or no noise.', synonyms: 'silent', antonyms: 'noisy, loud', questionPrompt: 'Which A1 adjective means making very little or no noise?' },
+  { word: 'run', level: 'A1', pos: 'Verb', tr: 'koşmak', definition: 'To move faster than a walk using your legs.', synonyms: 'jog, sprint', antonyms: 'walk', questionPrompt: 'Which A1 verb means moving quickly on foot?' },
+  { word: 'school', level: 'A1', pos: 'Noun', tr: 'okul', definition: 'A place where children go to be educated.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is the place where students study and learn?' },
+  { word: 'tree', level: 'A1', pos: 'Noun', tr: 'ağaç', definition: 'A tall plant with a wooden trunk and branches.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a tall plant with wood, leaves, and branches?' },
+  { word: 'umbrella', level: 'A1', pos: 'Noun', tr: 'şemsiye', definition: 'An object used to protect yourself from rain or sun.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun do you open to stay dry in the rain?' },
+  { word: 'very', level: 'A1', pos: 'Adv', tr: 'çok', definition: 'Used to add force to an adjective or adverb.', synonyms: 'extremely', antonyms: '', questionPrompt: 'Which A1 adverb makes an adjective stronger, like in "very good"?' },
+  { word: 'water', level: 'A1', pos: 'Noun', tr: 'su', definition: 'A clear liquid without color or taste that we drink.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is the clear liquid we drink every day?' },
+  { word: 'box', level: 'A1', pos: 'Noun', tr: 'kutu', definition: 'A container with flat sides and a lid.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a square container with sides and a lid?' },
+  { word: 'yellow', level: 'A1', pos: 'Adj', tr: 'sarı', definition: 'Having the color of lemon or gold.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 adjective describes the color of a ripe lemon?' },
+  { word: 'zoo', level: 'A1', pos: 'Noun', tr: 'hayvanat bahçesi', definition: 'A park where wild animals are kept for people to see.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a place where you can see many wild animals?' },
+  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect.', synonyms: 'advantage', antonyms: 'disadvantage', questionPrompt: 'Which A2 noun means a helpful or positive result?' },
+  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To find a number or amount by using math.', synonyms: 'compute', antonyms: '', questionPrompt: 'Which B1 verb means finding an amount or total using numbers?' },
+  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek', definition: 'To leave a place or thing permanently.', synonyms: 'leave, desert', antonyms: 'keep, stay', questionPrompt: 'Which B2 verb means leaving a place or thing behind for good?' }
 ];
 
 const state = {
@@ -1101,6 +1095,10 @@ window.addEventListener('DOMContentLoaded', () => {
   updateTournamentPoolBadge();
   document.getElementById('inputApiUrl').value = state.apiUrl;
   if (state.apiUrl) fetchWordsFromSheet();
+});
+
+window.addEventListener('resize', () => {
+  if (state.deck.length) renderWheel();
 });
 
 function getAudioContext() {
@@ -1160,9 +1158,7 @@ function playSfx(kind) {
 function handleCustomIntroAudio(input) {
   const file = input.files && input.files[0];
   if (!file) return;
-  if (state.customIntroAudioUrl) {
-    URL.revokeObjectURL(state.customIntroAudioUrl);
-  }
+  if (state.customIntroAudioUrl) URL.revokeObjectURL(state.customIntroAudioUrl);
   state.customIntroAudioUrl = URL.createObjectURL(file);
   state.customIntroAudioName = file.name;
   state.customIntroAudioEl = new Audio(state.customIntroAudioUrl);
@@ -1211,16 +1207,14 @@ function previewStartSound() {
 function toggleSoundEnabled() {
   state.soundEnabled = !state.soundEnabled;
   localStorage.setItem('passaparola_sound_enabled', String(state.soundEnabled));
-  if (!state.soundEnabled && state.customIntroAudioEl) {
-    state.customIntroAudioEl.pause();
-  }
+  if (!state.soundEnabled && state.customIntroAudioEl) state.customIntroAudioEl.pause();
   updateSoundToggleUI();
 }
 
 function updateSoundToggleUI() {
   const btn = document.getElementById('btnSoundToggle');
   if (!btn) return;
-  btn.textContent = state.soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+  btn.textContent = state.soundEnabled ? '🔊 Ses' : '🔇 Kapalı';
   btn.classList.toggle('active', state.soundEnabled);
   btn.classList.toggle('muted', !state.soundEnabled);
 }
@@ -1238,11 +1232,11 @@ function resetTournamentUsedPool() {
 
 function setDeviceMode(mode) {
   state.deviceMode = mode;
+  document.body.classList.toggle('mobile-view', mode === 'mobile');
   document.getElementById('btnViewSmart').classList.toggle('active', mode === 'smartboard');
   document.getElementById('btnViewMobile').classList.toggle('active', mode === 'mobile');
   const stage = document.getElementById('stageContainer');
   stage.className = mode === 'smartboard' ? 'stage-smartboard' : 'stage-mobile';
-  document.getElementById('mobileReopenBtn').classList.toggle('hidden', mode !== 'mobile');
   if (state.deck.length) renderWheel();
 }
 
@@ -1299,9 +1293,13 @@ function toggleLevel(btn) {
   } else {
     document.querySelector('#levelChips .chip[data-lvl="ALL"]').classList.remove('active');
     btn.classList.toggle('active');
-    const activeLvls = allBtns.filter(b => b.classList.contains('active') && b.dataset.lvl !== 'ALL').map(b => b.dataset.lvl);
+    const activeLvls = allBtns
+      .filter(b => b.classList.contains('active') && b.dataset.lvl !== 'ALL')
+      .map(b => b.dataset.lvl);
     state.selectedLevels = activeLvls.length ? activeLvls : ['A1'];
-    if (!activeLvls.length) document.querySelector('#levelChips .chip[data-lvl="A1"]').classList.add('active');
+    if (!activeLvls.length) {
+      document.querySelector('#levelChips .chip[data-lvl="A1"]').classList.add('active');
+    }
   }
 }
 
@@ -1382,19 +1380,26 @@ function clearApiUrl() {
 }
 
 function buildDeck() {
-  const filtered = state.wordBank.filter(w => state.selectedLevels.includes(w.level));
-  const pool = filtered.length >= 26 ? filtered : state.wordBank;
+  const allowedLevels = state.selectedLevels.map(l => l.toUpperCase());
+  const levelPool = state.wordBank.filter(w => allowedLevels.includes(String(w.level || '').toUpperCase()));
+  const fallbackLevelPool = FALLBACK_WORDS.filter(w => allowedLevels.includes(String(w.level || '').toUpperCase()));
   const usedInThisDeck = new Set();
 
   return ALPHABET.map(letter => {
     const isContains = CONTAINS_LETTERS.includes(letter);
     const matchFn = w => {
-      const clean = w.word.toLowerCase();
+      const clean = String(w.word || '').toLowerCase().trim();
+      if (!clean) return false;
       return isContains ? clean.includes(letter.toLowerCase()) : clean.startsWith(letter.toLowerCase());
     };
 
-    let candidates = pool.filter(matchFn);
-    if (!candidates.length) candidates = FALLBACK_WORDS.filter(matchFn);
+    let candidates = levelPool.filter(matchFn);
+    if (!candidates.length) {
+      candidates = fallbackLevelPool.filter(matchFn);
+    }
+    if (!candidates.length && fallbackLevelPool.length) {
+      candidates = [fallbackLevelPool[Math.floor(Math.random() * fallbackLevelPool.length)]];
+    }
 
     let freshCandidates = candidates.filter(w => {
       const key = w.word.toLowerCase();
@@ -1449,10 +1454,11 @@ function startGame() {
   }
 
   const className = document.getElementById('inputClassName').value.trim();
-  document.getElementById('hudPlayerInfo').textContent = `${studentName}${className ? ' (' + className + ')' : ''} • ${state.playMode === 'teacher' ? 'Teacher Mode' : 'Student Mode'}`;
+  document.getElementById('hudPlayerInfo').textContent = `${studentName}${className ? ' (' + className + ')' : ''} • ${state.selectedLevels.join(',')} • ${state.playMode === 'teacher' ? 'Teacher' : 'Student'}`;
 
-  document.getElementById('teacherControls').classList.toggle('hidden', state.playMode !== 'teacher');
-  document.getElementById('studentControls').classList.toggle('hidden', state.playMode !== 'student');
+  const isTeacher = state.playMode === 'teacher';
+  document.getElementById('teacherControls').classList.toggle('hidden', !isTeacher);
+  document.getElementById('studentControls').classList.toggle('hidden', isTeacher);
 
   showScreen('gameScreen');
   renderWheel();
@@ -1460,14 +1466,17 @@ function startGame() {
   renderCurrentQuestion(true);
   startClock();
 
-  if (state.playMode === 'student') startVoiceRecognition();
+  if (!isTeacher) {
+    startVoiceRecognition();
+  }
 }
 
 function renderWheel() {
   const wheel = document.getElementById('wheelBox');
   wheel.querySelectorAll('.letter-node').forEach(n => n.remove());
-  const size = wheel.offsetWidth || 500;
-  const radius = size * 0.43;
+  const size = wheel.offsetWidth || (state.deviceMode === 'mobile' ? 270 : 500);
+  const nodeSize = state.deviceMode === 'mobile' ? 24 : 40;
+  const radius = size * 0.42;
   const center = size / 2;
 
   state.deck.forEach((item, idx) => {
@@ -1479,8 +1488,11 @@ function renderWheel() {
     node.className = 'letter-node';
     if (item.status !== 'pending') node.classList.add(item.status);
     if (idx === state.currentIndex) node.classList.add('active');
-    node.style.left = `${x - 20}px`;
-    node.style.top = `${y - 20}px`;
+    node.style.width = `${nodeSize}px`;
+    node.style.height = `${nodeSize}px`;
+    node.style.fontSize = state.deviceMode === 'mobile' ? '0.68rem' : '0.95rem';
+    node.style.left = `${x - nodeSize / 2}px`;
+    node.style.top = `${y - nodeSize / 2}px`;
     node.textContent = item.letter;
     wheel.appendChild(node);
   });
@@ -1545,7 +1557,7 @@ function renderCurrentQuestion(animate = false) {
       setTimeout(() => {
         populateQuestionContent(item);
         panel.classList.remove('folding');
-      }, 150);
+      }, 120);
     });
   } else {
     populateQuestionContent(item);
@@ -1593,11 +1605,6 @@ function revealNextClue() {
   populateQuestionContent(state.deck[state.currentIndex]);
 }
 
-function toggleMobileCard(open) {
-  const panel = document.getElementById('questionPanel');
-  panel.classList.toggle('folding', !open);
-}
-
 function markAnswer(result) {
   if (!state.gameActive) return;
   if (result === 'pass' && state.passCancelledForCurrent) return;
@@ -1609,16 +1616,12 @@ function markAnswer(result) {
   state.history.push({ index: idx, prevStatus });
   state.deck[idx].status = result;
 
-  if (state.deviceMode === 'mobile') {
-    toggleMobileCard(false);
-  }
-
   updateHUD();
   renderWheel();
 
   setTimeout(() => {
     advanceTurn();
-  }, state.deviceMode === 'mobile' ? 360 : 180);
+  }, 160);
 }
 
 function undoLastAction() {
@@ -1712,62 +1715,82 @@ function renderClock() {
   el.classList.toggle('danger', state.timeMode === 'timer' && sec <= 15);
 }
 
+function restartMicNow() {
+  startVoiceRecognition();
+}
+
 function startVoiceRecognition() {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const statusEl = document.getElementById('micStateText');
   const heardEl = document.getElementById('heardTranscript');
 
   if (!SpeechRec) {
-    statusEl.textContent = 'Bu tarayıcı SpeechRecognition desteklemiyor (Chrome veya Edge kullanın).';
+    statusEl.textContent = 'Bu tarayıcı SpeechRecognition desteklemiyor (Chrome kullanın).';
     return;
   }
 
   if (state.recognition) {
-    try { state.recognition.abort(); } catch (e) {}
+    try {
+      state.recognition.onend = null;
+      state.recognition.abort();
+    } catch (e) {}
   }
 
   const rec = new SpeechRec();
   rec.lang = 'en-US';
   rec.continuous = false;
   rec.interimResults = true;
-  rec.maxAlternatives = 3;
+  rec.maxAlternatives = 5;
 
   rec.onstart = () => {
-    statusEl.textContent = 'Dinleniyor... İngilizce kelimeyi söyleyin';
+    statusEl.textContent = '🎙️ Dinleniyor... İngilizce kelimeyi söyleyin';
+  };
+
+  rec.onaudiostart = () => {
+    statusEl.textContent = '🎙️ Ses girişi aktif — konuşabilirsiniz';
   };
 
   rec.onerror = (event) => {
     if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-      statusEl.textContent = 'Mikrofon izni engelli. Adres çubuğundan İzin Ver seçin.';
+      statusEl.textContent = 'Mikrofon izni verilmedi. Tarayıcı site ayarlarından İzin Ver seçin.';
     } else if (event.error === 'network') {
-      statusEl.textContent = 'Ses tanıma sunucusuna bağlanılamadı (VPN/ağ engelini kontrol edin).';
+      statusEl.textContent = 'Ses servisine erişilemedi (VPN/ağ/DNS kontrol edin).';
     } else if (event.error === 'no-speech') {
-      statusEl.textContent = 'Ses algılanamadı, tekrar deneyin...';
+      statusEl.textContent = 'Ses duyulmadı, yeniden dinleniyor...';
     } else {
-      statusEl.textContent = `Ses tanıma hatası: ${event.error}`;
+      statusEl.textContent = `Ses durumu: ${event.error}`;
     }
   };
 
   rec.onresult = (event) => {
     if (!state.gameActive || state.playMode !== 'student') return;
 
-    let fullText = '';
+    const collected = [];
     for (let i = 0; i < event.results.length; i++) {
-      fullText += ' ' + event.results[i][0].transcript;
+      for (let j = 0; j < event.results[i].length; j++) {
+        const alt = event.results[i][j].transcript.trim().toLowerCase();
+        if (alt) collected.push(alt);
+      }
     }
 
-    const transcript = fullText.trim().toLowerCase();
-    if (!transcript) return;
-    heardEl.textContent = `Algılanan: "${transcript}"`;
+    const joined = collected.join(' | ');
+    if (!joined) return;
+    heardEl.textContent = `Algılanan: "${joined}"`;
 
-    const tokens = transcript.replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean);
-    if (tokens.includes('pass') || tokens.includes('pas')) {
+    const allWords = joined
+      .replace(/[^a-z\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+    if (allWords.includes('pass') || allWords.includes('pas')) {
       markAnswer('pass');
       return;
     }
 
-    const target = state.deck[state.currentIndex].wordData.word.toLowerCase().replace(/[^a-z]/g, '');
-    if (target && (tokens.includes(target) || transcript.replace(/[^a-z]/g, '').includes(target))) {
+    const currentItem = state.deck[state.currentIndex];
+    if (!currentItem) return;
+    const target = String(currentItem.wordData.word || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (target && allWords.includes(target)) {
       markAnswer('correct');
     }
   };
@@ -1775,8 +1798,10 @@ function startVoiceRecognition() {
   rec.onend = () => {
     if (state.gameActive && state.playMode === 'student') {
       setTimeout(() => {
-        try { rec.start(); } catch (e) {}
-      }, 150);
+        if (state.gameActive && state.playMode === 'student') {
+          startVoiceRecognition();
+        }
+      }, 220);
     }
   };
 
@@ -1784,17 +1809,22 @@ function startVoiceRecognition() {
   try {
     rec.start();
   } catch (e) {
-    statusEl.textContent = 'Ses tanıma başlatılamadı.';
+    statusEl.textContent = 'Mikrofon başlatılamadı; "Mikrofonu Yenile" butonuna basın.';
   }
 }
-  
+
 function finishGame(reason) {
   state.gameActive = false;
   state.inPassRound = false;
   state.answerRevealed = false;
   state.passCancelledForCurrent = false;
   clearInterval(state.timerInterval);
-  if (state.recognition) { try { state.recognition.stop(); } catch (e) {} }
+  if (state.recognition) {
+    try {
+      state.recognition.onend = null;
+      state.recognition.abort();
+    } catch (e) {}
+  }
 
   playSfx('finish');
 
@@ -1920,7 +1950,12 @@ function goHome() {
   state.answerRevealed = false;
   state.passCancelledForCurrent = false;
   clearInterval(state.timerInterval);
-  if (state.recognition) { try { state.recognition.stop(); } catch (e) {} }
+  if (state.recognition) {
+    try {
+      state.recognition.onend = null;
+      state.recognition.abort();
+    } catch (e) {}
+  }
   showScreen('setupScreen');
 }
 

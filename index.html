@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>İngilizce Kelime Oyunları Arenası — Passaparola</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #131c31;
+    --panel-2: #1a2642;
+    --border: rgba(255,255,255,0.1);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --green: #22c55e;
+    --green-dark: #15803d;
+    --red: #ef4444;
+    --red-dark: #b91c1c;
+    --orange: #f59e0b;
+    --orange-dark: #b45309;
+    --idle: #1e293b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #16223d 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    background: rgba(11, 18, 32, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill-btn {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: .2s;
+  }
+  .pill-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .pill-btn.active { background: var(--accent); color: #06101f; border-color: var(--accent); }
+  .pill-btn.muted { opacity: 0.65; border-color: rgba(239,68,68,0.4); }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px;
+  }
+  .hidden { display: none !important; }
+
+  .arena-header { text-align: center; margin: 10px 0 24px; }
+  .arena-header h1 { font-size: clamp(1.5rem, 3vw, 2.3rem); margin-bottom: 6px; }
+  .arena-header p { color: var(--muted); font-size: 0.95rem; }
+
+  .game-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .game-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .game-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .game-card.locked { opacity: 0.55; }
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    width: fit-content;
+  }
+
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+  }
+  .seg-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .seg-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: .2s;
+    text-align: center;
+  }
+  .seg-btn.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.28));
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .input, select, input[type="file"] {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .input:focus, select:focus { border-color: var(--accent); }
+
+  .audio-custom-box {
+    background: var(--panel-2);
+    border: 1px dashed rgba(56,189,248,0.4);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+  }
+  .audio-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .dial-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .dial-circle {
+    position: relative;
+    width: 156px;
+    height: 156px;
+    display: grid;
+    place-items: center;
+    user-select: none;
+  }
+  .dial-circle svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+  .dial-value { text-align: center; z-index: 2; }
+  .dial-value strong { font-size: 1.9rem; display: block; color: var(--accent); }
+  .dial-value span { font-size: 0.78rem; color: var(--muted); }
+  .dial-controls { display: flex; gap: 8px; align-items: center; }
+  .dial-step {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .dial-step:hover { border-color: var(--accent); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .chip.active {
+    background: var(--accent);
+    color: #06101f;
+    border-color: var(--accent);
+  }
+
+  .hint-list { display: flex; flex-direction: column; gap: 8px; }
+  .hint-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 11px;
+    gap: 8px;
+  }
+  .hint-left { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; }
+  .hint-arrows button {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .start-bar {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  .primary-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border: none;
+    padding: 15px 34px;
+    border-radius: 14px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+    transition: .2s;
+  }
+  .primary-btn:hover { transform: translateY(-2px); }
+
+  .game-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+  .hud-stats { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .stat-pill {
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    background: var(--panel-2);
+  }
+  .stat-green { color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
+  .stat-red { color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+  .stat-orange { color: var(--orange); border: 1px solid rgba(245,158,11,0.35); }
+
+  .timer-display {
+    font-size: 1.65rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    padding: 6px 18px;
+    border-radius: 12px;
+    background: #09101e;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+  .timer-display.danger { color: var(--red); border-color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .6; } }
+
+  .stage-smartboard {
+    display: grid;
+    grid-template-columns: minmax(440px, 1.05fr) minmax(420px, 0.95fr);
+    gap: 22px;
+    align-items: center;
+    min-height: calc(100vh - 180px);
+  }
+  .stage-mobile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 170px);
+  }
+
+  .wheel-box {
+    position: relative;
+    width: min(560px, 90vw);
+    height: min(560px, 90vw);
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+  }
+  .wheel-center-info {
+    width: 44%;
+    height: 44%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #182647 0%, #0f172a 100%);
+    border: 2px solid rgba(56,189,248,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+  }
+  .wheel-center-letter {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .wheel-center-rule {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+  }
+  .letter-node {
+    position: absolute;
+    width: clamp(34px, 4.3vw, 46px);
+    height: clamp(34px, 4.3vw, 46px);
+    border-radius: 50%;
+    background: var(--idle);
+    border: 2px solid rgba(255,255,255,0.22);
+    color: #fff;
+    font-weight: 800;
+    font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+    display: grid;
+    place-items: center;
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .letter-node.correct { background: var(--green); border-color: #bbf7d0; color: #052e16; }
+  .letter-node.wrong { background: var(--red); border-color: #fecaca; color: #fff; }
+  .letter-node.pass { background: var(--orange); border-color: #fde68a; color: #1c1917; }
+  .letter-node.active {
+    transform: scale(1.32);
+    border: 3px solid #fff;
+    box-shadow: 0 0 22px var(--accent);
+    z-index: 10;
+  }
+
+  .question-panel {
+    background: var(--panel);
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    transform-origin: left center;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .stage-smartboard .question-panel.folding {
+    transform: perspective(1000px) rotateY(-65deg) scaleX(0.75);
+    opacity: 0.15;
+  }
+
+  .stage-mobile .question-panel {
+    position: fixed;
+    left: 50%;
+    top: 52%;
+    width: min(92vw, 480px);
+    transform: translate(-50%, -50%) scale(1);
+    transform-origin: center center;
+    z-index: 30;
+    padding: 20px;
+  }
+  .stage-mobile .question-panel.folding {
+    transform: translate(-50%, -50%) scale(0.18) rotate(-8deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mobile-reopen-btn {
+    margin-top: 14px;
+    background: var(--accent);
+    color: #06101f;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .rule-badge {
+    background: rgba(56,189,248,0.16);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,0.4);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .level-badge {
+    background: var(--panel-2);
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .main-question-banner {
+    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(99,102,241,0.14));
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .main-question-banner small {
+    display: block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .main-question-banner p {
+    font-size: clamp(1.08rem, 1.9vw, 1.38rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff;
+  }
+
+  .answer-reveal-box {
+    background: rgba(34, 197, 94, 0.14);
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .answer-reveal-box small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #86efac;
+  }
+  .answer-word {
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 900;
+    color: #4ade80;
+    letter-spacing: 0.4px;
+  }
+  .answer-tr {
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  .clue-stack { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; }
+  .clue-box {
+    background: var(--panel-2);
+    border-left: 4px solid var(--accent);
+    padding: 12px 15px;
+    border-radius: 12px;
+  }
+  .clue-box small {
+    display: block;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .clue-box p { font-size: clamp(0.98rem, 1.6vw, 1.18rem); line-height: 1.4; font-weight: 600; }
+
+  .next-clue-btn {
+    background: rgba(99,102,241,0.18);
+    border: 1px dashed var(--accent-2);
+    color: #c7d2fe;
+    padding: 10px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.88rem;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .next-clue-btn:hover { background: rgba(99,102,241,0.28); }
+
+  .teacher-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .act-btn {
+    border: none;
+    border-radius: 15px;
+    padding: 17px 14px;
+    font-size: 1.08rem;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+    transition: transform .12s, filter .15s, opacity .15s;
+  }
+  .act-btn:active:not(:disabled) { transform: scale(0.97); }
+  .act-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    filter: grayscale(0.7);
+  }
+  .btn-check {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    font-size: 1.15rem;
+  }
+  .btn-check.revealed {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border: 1px solid #4ade80;
+    color: #86efac;
+  }
+  .btn-correct { background: linear-gradient(135deg, var(--green), var(--green-dark)); grid-column: span 2; font-size: 1.22rem; }
+  .btn-pass { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #111827; }
+  .btn-wrong { background: linear-gradient(135deg, var(--red), var(--red-dark)); }
+  .btn-undo {
+    grid-column: span 2;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 11px;
+    font-size: 0.9rem;
+  }
+
+  .student-controls { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .mic-status {
+    width: 100%;
+    background: #0b1326;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .mic-wave {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 8px;
+    animation: pulse 1s infinite;
+  }
+
+  .end-card {
+    max-width: 960px;
+    margin: 10px auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .sum-box { background: var(--panel-2); padding: 14px; border-radius: 14px; text-align: center; }
+  .sum-box strong { display: block; font-size: 1.7rem; }
+  .word-review-list {
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin: 16px 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--panel-2); color: var(--muted); position: sticky; top: 0; }
+  .status-dot {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.75rem;
+  }
+  .st-correct { background: rgba(34,197,94,0.2); color: var(--green); }
+  .st-wrong { background: rgba(239,68,68,0.2); color: var(--red); }
+  .st-pass { background: rgba(245,158,11,0.2); color: var(--orange); }
+
+  @media (max-width: 960px) {
+    .stage-smartboard { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">ARENA • MODÜL 1</span>
+    <span>İngilizce Kelime Oyunları — Passaparola</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="pill-btn active" id="btnSoundToggle" onclick="toggleSoundEnabled()">🔊 Ses Açık</button>
+    <button class="pill-btn" id="btnViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Akıllı Tahta</button>
+    <button class="pill-btn" id="btnViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
+    <button class="pill-btn" onclick="openModal('leaderboardView')">🏆 Leaderboard</button>
+    <button class="pill-btn" onclick="openModal('apiView')">🔗 Google Sheets API</button>
+    <button class="pill-btn" onclick="goHome()">🏠 Ana Menü</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <section id="setupScreen">
+    <div class="arena-header">
+      <h1>İngilizce Kelime Oyunları Arenası</h1>
+      <p>Tüm Lise Öğrencileri ve İngilizce Öğrenenler İçin Oxford 3000 Kelime Platformu</p>
+    </div>
+
+    <div class="game-cards">
+      <div class="game-card selected">
+        <span class="tag">AKTİF • MODÜL 1</span>
+        <div>
+          <h3>Passaparola (A–Z Çember)</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">26 harflik dairesel kelime yarışması, Teacher & Student Mode.</p>
+        </div>
+        <strong style="color:var(--accent);font-size:.85rem;">✓ Aşağıdan ayarları seçip başlat</strong>
+      </div>
+      <div class="game-card locked">
+        <span class="tag">YAKINDA • MODÜL 2</span>
+        <div>
+          <h3>Kelime Oyunu</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">Harf alarak Oxford 3000 kelimelerini tahmin etme.</p>
+        </div>
+      </div>
+      <div class="game-card locked">
+        <span class="tag">YAKINDA • MODÜL 3</span>
+        <div>
+          <h3>Tabu & Yasaklı Kelimeler</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">Synonyms ve yasaklı kelimelerle takım anlatım oyunu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-grid">
+      <div class="card">
+        <h3>1. Oyun Modu ve Oyuncu Bilgisi</h3>
+        <div class="seg-group">
+          <button class="seg-btn active" id="modeTeacher" onclick="setPlayMode('teacher')">👨‍🏫 Teacher Mode<br><small style="font-weight:400;color:var(--muted)">Akıllı Tahta / Butonlu</small></button>
+          <button class="seg-btn" id="modeStudent" onclick="setPlayMode('student')">🎙️ Student Mode<br><small style="font-weight:400;color:var(--muted)">Sesli / Mikrofonlu</small></button>
+        </div>
+
+        <div id="teacherTournamentToggle" class="seg-group">
+          <button class="seg-btn active" id="tournSingle" onclick="setTournamentMode(false)">Tek Oyun</button>
+          <button class="seg-btn" id="tournMulti" onclick="setTournamentMode(true)">🏅 Turnuva Modu</button>
+        </div>
+
+        <div class="field hidden" id="tournamentNameField">
+          <label>Turnuva Adı</label>
+          <input class="input" id="inputTournamentName" placeholder="Örn: 10. Sınıf İngilizce Turnuvası" onchange="resetTournamentUsedPool()" />
+          <div id="tournamentPoolInfo" style="font-size:.78rem;color:var(--accent);margin-top:5px;">Turnuva havuzu: 0 kelime kullanıldı</div>
+        </div>
+
+        <div class="field">
+          <label>Öğrenci / Oyuncu Adı *</label>
+          <input class="input" id="inputStudentName" placeholder="Adı soyadı girin..." />
+        </div>
+
+        <div class="field">
+          <label>Sınıf / Grup</label>
+          <input class="input" id="inputClassName" placeholder="Örn: 9-A, 11-B veya Bireysel" />
+        </div>
+
+        <div class="audio-custom-box">
+          <label style="display:block;font-size:.8rem;color:var(--accent);font-weight:700;margin-bottom:6px;">🎵 Özel Passaparola Başlangıç Sesi (İsteğe Bağlı)</label>
+          <input type="file" id="customIntroAudioInput" accept="audio/*" onchange="handleCustomIntroAudio(this)" />
+          <div class="audio-status-row">
+            <span id="customAudioStatus">Varsayılan açılış sesi aktif</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="pill-btn" style="padding:4px 9px;font-size:.75rem;" onclick="previewStartSound()">▶ Test</button>
+              <button type="button" class="pill-btn" style="padding:4px 9px;font-size:.75rem;" onclick="clearCustomIntroAudio()">Sıfırla</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Zamanlayıcı Modu</h3>
+        <div class="seg-group">
+          <button class="seg-btn active" id="timeTimer" onclick="setTimeMode('timer')">⏳ Timer Mode<br><small style="font-weight:400;color:var(--muted)">Ayarlı Geri Sayım</small></button>
+          <button class="seg-btn" id="timeRally" onclick="setTimeMode('rally')">⏱️ Rally Mode<br><small style="font-weight:400;color:var(--muted)">Kronometre (Düz)</small></button>
+        </div>
+
+        <div id="timerDialBox" class="dial-wrap">
+          <div class="dial-circle">
+            <svg width="156" height="156">
+              <circle cx="78" cy="78" r="66" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"></circle>
+              <circle id="dialProgress" cx="78" cy="78" r="66" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="207"></circle>
+            </svg>
+            <div class="dial-value">
+              <strong id="dialSecondsText">120</strong>
+              <span>saniye</span>
+            </div>
+          </div>
+          <div class="dial-controls">
+            <button class="dial-step" onclick="adjustTimer(-15)">−15</button>
+            <button class="dial-step" onclick="adjustTimer(-5)">−5</button>
+            <button class="dial-step" onclick="adjustTimer(5)">+5</button>
+            <button class="dial-step" onclick="adjustTimer(15)">+15</button>
+          </div>
+          <div class="chips" style="margin-top:6px;">
+            <button class="chip" onclick="setTimerSeconds(60)">60 sn</button>
+            <button class="chip" onclick="setTimerSeconds(90)">90 sn</button>
+            <button class="chip active" onclick="setTimerSeconds(120)">120 sn</button>
+            <button class="chip" onclick="setTimerSeconds(180)">180 sn</button>
+          </div>
+        </div>
+
+        <div id="rallyInfoBox" class="hidden" style="padding:26px 12px;text-align:center;color:var(--muted);">
+          <p style="font-size:1rem;color:var(--text);font-weight:700;margin-bottom:6px;">Kronometreli Rally Modu</p>
+          <p style="font-size:.88rem;">Süre 00:00'dan yukarı sayar. 26 harfi en yüksek doğru ve en kısa sürede tamamlama hedeflenir.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Seviye (Oxford 3000) ve Pas Akışı</h3>
+        <div class="field">
+          <label>CEFR Seviyesi Seçin</label>
+          <div class="chips" id="levelChips">
+            <button class="chip active" data-lvl="A1" onclick="toggleLevel(this)">A1</button>
+            <button class="chip" data-lvl="A2" onclick="toggleLevel(this)">A2</button>
+            <button class="chip" data-lvl="B1" onclick="toggleLevel(this)">B1</button>
+            <button class="chip" data-lvl="B2" onclick="toggleLevel(this)">B2</button>
+            <button class="chip" data-lvl="ALL" onclick="toggleLevel(this)">A1–B2 Karma</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px;">
+          <label>Tur Sonu Turuncu (Pas) Harf Geçişi</label>
+          <div class="seg-group">
+            <button class="seg-btn active" id="passAuto" onclick="setPassFlow('auto')">Otomatik Devam</button>
+            <button class="seg-btn" id="passManual" onclick="setPassFlow('manual')">Manuel Seçim</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Veri Kaynağı Durumu</label>
+          <div id="dbStatusBadge" style="font-size:.84rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;">
+            Hazır: Yerleşik Oxford 3000 örnek havuzu (API URL bağlanabilir)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. İpucu Seçimi ve Sıralaması</h3>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Soru üstte görünür; seçili ek ipuçları belirlediğin sırayla açılır.</p>
+        <div class="hint-list" id="hintOrderList"></div>
+      </div>
+    </div>
+
+    <div class="start-bar">
+      <button class="primary-btn" onclick="startGame()">🚀 Passaparola Oyununu Başlat</button>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="hidden">
+    <div class="game-hud">
+      <div class="hud-stats">
+        <strong id="hudPlayerInfo" style="color:var(--accent);">Oyuncu</strong>
+        <span class="stat-pill stat-green">✓ Doğru: <span id="hudCorrect">0</span></span>
+        <span class="stat-pill stat-red">✕ Yanlış: <span id="hudWrong">0</span></span>
+        <span class="stat-pill stat-orange">↻ Pas: <span id="hudPass">0</span></span>
+      </div>
+      <div class="timer-display" id="hudTimer">02:00</div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill-btn" onclick="finishGame('manual')">🏁 Oyunu Bitir</button>
+      </div>
+    </div>
+
+    <div id="stageContainer" class="stage-smartboard">
+      <div style="text-align:center;">
+        <div class="wheel-box" id="wheelBox">
+          <div class="wheel-center-info">
+            <div class="wheel-center-letter" id="centerLetter">A</div>
+            <div class="wheel-center-rule" id="centerRule">STARTS WITH A</div>
+          </div>
+        </div>
+        <button id="mobileReopenBtn" class="mobile-reopen-btn hidden" onclick="toggleMobileCard(true)">Soruyu Aç</button>
+      </div>
+
+      <div class="question-panel" id="questionPanel">
+        <div class="q-header">
+          <span class="rule-badge" id="qRuleBadge">STARTS WITH "A"</span>
+          <span class="level-badge" id="qLevelBadge">A1 • Noun</span>
+        </div>
+
+        <div class="main-question-banner">
+          <small>Soru</small>
+          <p id="mainQuestionText"></p>
+        </div>
+
+        <div class="answer-reveal-box hidden" id="answerRevealBox">
+          <div>
+            <small>Doğru Cevap</small>
+            <div class="answer-word" id="revealedWordText">—</div>
+          </div>
+          <div class="answer-tr" id="revealedTrText">—</div>
+        </div>
+
+        <div class="clue-stack" id="clueStack"></div>
+
+        <button class="next-clue-btn" id="btnNextClue" onclick="revealNextClue()">💡 Sonraki İpucunu Göster</button>
+
+        <div class="teacher-controls" id="teacherControls">
+          <button class="act-btn btn-check" id="btnCheckAnswer" onclick="triggerCheckAnswer()">👁️ CHECK (Cevabı Gör & Pası İptal Et)</button>
+          <button class="act-btn btn-correct" onclick="markAnswer('correct')">✓ DOĞRU (Yeşil)</button>
+          <button class="act-btn btn-pass" id="btnPassAnswer" onclick="markAnswer('pass')">↻ PAS (Turuncu)</button>
+          <button class="act-btn btn-wrong" onclick="markAnswer('wrong')">✕ YANLIŞ (Kırmızı)</button>
+          <button class="act-btn btn-undo" onclick="undoLastAction()">↩ Son İşlemi Geri Al (Undo)</button>
+        </div>
+
+        <div class="student-controls hidden" id="studentControls">
+          <div class="mic-status">
+            <div><span class="mic-wave"></span><strong id="micStateText">Dinleniyor... İngilizce cevabı söyleyin</strong></div>
+            <div id="heardTranscript" style="color:var(--accent);font-size:.9rem;margin-top:6px;">Algılanan: —</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
+            <button class="act-btn btn-pass" onclick="markAnswer('pass')">↻ Pas Geç</button>
+            <button class="act-btn btn-wrong" onclick="markAnswer('wrong')">✕ Bilemedim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="passPromptScreen" class="end-card hidden" style="text-align:center;">
+    <h2>İlk Tur Tamamlandı!</h2>
+    <p style="color:var(--muted);margin:10px 0 20px;">Çemberde <strong id="remainingPassCount" style="color:var(--orange);">0</strong> adet turuncu (Pas) harf bekliyor.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="primary-btn" onclick="continuePassRound()">↻ Turuncu Harflere Geç</button>
+      <button class="pill-btn" style="padding:14px 22px;" onclick="finishGame('completed')">Oyunu Şimdi Bitir</button>
+    </div>
+  </section>
+
+  <section id="endScreen" class="end-card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h2 id="endTitle">Oyun Tamamlandı</h2>
+        <p id="endSubtitle" style="color:var(--muted);font-size:.9rem;"></p>
+      </div>
+      <span id="saveStatusText" class="tag">Skor kaydedildi</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="sum-box"><strong style="color:var(--green);" id="endCorrect">0</strong><span>Doğru</span></div>
+      <div class="sum-box"><strong style="color:var(--red);" id="endWrong">0</strong><span>Yanlış</span></div>
+      <div class="sum-box"><strong style="color:var(--orange);" id="endPass">0</strong><span>Pas</span></div>
+      <div class="sum-box"><strong style="color:var(--accent);" id="endTime">00:00</strong><span id="endTimeLabel">Süre</span></div>
+    </div>
+
+    <h3 style="margin-top:12px;">Kelime Özeti (A–Z)</h3>
+    <div class="word-review-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Harf</th>
+            <th>Kural</th>
+            <th>Kelime</th>
+            <th>Türkçe Anlam</th>
+            <th>Durum</th>
+          </tr>
+        </thead>
+        <tbody id="reviewTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="tournamentBoardBox" class="hidden" style="margin-top:20px;">
+      <h3>🏅 Turnuva Skorboard</h3>
+      <div class="word-review-list">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Öğrenci</th>
+              <th>Sınıf</th>
+              <th>Doğru</th>
+              <th>Yanlış</th>
+              <th>Pas</th>
+              <th>Süre (sn)</th>
+            </tr>
+          </thead>
+          <tbody id="tournamentTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
+      <button class="primary-btn" id="btnNextTournamentStudent" onclick="nextTournamentStudent()">➕ Sıradaki Öğrenci (Turnuva)</button>
+      <button class="pill-btn" style="padding:14px 20px;" id="btnFinishTournament" onclick="showTournamentScoreboard()">🏆 Turnuvayı Bitir & Skorboard</button>
+      <button class="pill-btn" style="padding:14px 20px;" onclick="restartSameSettings()">🔄 Yeni Oyun</button>
+      <button class="pill-btn" style="padding:14px 20px;" onclick="goHome()">🏠 Ana Menü</button>
+    </div>
+  </section>
+
+  <section id="leaderboardView" class="end-card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h2>🏆 Student Mode Leaderboard</h2>
+      <button class="pill-btn" onclick="goHome()">✕ Kapat</button>
+    </div>
+    <div class="word-review-list">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Öğrenci</th>
+            <th>Sınıf</th>
+            <th>Seviye</th>
+            <th>Mod</th>
+            <th>Doğru</th>
+            <th>Süre</th>
+            <th>Puan</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardTableBody">
+          <tr><td colspan="8" style="color:var(--muted);">Henüz kayıt yok veya Google Sheets API bağlı değil.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="apiView" class="end-card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h2>🔗 Google Sheets Apps Script Bağlantısı</h2>
+      <button class="pill-btn" onclick="goHome()">✕ Kapat</button>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px;">
+      Google Sheets'te dağıttığın Apps Script <strong>Web Uygulaması URL'sini</strong> aşağıya yapıştır.
+    </p>
+    <div class="field">
+      <label>Web App URL (https://script.google.com/macros/s/.../exec)</label>
+      <input class="input" id="inputApiUrl" placeholder="https://script.google.com/macros/s/..." />
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="primary-btn" onclick="saveApiUrl()">Kaydet & Kelimeleri Yükle</button>
+      <button class="pill-btn" onclick="clearApiUrl()">Bağlantıyı Sıfırla</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const CONTAINS_LETTERS = ['Q', 'X', 'Z'];
+
+const FALLBACK_WORDS = [
+  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek, bırakmak', definition: 'To leave a place, thing, or person, usually forever.', synonyms: 'leave, desert, forsake', antonyms: 'stay, keep, retain', questionPrompt: 'Which verb means to leave a place, thing, or person, usually forever?' },
+  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect, or something intended to help.', synonyms: 'advantage, profit, gain', antonyms: 'disadvantage, harm', questionPrompt: 'Which noun means a helpful or good effect?' },
+  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To judge the number or amount of something by using information.', synonyms: 'compute, estimate, measure', antonyms: 'guess', questionPrompt: 'Which verb describes judging a number or amount using information?' },
+  { word: 'decade', level: 'B1', pos: 'Noun', tr: 'on yıl', definition: 'A period of ten years.', synonyms: 'ten years', antonyms: '', questionPrompt: 'Which noun describes a period of ten years?' },
+  { word: 'eager', level: 'B1', pos: 'Adj', tr: 'istekli, hevesli', definition: 'Wanting very much to do or have something.', synonyms: 'keen, enthusiastic', antonyms: 'reluctant', questionPrompt: 'Which adjective describes wanting very much to do or have something?' },
+  { word: 'familiar', level: 'B1', pos: 'Adj', tr: 'tanıdık, aşina', definition: 'Easy to recognize because of being seen or heard before.', synonyms: 'well-known', antonyms: 'unfamiliar, strange', questionPrompt: 'Which adjective describes being easy to recognize from past experience?' },
+  { word: 'generous', level: 'B1', pos: 'Adj', tr: 'cömert', definition: 'Willing to give money, help, or kindness freely.', synonyms: 'kind, giving', antonyms: 'selfish, mean', questionPrompt: 'Which adjective describes being willing to give help or money freely?' },
+  { word: 'hesitate', level: 'B2', pos: 'Verb', tr: 'tereddüt etmek', definition: 'To pause before acting or speaking because you are unsure.', synonyms: 'pause, delay', antonyms: 'proceed', questionPrompt: 'Which verb refers to pausing before acting because you are unsure?' },
+  { word: 'improve', level: 'A1', pos: 'Verb', tr: 'geliştirmek, iyileştirmek', definition: 'To make or become better.', synonyms: 'enhance, develop', antonyms: 'worsen', questionPrompt: 'Which verb means to make or become better?' },
+  { word: 'journey', level: 'A2', pos: 'Noun', tr: 'yolculuk, seyahat', definition: 'Travelling from one place to another.', synonyms: 'trip, voyage', antonyms: '', questionPrompt: 'Which noun means travelling from one place to another?' },
+  { word: 'knowledge', level: 'A2', pos: 'Noun', tr: 'bilgi', definition: 'Facts, information, and skills gained through learning or experience.', synonyms: 'understanding, awareness', antonyms: 'ignorance', questionPrompt: 'Which noun means facts and information gained through learning or experience?' },
+  { word: 'local', level: 'A2', pos: 'Adj', tr: 'yerel, mahalli', definition: 'Belonging to a nearby area or neighborhood.', synonyms: 'regional', antonyms: 'global, international', questionPrompt: 'Which adjective means belonging to a nearby area or neighborhood?' },
+  { word: 'maintain', level: 'B2', pos: 'Verb', tr: 'sürdürmek, bakım yapmak', definition: 'To keep something in good condition or continue it.', synonyms: 'preserve, sustain', antonyms: 'neglect', questionPrompt: 'Which verb refers to keeping something in good condition or continuing it?' },
+  { word: 'necessary', level: 'A2', pos: 'Adj', tr: 'gerekli, zorunlu', definition: 'Needed in order to achieve something.', synonyms: 'essential, required', antonyms: 'unnecessary, optional', questionPrompt: 'Which adjective means needed in order to achieve something?' },
+  { word: 'obvious', level: 'B1', pos: 'Adj', tr: 'açık, bariz', definition: 'Easy to see or understand without doubt.', synonyms: 'clear, evident', antonyms: 'hidden, unclear', questionPrompt: 'Which adjective describes being easy to see or understand without doubt?' },
+  { word: 'predict', level: 'B1', pos: 'Verb', tr: 'tahmin etmek, öngörmek', definition: 'To say what will happen in the future.', synonyms: 'forecast, foresee', antonyms: '', questionPrompt: 'Which verb describes saying what will happen in the future?' },
+  { word: 'liquid', level: 'B1', pos: 'Noun', tr: 'sıvı', definition: 'A substance that flows freely like water.', synonyms: 'fluid', antonyms: 'solid, gas', questionPrompt: 'Which noun describes a substance that flows freely like water?' },
+  { word: 'reliable', level: 'B1', pos: 'Adj', tr: 'güvenilir', definition: 'Able to be trusted to do what is expected.', synonyms: 'trustworthy, dependable', antonyms: 'unreliable', questionPrompt: 'Which adjective describes being able to be trusted to do what is expected?' },
+  { word: 'silent', level: 'B1', pos: 'Adj', tr: 'sessiz', definition: 'Completely quiet with no sound.', synonyms: 'quiet, noiseless', antonyms: 'loud, noisy', questionPrompt: 'Which adjective describes being completely quiet with no sound?' },
+  { word: 'temporary', level: 'B2', pos: 'Adj', tr: 'geçici', definition: 'Lasting for only a limited period of time.', synonyms: 'short-term, brief', antonyms: 'permanent', questionPrompt: 'Which adjective refers to lasting for only a limited period of time?' },
+  { word: 'urgent', level: 'B2', pos: 'Adj', tr: 'acil', definition: 'Requiring immediate attention or action.', synonyms: 'pressing, critical', antonyms: 'unimportant', questionPrompt: 'Which adjective refers to requiring immediate attention or action?' },
+  { word: 'valuable', level: 'B1', pos: 'Adj', tr: 'değerli, kıymetli', definition: 'Worth a lot of money or very useful.', synonyms: 'precious, useful', antonyms: 'worthless', questionPrompt: 'Which adjective describes being worth a lot of money or very useful?' },
+  { word: 'wealthy', level: 'B1', pos: 'Adj', tr: 'zengin, varlıklı', definition: 'Having plenty of money or property.', synonyms: 'rich, affluent', antonyms: 'poor', questionPrompt: 'Which adjective describes having plenty of money or property?' },
+  { word: 'taxi', level: 'A1', pos: 'Noun', tr: 'taksi', definition: 'A car with a driver that takes passengers where they want to go for a fare.', synonyms: 'cab', antonyms: '', questionPrompt: 'Which noun means a car with a driver that takes passengers for a fare?' },
+  { word: 'youth', level: 'B1', pos: 'Noun', tr: 'gençlik', definition: 'The time of life when someone is young.', synonyms: 'adolescence', antonyms: 'old age', questionPrompt: 'Which noun describes the time of life when someone is young?' },
+  { word: 'amazing', level: 'A1', pos: 'Adj', tr: 'şaşırtıcı, harika', definition: 'Causing great surprise or admiration.', synonyms: 'wonderful, incredible', antonyms: 'ordinary, boring', questionPrompt: 'Which adjective means causing great surprise or admiration?' }
+];
+
+const state = {
+  apiUrl: localStorage.getItem('passaparola_api_url') || '',
+  soundEnabled: localStorage.getItem('passaparola_sound_enabled') !== 'false',
+  customIntroAudioUrl: '',
+  customIntroAudioName: '',
+  customIntroAudioEl: null,
+  audioCtx: null,
+  wordBank: [...FALLBACK_WORDS],
+  deviceMode: window.innerWidth < 900 ? 'mobile' : 'smartboard',
+  playMode: 'teacher',
+  isTournament: false,
+  tournamentSession: [],
+  usedTournamentWords: new Set(),
+  timeMode: 'timer',
+  timerSeconds: 120,
+  selectedLevels: ['A1'],
+  passFlow: 'auto',
+  hintOrder: [
+    { id: 'synant', label: 'Antonym / Synonym', enabled: true },
+    { id: 'definition', label: 'İngilizce Anlam (Definition)', enabled: true },
+    { id: 'tr', label: 'Türkçe Anlam', enabled: true }
+  ],
+  deck: [],
+  currentIndex: 0,
+  revealedClueCount: 0,
+  answerRevealed: false,
+  passCancelledForCurrent: false,
+  remainingTime: 120,
+  elapsedTime: 0,
+  timerInterval: null,
+  history: [],
+  recognition: null,
+  gameActive: false
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  setDeviceMode(state.deviceMode);
+  updateSoundToggleUI();
+  renderHintOrderList();
+  updateDialUI();
+  updateTournamentPoolBadge();
+  document.getElementById('inputApiUrl').value = state.apiUrl;
+  if (state.apiUrl) fetchWordsFromSheet();
+});
+
+function getAudioContext() {
+  if (!state.audioCtx) {
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtor) state.audioCtx = new AudioCtor();
+  }
+  if (state.audioCtx && state.audioCtx.state === 'suspended') {
+    state.audioCtx.resume().catch(() => {});
+  }
+  return state.audioCtx;
+}
+
+function playTone(freq, duration, type = 'sine', delay = 0, gainPeak = 0.16) {
+  if (!state.soundEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const startTime = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, startTime);
+
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(gainPeak, startTime + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.02);
+}
+
+function playSfx(kind) {
+  if (!state.soundEnabled) return;
+  if (kind === 'correct') {
+    playTone(523.25, 0.14, 'triangle', 0, 0.18);
+    playTone(659.25, 0.16, 'triangle', 0.11, 0.18);
+    playTone(783.99, 0.28, 'triangle', 0.22, 0.2);
+  } else if (kind === 'wrong') {
+    playTone(233.08, 0.18, 'sawtooth', 0, 0.14);
+    playTone(174.61, 0.28, 'sawtooth', 0.15, 0.15);
+  } else if (kind === 'pass') {
+    playTone(440, 0.11, 'sine', 0, 0.14);
+    playTone(392, 0.14, 'sine', 0.09, 0.12);
+  } else if (kind === 'check') {
+    playTone(587.33, 0.09, 'sine', 0, 0.12);
+  } else if (kind === 'finish') {
+    playTone(523.25, 0.15, 'triangle', 0, 0.16);
+    playTone(659.25, 0.15, 'triangle', 0.14, 0.16);
+    playTone(783.99, 0.15, 'triangle', 0.28, 0.16);
+    playTone(1046.5, 0.35, 'triangle', 0.42, 0.18);
+  }
+}
+
+function handleCustomIntroAudio(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (state.customIntroAudioUrl) {
+    URL.revokeObjectURL(state.customIntroAudioUrl);
+  }
+  state.customIntroAudioUrl = URL.createObjectURL(file);
+  state.customIntroAudioName = file.name;
+  state.customIntroAudioEl = new Audio(state.customIntroAudioUrl);
+  document.getElementById('customAudioStatus').textContent = `Seçildi: ${file.name}`;
+  document.getElementById('customAudioStatus').style.color = '#4ade80';
+}
+
+function clearCustomIntroAudio() {
+  if (state.customIntroAudioEl) {
+    state.customIntroAudioEl.pause();
+    state.customIntroAudioEl = null;
+  }
+  if (state.customIntroAudioUrl) {
+    URL.revokeObjectURL(state.customIntroAudioUrl);
+    state.customIntroAudioUrl = '';
+  }
+  state.customIntroAudioName = '';
+  const input = document.getElementById('customIntroAudioInput');
+  if (input) input.value = '';
+  document.getElementById('customAudioStatus').textContent = 'Varsayılan açılış sesi aktif';
+  document.getElementById('customAudioStatus').style.color = '';
+}
+
+function playStartSound() {
+  if (!state.soundEnabled) return;
+  if (state.customIntroAudioEl) {
+    try {
+      state.customIntroAudioEl.currentTime = 0;
+      state.customIntroAudioEl.play().catch(() => {});
+      return;
+    } catch (e) {}
+  }
+  playTone(392.0, 0.12, 'triangle', 0, 0.16);
+  playTone(523.25, 0.12, 'triangle', 0.11, 0.16);
+  playTone(659.25, 0.14, 'triangle', 0.22, 0.17);
+  playTone(783.99, 0.28, 'triangle', 0.34, 0.19);
+}
+
+function previewStartSound() {
+  const prev = state.soundEnabled;
+  state.soundEnabled = true;
+  playStartSound();
+  state.soundEnabled = prev;
+}
+
+function toggleSoundEnabled() {
+  state.soundEnabled = !state.soundEnabled;
+  localStorage.setItem('passaparola_sound_enabled', String(state.soundEnabled));
+  if (!state.soundEnabled && state.customIntroAudioEl) {
+    state.customIntroAudioEl.pause();
+  }
+  updateSoundToggleUI();
+}
+
+function updateSoundToggleUI() {
+  const btn = document.getElementById('btnSoundToggle');
+  if (!btn) return;
+  btn.textContent = state.soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+  btn.classList.toggle('active', state.soundEnabled);
+  btn.classList.toggle('muted', !state.soundEnabled);
+}
+
+function updateTournamentPoolBadge() {
+  const el = document.getElementById('tournamentPoolInfo');
+  if (el) el.textContent = `Turnuva havuzu: ${state.usedTournamentWords.size} kelime kullanıldı (tekrar engelli)`;
+}
+
+function resetTournamentUsedPool() {
+  state.usedTournamentWords.clear();
+  state.tournamentSession = [];
+  updateTournamentPoolBadge();
+}
+
+function setDeviceMode(mode) {
+  state.deviceMode = mode;
+  document.getElementById('btnViewSmart').classList.toggle('active', mode === 'smartboard');
+  document.getElementById('btnViewMobile').classList.toggle('active', mode === 'mobile');
+  const stage = document.getElementById('stageContainer');
+  stage.className = mode === 'smartboard' ? 'stage-smartboard' : 'stage-mobile';
+  document.getElementById('mobileReopenBtn').classList.toggle('hidden', mode !== 'mobile');
+  if (state.deck.length) renderWheel();
+}
+
+function setPlayMode(mode) {
+  state.playMode = mode;
+  document.getElementById('modeTeacher').classList.toggle('active', mode === 'teacher');
+  document.getElementById('modeStudent').classList.toggle('active', mode === 'student');
+  document.getElementById('teacherTournamentToggle').classList.toggle('hidden', mode !== 'teacher');
+  if (mode === 'student') setTournamentMode(false);
+}
+
+function setTournamentMode(isTourn) {
+  state.isTournament = isTourn;
+  document.getElementById('tournSingle').classList.toggle('active', !isTourn);
+  document.getElementById('tournMulti').classList.toggle('active', isTourn);
+  document.getElementById('tournamentNameField').classList.toggle('hidden', !isTourn);
+  if (!isTourn) {
+    state.usedTournamentWords.clear();
+    updateTournamentPoolBadge();
+  }
+}
+
+function setTimeMode(mode) {
+  state.timeMode = mode;
+  document.getElementById('timeTimer').classList.toggle('active', mode === 'timer');
+  document.getElementById('timeRally').classList.toggle('active', mode === 'rally');
+  document.getElementById('timerDialBox').classList.toggle('hidden', mode !== 'timer');
+  document.getElementById('rallyInfoBox').classList.toggle('hidden', mode !== 'rally');
+}
+
+function adjustTimer(delta) {
+  setTimerSeconds(Math.min(300, Math.max(30, state.timerSeconds + delta)));
+}
+
+function setTimerSeconds(sec) {
+  state.timerSeconds = sec;
+  updateDialUI();
+}
+
+function updateDialUI() {
+  document.getElementById('dialSecondsText').textContent = state.timerSeconds;
+  const max = 300;
+  const circumference = 414.69;
+  const offset = circumference - (state.timerSeconds / max) * circumference;
+  document.getElementById('dialProgress').style.strokeDashoffset = offset;
+}
+
+function toggleLevel(btn) {
+  const lvl = btn.dataset.lvl;
+  const allBtns = [...document.querySelectorAll('#levelChips .chip')];
+  if (lvl === 'ALL') {
+    state.selectedLevels = ['A1', 'A2', 'B1', 'B2'];
+    allBtns.forEach(b => b.classList.toggle('active', b.dataset.lvl === 'ALL'));
+  } else {
+    document.querySelector('#levelChips .chip[data-lvl="ALL"]').classList.remove('active');
+    btn.classList.toggle('active');
+    const activeLvls = allBtns.filter(b => b.classList.contains('active') && b.dataset.lvl !== 'ALL').map(b => b.dataset.lvl);
+    state.selectedLevels = activeLvls.length ? activeLvls : ['A1'];
+    if (!activeLvls.length) document.querySelector('#levelChips .chip[data-lvl="A1"]').classList.add('active');
+  }
+}
+
+function setPassFlow(flow) {
+  state.passFlow = flow;
+  document.getElementById('passAuto').classList.toggle('active', flow === 'auto');
+  document.getElementById('passManual').classList.toggle('active', flow === 'manual');
+}
+
+function renderHintOrderList() {
+  const list = document.getElementById('hintOrderList');
+  list.innerHTML = '';
+  state.hintOrder.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'hint-item';
+    row.innerHTML = `
+      <label class="hint-left">
+        <input type="checkbox" ${item.enabled ? 'checked' : ''} onchange="toggleHintEnabled(${idx})" />
+        <span>${idx + 1}. ${item.label}</span>
+      </label>
+      <div class="hint-arrows">
+        <button onclick="moveHint(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+        <button onclick="moveHint(${idx}, 1)" ${idx === state.hintOrder.length - 1 ? 'disabled' : ''}>↓</button>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function toggleHintEnabled(idx) {
+  state.hintOrder[idx].enabled = !state.hintOrder[idx].enabled;
+  renderHintOrderList();
+}
+
+function moveHint(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= state.hintOrder.length) return;
+  const temp = state.hintOrder[idx];
+  state.hintOrder[idx] = state.hintOrder[target];
+  state.hintOrder[target] = temp;
+  renderHintOrderList();
+}
+
+async function fetchWordsFromSheet() {
+  if (!state.apiUrl) return;
+  const badge = document.getElementById('dbStatusBadge');
+  badge.textContent = 'Google Sheets veritabanı yükleniyor...';
+  try {
+    const res = await fetch(`${state.apiUrl}?action=words&level=ALL`);
+    const data = await res.json();
+    if (data.status === 'ok' && Array.isArray(data.words) && data.words.length > 0) {
+      state.wordBank = data.words;
+      badge.textContent = `✓ Bağlı: Google Sheets (${data.words.length} kelime yüklendi)`;
+      badge.style.color = '#22c55e';
+    } else {
+      badge.textContent = 'Uyarı: Sheets boş döndü, yerleşik havuz kullanılıyor.';
+    }
+  } catch (err) {
+    badge.textContent = 'Bağlantı hatası: Yerleşik Oxford 3000 havuzu devrede.';
+  }
+}
+
+function saveApiUrl() {
+  const url = document.getElementById('inputApiUrl').value.trim();
+  state.apiUrl = url;
+  localStorage.setItem('passaparola_api_url', url);
+  fetchWordsFromSheet();
+  goHome();
+}
+
+function clearApiUrl() {
+  state.apiUrl = '';
+  localStorage.removeItem('passaparola_api_url');
+  document.getElementById('inputApiUrl').value = '';
+  state.wordBank = [...FALLBACK_WORDS];
+  document.getElementById('dbStatusBadge').textContent = 'Hazır: Yerleşik Oxford 3000 örnek havuzu';
+  goHome();
+}
+
+function buildDeck() {
+  const filtered = state.wordBank.filter(w => state.selectedLevels.includes(w.level));
+  const pool = filtered.length >= 26 ? filtered : state.wordBank;
+  const usedInThisDeck = new Set();
+
+  return ALPHABET.map(letter => {
+    const isContains = CONTAINS_LETTERS.includes(letter);
+    const matchFn = w => {
+      const clean = w.word.toLowerCase();
+      return isContains ? clean.includes(letter.toLowerCase()) : clean.startsWith(letter.toLowerCase());
+    };
+
+    let candidates = pool.filter(matchFn);
+    if (!candidates.length) candidates = FALLBACK_WORDS.filter(matchFn);
+
+    let freshCandidates = candidates.filter(w => {
+      const key = w.word.toLowerCase();
+      return !usedInThisDeck.has(key) && !(state.isTournament && state.usedTournamentWords.has(key));
+    });
+
+    if (!freshCandidates.length && state.isTournament) {
+      candidates.forEach(w => state.usedTournamentWords.delete(w.word.toLowerCase()));
+      freshCandidates = candidates.filter(w => !usedInThisDeck.has(w.word.toLowerCase()));
+    }
+
+    const finalPool = freshCandidates.length ? freshCandidates : candidates;
+    const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
+
+    usedInThisDeck.add(chosen.word.toLowerCase());
+    if (state.isTournament) {
+      state.usedTournamentWords.add(chosen.word.toLowerCase());
+    }
+
+    return {
+      letter,
+      ruleType: isContains ? 'CONTAINS' : 'STARTS WITH',
+      wordData: chosen,
+      status: 'pending'
+    };
+  });
+}
+
+function startGame() {
+  const studentName = document.getElementById('inputStudentName').value.trim();
+  if (!studentName) {
+    alert('Lütfen başlamadan önce Öğrenci / Oyuncu Adı girin.');
+    return;
+  }
+
+  playStartSound();
+
+  state.deck = buildDeck();
+  updateTournamentPoolBadge();
+  state.currentIndex = 0;
+  state.revealedClueCount = 0;
+  state.answerRevealed = false;
+  state.passCancelledForCurrent = false;
+  state.history = [];
+  state.gameActive = true;
+
+  if (state.timeMode === 'timer') {
+    state.remainingTime = state.timerSeconds;
+    state.elapsedTime = 0;
+  } else {
+    state.elapsedTime = 0;
+  }
+
+  const className = document.getElementById('inputClassName').value.trim();
+  document.getElementById('hudPlayerInfo').textContent = `${studentName}${className ? ' (' + className + ')' : ''} • ${state.playMode === 'teacher' ? 'Teacher Mode' : 'Student Mode'}`;
+
+  document.getElementById('teacherControls').classList.toggle('hidden', state.playMode !== 'teacher');
+  document.getElementById('studentControls').classList.toggle('hidden', state.playMode !== 'student');
+
+  showScreen('gameScreen');
+  renderWheel();
+  updateHUD();
+  renderCurrentQuestion(true);
+  startClock();
+
+  if (state.playMode === 'student') startVoiceRecognition();
+}
+
+function renderWheel() {
+  const wheel = document.getElementById('wheelBox');
+  wheel.querySelectorAll('.letter-node').forEach(n => n.remove());
+  const size = wheel.offsetWidth || 500;
+  const radius = size * 0.43;
+  const center = size / 2;
+
+  state.deck.forEach((item, idx) => {
+    const angle = (idx / 26) * 2 * Math.PI - Math.PI / 2;
+    const x = center + radius * Math.cos(angle);
+    const y = center + radius * Math.sin(angle);
+
+    const node = document.createElement('div');
+    node.className = 'letter-node';
+    if (item.status !== 'pending') node.classList.add(item.status);
+    if (idx === state.currentIndex) node.classList.add('active');
+    node.style.left = `${x - 20}px`;
+    node.style.top = `${y - 20}px`;
+    node.textContent = item.letter;
+    wheel.appendChild(node);
+  });
+
+  const activeItem = state.deck[state.currentIndex];
+  if (activeItem) {
+    document.getElementById('centerLetter').textContent = activeItem.letter;
+    document.getElementById('centerRule').textContent = `${activeItem.ruleType} "${activeItem.letter}"`;
+  }
+}
+
+function getQuestionText(item) {
+  const w = item.wordData;
+  if (w.questionPrompt && w.questionPrompt.trim()) {
+    return w.questionPrompt.trim();
+  }
+  const cleanDef = (w.definition || '').replace(/\.$/, '').trim();
+  if (cleanDef) {
+    const lower = cleanDef.charAt(0).toLowerCase() + cleanDef.slice(1);
+    return `Which word means ${lower}?`;
+  }
+  return `Find the English word for "${w.tr}".`;
+}
+
+function triggerCheckAnswer() {
+  state.answerRevealed = true;
+  state.passCancelledForCurrent = true;
+  playSfx('check');
+  updateAnswerRevealUI();
+}
+
+function updateAnswerRevealUI() {
+  const item = state.deck[state.currentIndex];
+  const box = document.getElementById('answerRevealBox');
+  const btnCheck = document.getElementById('btnCheckAnswer');
+  const btnPass = document.getElementById('btnPassAnswer');
+  if (!item) return;
+
+  btnPass.disabled = state.passCancelledForCurrent;
+
+  if (state.playMode === 'teacher' && state.answerRevealed) {
+    box.classList.remove('hidden');
+    document.getElementById('revealedWordText').textContent = item.wordData.word;
+    document.getElementById('revealedTrText').textContent = item.wordData.tr || '';
+    btnCheck.classList.add('revealed');
+    btnCheck.textContent = '✓ Cevap Açıldı (Pas İptal)';
+  } else {
+    box.classList.add('hidden');
+    btnCheck.classList.remove('revealed');
+    btnCheck.textContent = '👁️ CHECK (Cevabı Gör & Pası İptal Et)';
+  }
+}
+
+function renderCurrentQuestion(animate = false) {
+  const item = state.deck[state.currentIndex];
+  if (!item) return;
+
+  const panel = document.getElementById('questionPanel');
+  if (animate) {
+    panel.classList.add('folding');
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        populateQuestionContent(item);
+        panel.classList.remove('folding');
+      }, 150);
+    });
+  } else {
+    populateQuestionContent(item);
+    panel.classList.remove('folding');
+  }
+}
+
+function populateQuestionContent(item) {
+  const w = item.wordData;
+  document.getElementById('qRuleBadge').textContent = `${item.ruleType} "${item.letter}"`;
+  document.getElementById('qLevelBadge').textContent = `${w.level} • ${w.pos || 'Word'}`;
+  document.getElementById('mainQuestionText').textContent = getQuestionText(item);
+  updateAnswerRevealUI();
+
+  const activeHints = state.hintOrder.filter(h => h.enabled);
+  const stack = document.getElementById('clueStack');
+  stack.innerHTML = '';
+
+  const toShow = activeHints.slice(0, state.revealedClueCount);
+  toShow.forEach(h => {
+    let text = '—';
+    if (h.id === 'synant') {
+      const parts = [];
+      if (w.synonyms) parts.push(`Synonym: ${w.synonyms}`);
+      if (w.antonyms) parts.push(`Antonym: ${w.antonyms}`);
+      text = parts.length ? parts.join(' | ') : '(Bu kelime için eş/zıt anlam kaydı yok)';
+    } else if (h.id === 'definition') {
+      text = w.definition || '—';
+    } else if (h.id === 'tr') {
+      text = w.tr || '—';
+    }
+    const box = document.createElement('div');
+    box.className = 'clue-box';
+    box.innerHTML = `<small>${h.label}</small><p>${text}</p>`;
+    stack.appendChild(box);
+  });
+
+  const nextBtn = document.getElementById('btnNextClue');
+  nextBtn.classList.toggle('hidden', state.revealedClueCount >= activeHints.length);
+}
+
+function revealNextClue() {
+  state.revealedClueCount++;
+  playSfx('check');
+  populateQuestionContent(state.deck[state.currentIndex]);
+}
+
+function toggleMobileCard(open) {
+  const panel = document.getElementById('questionPanel');
+  panel.classList.toggle('folding', !open);
+}
+
+function markAnswer(result) {
+  if (!state.gameActive) return;
+  if (result === 'pass' && state.passCancelledForCurrent) return;
+
+  playSfx(result);
+
+  const idx = state.currentIndex;
+  const prevStatus = state.deck[idx].status;
+  state.history.push({ index: idx, prevStatus });
+  state.deck[idx].status = result;
+
+  if (state.deviceMode === 'mobile') {
+    toggleMobileCard(false);
+  }
+
+  updateHUD();
+  renderWheel();
+
+  setTimeout(() => {
+    advanceTurn();
+  }, state.deviceMode === 'mobile' ? 360 : 180);
+}
+
+function undoLastAction() {
+  if (!state.history.length) return;
+  const last = state.history.pop();
+  state.deck[last.index].status = last.prevStatus;
+  state.currentIndex = last.index;
+  state.revealedClueCount = 0;
+  state.answerRevealed = false;
+  state.passCancelledForCurrent = false;
+  updateHUD();
+  renderWheel();
+  renderCurrentQuestion(true);
+}
+
+function advanceTurn() {
+  state.answerRevealed = false;
+  state.passCancelledForCurrent = false;
+
+  const nextPending = state.deck.findIndex((d, i) => i > state.currentIndex && d.status === 'pending');
+  if (nextPending !== -1) {
+    state.currentIndex = nextPending;
+    state.revealedClueCount = 0;
+    renderWheel();
+    renderCurrentQuestion(true);
+    return;
+  }
+
+  const passList = state.deck.filter(d => d.status === 'pass');
+  if (passList.length > 0) {
+    if (state.passFlow === 'manual' && !state.deck.some(d => d.status === 'pending') && !state.inPassRound) {
+      state.inPassRound = true;
+      document.getElementById('remainingPassCount').textContent = passList.length;
+      showScreen('passPromptScreen');
+      return;
+    }
+    let nextPass = state.deck.findIndex((d, i) => i > state.currentIndex && d.status === 'pass');
+    if (nextPass === -1) nextPass = state.deck.findIndex(d => d.status === 'pass');
+    state.currentIndex = nextPass;
+    state.revealedClueCount = 0;
+    renderWheel();
+    renderCurrentQuestion(true);
+    return;
+  }
+
+  finishGame('completed');
+}
+
+function continuePassRound() {
+  state.answerRevealed = false;
+  state.passCancelledForCurrent = false;
+  showScreen('gameScreen');
+  const firstPass = state.deck.findIndex(d => d.status === 'pass');
+  if (firstPass !== -1) {
+    state.currentIndex = firstPass;
+    state.revealedClueCount = 0;
+    renderWheel();
+    renderCurrentQuestion(true);
+  }
+}
+
+function updateHUD() {
+  document.getElementById('hudCorrect').textContent = state.deck.filter(d => d.status === 'correct').length;
+  document.getElementById('hudWrong').textContent = state.deck.filter(d => d.status === 'wrong').length;
+  document.getElementById('hudPass').textContent = state.deck.filter(d => d.status === 'pass').length;
+}
+
+function startClock() {
+  clearInterval(state.timerInterval);
+  renderClock();
+  state.timerInterval = setInterval(() => {
+    if (!state.gameActive) return;
+    if (state.timeMode === 'timer') {
+      state.remainingTime--;
+      state.elapsedTime++;
+      renderClock();
+      if (state.remainingTime <= 0) finishGame('timeout');
+    } else {
+      state.elapsedTime++;
+      renderClock();
+    }
+  }, 1000);
+}
+
+function renderClock() {
+  const sec = state.timeMode === 'timer' ? Math.max(0, state.remainingTime) : state.elapsedTime;
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  const el = document.getElementById('hudTimer');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('danger', state.timeMode === 'timer' && sec <= 15);
+}
+
+function startVoiceRecognition() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const statusEl = document.getElementById('micStateText');
+  const heardEl = document.getElementById('heardTranscript');
+
+  if (!SpeechRec) {
+    statusEl.textContent = 'Bu tarayıcı SpeechRecognition desteklemiyor (Chrome veya Edge kullanın).';
+    return;
+  }
+
+  if (location.protocol === 'file:') {
+    statusEl.textContent = 'Mikrofon için dosyayı GitHub Pages (HTTPS) veya localhost üzerinden açın.';
+  }
+
+  const rec = new SpeechRec();
+  rec.lang = 'en-US';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 3;
+
+  rec.onstart = () => {
+    statusEl.textContent = 'Dinleniyor... İngilizce kelimeyi net söyleyin';
+  };
+
+  rec.onerror = (event) => {
+    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+      statusEl.textContent = 'Mikrofon izni reddedildi. Adres çubuğundaki kilit/kamera simgesinden İzin Ver seçin.';
+    } else if (event.error === 'no-speech') {
+      statusEl.textContent = 'Ses duyulmadı, tekrar deneyin...';
+    } else {
+      statusEl.textContent = `Mikrofon uyarısı (${event.error}) — yeniden bağlanılıyor...`;
+    }
+  };
+
+  rec.onresult = (event) => {
+    if (!state.gameActive || state.playMode !== 'student') return;
+
+    let combined = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      combined += ' ' + event.results[i][0].transcript;
+    }
+
+    const transcript = combined.trim().toLowerCase();
+    if (!transcript) return;
+    heardEl.textContent = `Algılanan: "${transcript}"`;
+
+    const tokens = transcript.replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean);
+    if (tokens.includes('pass') || tokens.includes('pas')) {
+      markAnswer('pass');
+      return;
+    }
+
+    const target = state.deck[state.currentIndex].wordData.word.toLowerCase().replace(/[^a-z]/g, '');
+    if (target && (tokens.includes(target) || transcript.replace(/[^a-z]/g, '').includes(target))) {
+      markAnswer('correct');
+    }
+  };
+
+  rec.onend = () => {
+    if (state.gameActive && state.playMode === 'student') {
+      setTimeout(() => {
+        try { rec.start(); } catch (e) {}
+      }, 200);
+    }
+  };
+
+  state.recognition = rec;
+  try {
+    rec.start();
+  } catch (e) {
+    statusEl.textContent = 'Mikrofon başlatılamadı; sayfanın HTTPS üzerinden açıldığından emin olun.';
+  }
+}
+
+function finishGame(reason) {
+  state.gameActive = false;
+  state.inPassRound = false;
+  state.answerRevealed = false;
+  state.passCancelledForCurrent = false;
+  clearInterval(state.timerInterval);
+  if (state.recognition) { try { state.recognition.stop(); } catch (e) {} }
+
+  playSfx('finish');
+
+  const correct = state.deck.filter(d => d.status === 'correct').length;
+  const wrong = state.deck.filter(d => d.status === 'wrong').length;
+  const pass = state.deck.filter(d => d.status === 'pass' || d.status === 'pending').length;
+
+  const studentName = document.getElementById('inputStudentName').value.trim();
+  const className = document.getElementById('inputClassName').value.trim();
+  const tournamentName = document.getElementById('inputTournamentName').value.trim() || 'Genel Turnuva';
+  const levelStr = state.selectedLevels.join(',');
+  const modeStr = state.timeMode === 'timer' ? 'Timer' : 'Rally';
+  const durationSec = state.timeMode === 'timer' ? state.remainingTime : state.elapsedTime;
+  const score = correct * 100 + (state.timeMode === 'timer' ? state.remainingTime * 2 : Math.max(0, 300 - state.elapsedTime));
+
+  document.getElementById('endTitle').textContent = reason === 'timeout' ? '⏰ Süre Doldu!' : '🏁 Oyun Tamamlandı';
+  document.getElementById('endSubtitle').textContent = `${studentName} ${className ? '(' + className + ')' : ''} • Seviye: ${levelStr} • Mod: ${modeStr}`;
+  document.getElementById('endCorrect').textContent = correct;
+  document.getElementById('endWrong').textContent = wrong;
+  document.getElementById('endPass').textContent = pass;
+  document.getElementById('endTime').textContent = `${durationSec} sn`;
+  document.getElementById('endTimeLabel').textContent = state.timeMode === 'timer' ? 'Kalan Süre' : 'Bitirme Süresi';
+
+  const tbody = document.getElementById('reviewTableBody');
+  tbody.innerHTML = '';
+  state.deck.forEach(item => {
+    const st = item.status === 'correct' ? ['st-correct', 'Doğru']
+      : item.status === 'wrong' ? ['st-wrong', 'Yanlış']
+      : ['st-pass', 'Pas / Boş'];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${item.letter}</strong></td>
+      <td>${item.ruleType}</td>
+      <td><strong>${item.wordData.word}</strong></td>
+      <td>${item.wordData.tr}</td>
+      <td><span class="status-dot ${st[0]}">${st[1]}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  if (state.playMode === 'teacher' && state.isTournament) {
+    state.tournamentSession.push({ studentName, className, correct, wrong, pass, seconds: durationSec });
+  }
+  document.getElementById('btnNextTournamentStudent').classList.toggle('hidden', !(state.playMode === 'teacher' && state.isTournament));
+  document.getElementById('btnFinishTournament').classList.toggle('hidden', !(state.playMode === 'teacher' && state.isTournament));
+  document.getElementById('tournamentBoardBox').classList.add('hidden');
+
+  sendResultToSheets({
+    type: state.playMode === 'teacher' ? 'tournament' : 'leaderboard',
+    tournamentName: state.isTournament ? tournamentName : 'Tekli Oyun',
+    studentName,
+    className,
+    level: levelStr,
+    mode: modeStr,
+    correct,
+    wrong,
+    pass,
+    seconds: durationSec,
+    score
+  });
+
+  showScreen('endScreen');
+}
+
+async function sendResultToSheets(payload) {
+  const badge = document.getElementById('saveStatusText');
+  if (!state.apiUrl) {
+    badge.textContent = 'Yerel oturum (Sheets API bağlı değil)';
+    return;
+  }
+  badge.textContent = 'Google Sheets\'e kaydediliyor...';
+  try {
+    await fetch(state.apiUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    badge.textContent = '✓ Google Sheets\'e kaydedildi';
+  } catch (e) {
+    badge.textContent = 'Kayıt sırasında bağlantı hatası oluştu';
+  }
+}
+
+function nextTournamentStudent() {
+  document.getElementById('inputStudentName').value = '';
+  showScreen('setupScreen');
+  document.getElementById('inputStudentName').focus();
+}
+
+function showTournamentScoreboard() {
+  const box = document.getElementById('tournamentBoardBox');
+  const tbody = document.getElementById('tournamentTableBody');
+  tbody.innerHTML = '';
+
+  const sorted = [...state.tournamentSession].sort((a, b) =>
+    b.correct - a.correct || (state.timeMode === 'timer' ? b.seconds - a.seconds : a.seconds - b.seconds)
+  );
+
+  sorted.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${i + 1}</strong></td>
+      <td><strong>${row.studentName}</strong></td>
+      <td>${row.className || '—'}</td>
+      <td style="color:var(--green);font-weight:800;">${row.correct}</td>
+      <td style="color:var(--red);">${row.wrong}</td>
+      <td style="color:var(--orange);">${row.pass}</td>
+      <td>${row.seconds} sn</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  box.classList.remove('hidden');
+}
+
+function restartSameSettings() {
+  startGame();
+}
+
+function goHome() {
+  state.gameActive = false;
+  state.answerRevealed = false;
+  state.passCancelledForCurrent = false;
+  clearInterval(state.timerInterval);
+  if (state.recognition) { try { state.recognition.stop(); } catch (e) {} }
+  showScreen('setupScreen');
+}
+
+async function openModal(id) {
+  showScreen(id);
+  if (id === 'leaderboardView' && state.apiUrl) {
+    const tbody = document.getElementById('leaderboardTableBody');
+    tbody.innerHTML = '<tr><td colspan="8">Yükleniyor...</td></tr>';
+    try {
+      const res = await fetch(`${state.apiUrl}?action=leaderboard`);
+      const data = await res.json();
+      if (data.status === 'ok' && data.leaderboard.length) {
+        tbody.innerHTML = '';
+        data.leaderboard.forEach((r, i) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${i + 1}</strong></td>
+            <td><strong>${r.studentName}</strong></td>
+            <td>${r.className || '—'}</td>
+            <td>${r.level}</td>
+            <td>${r.mode}</td>
+            <td style="color:var(--green);font-weight:800;">${r.correct}</td>
+            <td>${r.seconds} sn</td>
+            <td><strong>${r.score}</strong></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        tbody.innerHTML = '<tr><td colspan="8">Henüz leaderboard kaydı bulunmuyor.</td></tr>';
+      }
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="8">Leaderboard yüklenemedi.</td></tr>';
+    }
+  }
+}
+
+function showScreen(id) {
+  ['setupScreen', 'gameScreen', 'passPromptScreen', 'endScreen', 'leaderboardView', 'apiView'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+}
+</script>
+</body>
+</html>

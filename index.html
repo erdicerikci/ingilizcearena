@@ -1055,12 +1055,12 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.14);
   }
   .tabu-main-word-banner {
-    padding: 26px 18px;
+    padding: 24px 18px;
     text-align: center;
-    border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+    border-bottom: 4px solid rgba(15, 23, 42, 0.55);
   }
   .tabu-target-word {
-    font-size: clamp(2.15rem, 8.5vw, 3.15rem);
+    font-size: clamp(2.1rem, 8.2vw, 3.05rem);
     font-weight: 950;
     letter-spacing: 0.8px;
     line-height: 1.08;
@@ -1068,13 +1068,43 @@
     word-break: break-word;
   }
   .tabu-card-body {
-    padding: 18px 18px 20px;
+    padding: 16px 18px 18px;
     background: #0d1528;
-    min-height: 148px;
+    min-height: 156px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+  }
+  .tabu-forbidden-box {
+    width: 100%;
+    max-width: 290px;
+  }
+  .tabu-forbidden-title {
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #fca5a5;
+    text-align: center;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .tabu-forbidden-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #f8fafc;
+    font-size: 1rem;
+  }
+  .tabu-forbidden-list li {
+    padding: 6px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+  .tabu-forbidden-list li:last-child {
+    border-bottom: none;
   }
 
   /* Seviyeye göre komple dolu ana kelime renkleri */
@@ -3059,7 +3089,7 @@ function updateWgHud() {
   document.getElementById('wgHudQNum').textContent = Math.min(state.wgIndex + 1, state.wgDeck.length);
   document.getElementById('wgHudScore').textContent = state.wgScore;
   document.getElementById('wgHudCorrect').textContent = state.wgDeck.filter(d => d.status === 'correct').length;
-  document.getElementById('wgHudWrong').textContent = state.wgDeck.filter(d => d.status === 'wrong').length;
+  document.getElementById('wgHudWrong').textContent = state.wgDeck.filter(d => d.status !== 'correct').length;
 }
 
 function renderWgQuestion() {
@@ -3501,10 +3531,7 @@ function sanitizeTabooToken(tok, targetLower) {
 }
 
 function buildTabooWordsForEntry(entry, allPool) {
-  if (Array.isArray(entry.taboo) && entry.taboo.length > 0) {
-    return entry.taboo.map(t => String(t || '').trim().toUpperCase()).filter(Boolean);
-  }
-
+  const rawList = entry.taboo || entry.tabooWords || entry.forbiddenWords || entry.forbidden || entry.yasakli || [];
   const lvl = String(entry.level || 'A1').toUpperCase();
   const targetCount = (lvl === 'B1' || lvl === 'B2') ? 5 : 4;
   const targetLower = String(entry.word || '').trim().toLowerCase();
@@ -3512,20 +3539,28 @@ function buildTabooWordsForEntry(entry, allPool) {
   const used = new Set([targetLower]);
 
   const addToken = raw => {
-    if (result.length >= targetCount) return;
-    const tok = sanitizeTabooToken(raw, targetLower);
-    if (tok && !used.has(tok)) {
-      used.add(tok);
-      result.push(tok.toUpperCase());
+    if (!raw) return;
+    if (Array.isArray(raw)) {
+      raw.forEach(addToken);
+      return;
     }
+    String(raw).split(/[,;/|]+/).forEach(part => {
+      if (result.length >= targetCount) return;
+      const tok = sanitizeTabooToken(part, targetLower);
+      if (tok && !used.has(tok)) {
+        used.add(tok);
+        result.push(tok.toUpperCase());
+      }
+    });
   };
 
-  String(entry.synonyms || '').split(/[,;/|]+/).forEach(addToken);
-  String(entry.antonyms || '').split(/[,;/|]+/).forEach(addToken);
+  addToken(rawList);
+  addToken(entry.synonyms);
+  addToken(entry.antonyms);
 
   const catLower = String(entry.category || entry.semanticCategory || '').trim().toLowerCase();
   if (catLower) {
-    const sameCat = allPool.filter(w =>
+    const sameCat = (allPool || state.wordBank).filter(w =>
       String(w.category || w.semanticCategory || '').trim().toLowerCase() === catLower &&
       String(w.word || '').trim().toLowerCase() !== targetLower
     );
@@ -3533,14 +3568,24 @@ function buildTabooWordsForEntry(entry, allPool) {
     catLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).forEach(addToken);
   }
 
-  const sameLevelPos = allPool.filter(w =>
+  const sameLevelPos = (allPool || state.wordBank).filter(w =>
     String(w.level || '').toUpperCase() === lvl &&
     String(w.pos || '').toLowerCase() === String(entry.pos || '').toLowerCase()
   );
   sameLevelPos.sort(() => Math.random() - 0.5).forEach(w => addToken(w.word));
 
-  ['thing', 'action', 'place', 'event', 'idea', 'state', 'object', 'person', 'work', 'life'].forEach(addToken);
+  FALLBACK_WORDS.forEach(w => addToken(w.word));
+  ['thing', 'action', 'place', 'event', 'idea', 'state', 'object', 'person', 'work', 'life', 'word', 'meaning'].forEach(addToken);
+
   return result.slice(0, targetCount);
+}
+
+function getGuaranteedTabooList(cardOrItem) {
+  const existing = Array.isArray(cardOrItem?.forbidden) && cardOrItem.forbidden.length > 0
+    ? cardOrItem.forbidden
+    : [];
+  if (existing.length > 0) return existing;
+  return buildTabooWordsForEntry(cardOrItem || {}, state.wordBank);
 }
 
 function buildTabuCardPool() {
@@ -3562,6 +3607,9 @@ function buildTabuCardPool() {
       word: String(entry.word || '').trim().toUpperCase(),
       level: lvl,
       pos: String(entry.pos || 'Noun').trim(),
+      synonyms: entry.synonyms || '',
+      antonyms: entry.antonyms || '',
+      category: entry.category || '',
       forbidden: buildTabooWordsForEntry(entry, pool),
       outcome: null
     };
@@ -3636,6 +3684,9 @@ function confirmTabuReady() {
 function drawNextTabuCard() {
   if (!state.tabuCardPool.length) state.tabuCardPool = buildTabuCardPool();
   state.tabuCurrentCard = state.tabuCardPool.pop();
+  if (!state.tabuCurrentCard.forbidden || !state.tabuCurrentCard.forbidden.length) {
+    state.tabuCurrentCard.forbidden = buildTabooWordsForEntry(state.tabuCurrentCard, state.wordBank);
+  }
   renderTabuCard(state.tabuCurrentCard);
 }
 
@@ -3650,15 +3701,18 @@ function renderTabuCard(card) {
   document.getElementById('tabuCardPts').textContent = 'TABU KARTI';
   document.getElementById('tabuTargetWord').textContent = card.word;
 
+  const forbiddenWords = getGuaranteedTabooList(card);
+  card.forbidden = forbiddenWords;
+
   const bodyEl = cardEl.querySelector('.tabu-card-body');
   if (bodyEl) {
-    const itemsHtml = (card.forbidden || [])
-      .map(w => `<li style="padding:5px 2px;border-bottom:1px solid rgba(255,255,255,0.08);font-weight:700;letter-spacing:0.4px;text-align:center;">${escapeHtml(w)}</li>`)
+    const itemsHtml = forbiddenWords
+      .map(w => `<li>${escapeHtml(w)}</li>`)
       .join('');
     bodyEl.innerHTML = `
-      <div style="width:100%;max-width:280px;">
-        <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.7px;color:#fca5a5;text-align:center;margin-bottom:6px;">YASAKLI KELİMELER</div>
-        <ul style="list-style:none;margin:0;padding:0;color:#f8fafc;font-size:0.98rem;">
+      <div class="tabu-forbidden-box">
+        <div class="tabu-forbidden-title">YASAKLI KELİMELER</div>
+        <ul class="tabu-forbidden-list">
           ${itemsHtml}
         </ul>
       </div>
@@ -3782,7 +3836,7 @@ function recordPlayedTabuCard(card, outcome) {
     word: card.word,
     level: card.level,
     pos: card.pos,
-    forbidden: [...card.forbidden],
+    forbidden: getGuaranteedTabooList(card),
     outcome,
     round: state.tabuCurrentRound,
     holder: state.tabuPlayMode === 'team'
@@ -3896,8 +3950,9 @@ function openTabuPlayedCardsScreen() {
       ? '<span class="played-card-tag st-wrong">🚫 TABU (-1)</span>'
       : '<span class="played-card-tag st-pass">↻ PAS (0)</span>';
 
-    const itemsHtml = (item.forbidden || [])
-      .map(w => `<li style="padding:5px 2px;border-bottom:1px solid rgba(255,255,255,0.08);font-weight:700;letter-spacing:0.4px;text-align:center;">${escapeHtml(w)}</li>`)
+    const forbiddenWords = getGuaranteedTabooList(item);
+    const itemsHtml = forbiddenWords
+      .map(w => `<li>${escapeHtml(w)}</li>`)
       .join('');
 
     const wrap = document.createElement('div');
@@ -3915,9 +3970,9 @@ function openTabuPlayedCardsScreen() {
           <div class="tabu-target-word">${escapeHtml(item.word)}</div>
         </div>
         <div class="tabu-card-body">
-          <div style="width:100%;max-width:280px;">
-            <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.7px;color:#fca5a5;text-align:center;margin-bottom:6px;">YASAKLI KELİMELER</div>
-            <ul style="list-style:none;margin:0;padding:0;color:#f8fafc;font-size:0.98rem;">
+          <div class="tabu-forbidden-box">
+            <div class="tabu-forbidden-title">YASAKLI KELİMELER</div>
+            <ul class="tabu-forbidden-list">
               ${itemsHtml}
             </ul>
           </div>

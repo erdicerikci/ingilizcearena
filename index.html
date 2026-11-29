@@ -1722,39 +1722,41 @@ function startVoiceRecognition() {
     return;
   }
 
-  if (location.protocol === 'file:') {
-    statusEl.textContent = 'Mikrofon için dosyayı GitHub Pages (HTTPS) veya localhost üzerinden açın.';
+  if (state.recognition) {
+    try { state.recognition.abort(); } catch (e) {}
   }
 
   const rec = new SpeechRec();
   rec.lang = 'en-US';
-  rec.continuous = true;
+  rec.continuous = false;
   rec.interimResults = true;
   rec.maxAlternatives = 3;
 
   rec.onstart = () => {
-    statusEl.textContent = 'Dinleniyor... İngilizce kelimeyi net söyleyin';
+    statusEl.textContent = 'Dinleniyor... İngilizce kelimeyi söyleyin';
   };
 
   rec.onerror = (event) => {
     if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-      statusEl.textContent = 'Mikrofon izni reddedildi. Adres çubuğundaki kilit/kamera simgesinden İzin Ver seçin.';
+      statusEl.textContent = 'Mikrofon izni engelli. Adres çubuğundan İzin Ver seçin.';
+    } else if (event.error === 'network') {
+      statusEl.textContent = 'Ses tanıma sunucusuna bağlanılamadı (VPN/ağ engelini kontrol edin).';
     } else if (event.error === 'no-speech') {
-      statusEl.textContent = 'Ses duyulmadı, tekrar deneyin...';
+      statusEl.textContent = 'Ses algılanamadı, tekrar deneyin...';
     } else {
-      statusEl.textContent = `Mikrofon uyarısı (${event.error}) — yeniden bağlanılıyor...`;
+      statusEl.textContent = `Ses tanıma hatası: ${event.error}`;
     }
   };
 
   rec.onresult = (event) => {
     if (!state.gameActive || state.playMode !== 'student') return;
 
-    let combined = '';
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      combined += ' ' + event.results[i][0].transcript;
+    let fullText = '';
+    for (let i = 0; i < event.results.length; i++) {
+      fullText += ' ' + event.results[i][0].transcript;
     }
 
-    const transcript = combined.trim().toLowerCase();
+    const transcript = fullText.trim().toLowerCase();
     if (!transcript) return;
     heardEl.textContent = `Algılanan: "${transcript}"`;
 
@@ -1774,7 +1776,7 @@ function startVoiceRecognition() {
     if (state.gameActive && state.playMode === 'student') {
       setTimeout(() => {
         try { rec.start(); } catch (e) {}
-      }, 200);
+      }, 150);
     }
   };
 
@@ -1782,10 +1784,10 @@ function startVoiceRecognition() {
   try {
     rec.start();
   } catch (e) {
-    statusEl.textContent = 'Mikrofon başlatılamadı; sayfanın HTTPS üzerinden açıldığından emin olun.';
+    statusEl.textContent = 'Ses tanıma başlatılamadı.';
   }
 }
-
+  
 function finishGame(reason) {
   state.gameActive = false;
   state.inPassRound = false;

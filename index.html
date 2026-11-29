@@ -6,14 +6,18 @@
 <title>İngilizce Kelime Oyunları Arenası</title>
 <style>
   :root {
-    --bg: #0b1220;
-    --panel: #131c31;
-    --panel-2: #1a2642;
-    --border: rgba(255,255,255,0.1);
-    --text: #f1f5f9;
+    --bg: #080d1a;
+    --panel: rgba(18, 28, 52, 0.86);
+    --panel-solid: #121c34;
+    --panel-2: rgba(28, 42, 76, 0.78);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #f8fafc;
     --muted: #94a3b8;
     --accent: #38bdf8;
-    --accent-2: #6366f1;
+    --accent-2: #818cf8;
+    --pink: #f472b6;
+    --amber: #fbbf24;
+    --emerald: #34d399;
     --green: #22c55e;
     --green-dark: #15803d;
     --red: #ef4444;
@@ -23,178 +27,316 @@
     --idle: #1e293b;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
   body {
-    background: radial-gradient(circle at top, #16223d 0%, var(--bg) 65%);
+    background:
+      radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 85% 18%, rgba(244, 114, 182, 0.18) 0%, transparent 44%),
+      radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.22) 0%, transparent 50%),
+      linear-gradient(160deg, #090f20 0%, #0d1630 50%, #070b16 100%);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
+  .hidden { display: none !important; }
+
+  /* Minimal Topbar */
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 10px 16px;
-    background: rgba(11, 18, 32, 0.92);
-    backdrop-filter: blur(10px);
+    padding: 10px 18px;
+    background: rgba(10, 16, 32, 0.78);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 40;
-    flex-wrap: wrap;
   }
-  body.mobile-view .topbar {
-    position: relative;
-    padding: 8px 12px;
-    gap: 6px;
-  }
+
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 0.98rem;
-  }
-  body.mobile-view .brand span:last-child {
-    font-size: 0.85rem;
-  }
-  .brand-badge {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-size: 0.7rem;
+    gap: 10px;
     font-weight: 800;
-    letter-spacing: .5px;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
   }
+
+  .brand-badge {
+    background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  }
+
   .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 8px;
   }
+
   .pill-btn {
     background: var(--panel-2);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 6px 11px;
-    border-radius: 10px;
+    padding: 7px 13px;
+    border-radius: 12px;
     cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: .2s;
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
-  body.mobile-view .pill-btn {
-    padding: 5px 9px;
-    font-size: 0.75rem;
+
+  .pill-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
   }
-  .pill-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .pill-btn.active { background: var(--accent); color: #06101f; border-color: var(--accent); }
-  .pill-btn.muted { opacity: 0.65; border-color: rgba(239,68,68,0.4); }
+
+  .pill-btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .gear-icon-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 12px;
+    justify-content: center;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.25));
+    border: 1px solid rgba(56, 189, 248, 0.45);
+  }
 
   .container {
-    max-width: 1440px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 18px 16px 32px;
   }
-  body.mobile-view .container {
-    padding: 10px;
-  }
-  .hidden { display: none !important; }
 
-  .arena-header { text-align: center; margin: 10px 0 22px; }
-  .arena-header h1 { font-size: clamp(1.5rem, 3vw, 2.3rem); margin-bottom: 6px; }
-  .arena-header p { color: var(--muted); font-size: 0.95rem; }
+  /* ==================== ANA MENÜ: SADE & RENKLİ OYUN SEÇİMİ ==================== */
+  .arena-hero {
+    text-align: center;
+    margin: 6px 0 22px;
+  }
+
+  .arena-hero h1 {
+    font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffffff 10%, #7dd3fc 50%, #f9a8d4 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .arena-hero p {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
 
   .game-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
+
+  @media (max-width: 860px) {
+    .game-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .game-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px;
+    position: relative;
+    border-radius: 22px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
     cursor: pointer;
-    transition: .2s;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
   }
-  .game-card:hover:not(.locked) { border-color: var(--accent); transform: translateY(-2px); }
-  .game-card.selected {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+
+  .game-card.mod1-theme {
+    background: linear-gradient(155deg, rgba(14, 116, 144, 0.45) 0%, rgba(18, 28, 52, 0.92) 70%);
   }
-  .game-card.locked { opacity: 0.55; cursor: not-allowed; }
-  .tag {
-    display: inline-block;
+  .game-card.mod2-theme {
+    background: linear-gradient(155deg, rgba(109, 40, 217, 0.45) 0%, rgba(18, 28, 52, 0.92) 70%);
+  }
+  .game-card.mod3-theme {
+    background: linear-gradient(155deg, rgba(217, 119, 6, 0.45) 0%, rgba(18, 28, 52, 0.92) 70%);
+  }
+
+  .game-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .game-card.mod1-theme.selected {
+    border-color: #38bdf8;
+    box-shadow: 0 12px 32px rgba(56, 189, 248, 0.28);
+  }
+  .game-card.mod2-theme.selected {
+    border-color: #c084fc;
+    box-shadow: 0 12px 32px rgba(192, 132, 252, 0.28);
+  }
+  .game-card.mod3-theme.selected {
+    border-color: #fbbf24;
+    box-shadow: 0 12px 32px rgba(251, 191, 36, 0.28);
+  }
+
+  .card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .game-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .mobile-rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(251, 191, 36, 0.22);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fde68a;
     font-size: 0.72rem;
-    font-weight: 700;
-    padding: 3px 9px;
+    font-weight: 800;
+    padding: 4px 9px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.15);
-    color: var(--accent);
-    width: fit-content;
+  }
+
+  .game-card h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .game-card p {
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    line-height: 1.42;
+  }
+
+  /* Ana Menü Altındaki Tek Ayar Paneli */
+  .main-settings-shell {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 20px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  .settings-shell-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .settings-shell-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.08rem;
+    font-weight: 800;
   }
 
   .setup-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 16px;
   }
-  .card {
-    background: var(--panel);
+
+  .sub-card {
+    background: rgba(15, 23, 42, 0.65);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 18px;
+    padding: 16px;
   }
-  .card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 14px;
+
+  .sub-card h4 {
+    font-size: 0.94rem;
+    color: #e2e8f0;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: #e2e8f0;
+    gap: 7px;
   }
+
   .seg-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
+
   .seg-btn {
     background: var(--panel-2);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 12px 10px;
+    padding: 10px 8px;
     border-radius: 12px;
     cursor: pointer;
     font-weight: 700;
-    font-size: 0.9rem;
-    transition: .2s;
+    font-size: 0.86rem;
+    transition: 0.2s;
     text-align: center;
   }
+
   .seg-btn.active {
-    background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.28));
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.34));
     border-color: var(--accent);
     color: #fff;
   }
 
-  .field { margin-bottom: 12px; }
+  .field { margin-bottom: 11px; }
   .field label {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--muted);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     font-weight: 600;
   }
-  .input, select {
+
+  .input {
     width: 100%;
     background: var(--panel-2);
     border: 1px solid var(--border);
@@ -204,123 +346,204 @@
     font-size: 0.9rem;
     outline: none;
   }
-  .input:focus, select:focus { border-color: var(--accent); }
+  .input:focus { border-color: var(--accent); }
 
-  .dial-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-  }
-  .dial-circle {
-    position: relative;
-    width: 156px;
-    height: 156px;
-    display: grid;
-    place-items: center;
-    user-select: none;
-  }
-  .dial-circle svg {
-    position: absolute;
-    inset: 0;
-    transform: rotate(-90deg);
-  }
-  .dial-value { text-align: center; z-index: 2; }
-  .dial-value strong { font-size: 1.9rem; display: block; color: var(--accent); }
-  .dial-value span { font-size: 0.78rem; color: var(--muted); }
-  .dial-controls { display: flex; gap: 8px; align-items: center; }
-  .dial-step {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .dial-step:hover { border-color: var(--accent); }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip {
-    padding: 8px 14px;
+    padding: 7px 12px;
     border-radius: 10px;
     background: var(--panel-2);
     border: 1px solid var(--border);
     color: var(--text);
     cursor: pointer;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
+    transition: 0.15s;
   }
   .chip.active {
-    background: var(--accent);
-    color: #06101f;
-    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: transparent;
   }
 
-  .hint-list { display: flex; flex-direction: column; gap: 8px; }
+  /* ==================== ARABA RADYOSU DÖNER DÜĞME (ROTARY DIAL) ==================== */
+  .rotary-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    user-select: none;
+  }
+
+  .rotary-dial {
+    position: relative;
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #263863 0%, #0f172a 72%);
+    border: 3px solid rgba(56, 189, 248, 0.35);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.55),
+      inset 0 2px 10px rgba(255, 255, 255, 0.12);
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .rotary-dial:active { cursor: grabbing; }
+
+  .rotary-ticks {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .rotary-tick {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 3px;
+    height: 9px;
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 2px;
+    transform-origin: 50% 78px;
+  }
+
+  .rotary-tick.lit {
+    background: #38bdf8;
+    box-shadow: 0 0 6px #38bdf8;
+  }
+
+  .rotary-knob {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1e2d52, #0c1326);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .rotary-pointer-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .rotary-pointer-dot {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fbbf24;
+    box-shadow: 0 0 10px #fbbf24;
+  }
+
+  .rotary-knob strong {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .rotary-knob span {
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .rotary-steps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dial-step {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .dial-step:hover { border-color: var(--accent); }
+
+  .hint-list { display: flex; flex-direction: column; gap: 7px; }
   .hint-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     background: var(--panel-2);
     border: 1px solid var(--border);
-    padding: 9px 12px;
-    border-radius: 11px;
+    padding: 8px 11px;
+    border-radius: 10px;
     gap: 8px;
   }
-  .hint-left { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; }
+  .hint-left { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; }
   .hint-arrows button {
-    background: rgba(255,255,255,0.08);
+    background: rgba(255, 255, 255, 0.08);
     border: none;
     color: #fff;
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 700;
   }
 
   .start-bar {
-    margin-top: 20px;
+    margin-top: 18px;
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
     justify-content: center;
-    align-items: center;
   }
+
   .primary-btn {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #ec4899 100%);
     color: #fff;
     border: none;
-    padding: 15px 34px;
-    border-radius: 14px;
+    padding: 15px 38px;
+    border-radius: 16px;
     font-size: 1.08rem;
-    font-weight: 800;
+    font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
-    transition: .2s;
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.38);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .primary-btn:hover { transform: translateY(-2px); }
+  .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(236, 72, 153, 0.36);
+  }
 
+  /* ==================== OYUN İÇİ ODAKLI HUD ==================== */
   .game-hud {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     background: var(--panel);
     border: 1px solid var(--border);
     padding: 10px 14px;
-    border-radius: 14px;
-    margin-bottom: 12px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(10px);
   }
-  body.mobile-view .game-hud {
-    padding: 8px 10px;
-    gap: 6px;
-  }
+
   .hud-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .stat-pill {
     padding: 5px 10px;
@@ -329,35 +552,31 @@
     font-size: 0.82rem;
     background: var(--panel-2);
   }
-  .stat-green { color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
-  .stat-red { color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
-  .stat-orange { color: var(--orange); border: 1px solid rgba(245,158,11,0.35); }
-  .stat-blue { color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
+  .stat-green { color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
+  .stat-red { color: var(--red); border: 1px solid rgba(239, 68, 68, 0.35); }
+  .stat-orange { color: var(--orange); border: 1px solid rgba(245, 158, 11, 0.35); }
+  .stat-blue { color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
 
   .timer-display {
-    font-size: 1.4rem;
+    font-size: 1.38rem;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     padding: 5px 14px;
     border-radius: 11px;
-    background: #09101e;
+    background: #080e1d;
     border: 1px solid var(--accent);
     color: var(--accent);
   }
-  body.mobile-view .timer-display {
-    font-size: 1.15rem;
-    padding: 4px 10px;
-  }
   .timer-display.danger { color: var(--red); border-color: var(--red); animation: pulse 1s infinite; }
   .timer-display.paused { color: var(--orange); border-color: var(--orange); }
-  @keyframes pulse { 50% { opacity: .6; } }
+  @keyframes pulse { 50% { opacity: 0.6; } }
 
+  /* ==================== MODÜL 1: PASSAPAROLA ==================== */
   .stage-smartboard {
     display: grid;
-    grid-template-columns: minmax(420px, 1.05fr) minmax(400px, 0.95fr);
+    grid-template-columns: minmax(380px, 1.05fr) minmax(380px, 0.95fr);
     gap: 20px;
     align-items: center;
-    min-height: calc(100vh - 170px);
   }
   .stage-mobile {
     display: flex;
@@ -369,62 +588,59 @@
 
   .wheel-box {
     position: relative;
-    width: min(520px, 88vw);
-    height: min(520px, 88vw);
+    width: min(500px, 86vw);
+    height: min(500px, 86vw);
     margin: 0 auto;
     display: grid;
     place-items: center;
   }
   .stage-mobile .wheel-box {
-    width: min(270px, 72vw);
-    height: min(270px, 72vw);
+    width: min(265px, 70vw);
+    height: min(265px, 70vw);
   }
   .wheel-center-info {
     width: 44%;
     height: 44%;
     border-radius: 50%;
-    background: radial-gradient(circle, #182647 0%, #0f172a 100%);
-    border: 2px solid rgba(56,189,248,0.3);
+    background: radial-gradient(circle, #1c2c54 0%, #0d152a 100%);
+    border: 2px solid rgba(56, 189, 248, 0.38);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 10px;
-    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
   }
   .wheel-center-letter {
-    font-size: clamp(1.8rem, 4.5vw, 3.4rem);
+    font-size: clamp(1.8rem, 4.5vw, 3.2rem);
     font-weight: 900;
     color: var(--accent);
     line-height: 1;
   }
   .wheel-center-rule {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--muted);
     margin-top: 4px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: .5px;
   }
   .letter-node {
     position: absolute;
     border-radius: 50%;
     background: var(--idle);
-    border: 2px solid rgba(255,255,255,0.22);
+    border: 2px solid rgba(255, 255, 255, 0.22);
     color: #fff;
     font-weight: 800;
     display: grid;
     place-items: center;
-    transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
-    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
     user-select: none;
   }
   .letter-node.correct { background: var(--green); border-color: #bbf7d0; color: #052e16; }
   .letter-node.wrong { background: var(--red); border-color: #fecaca; color: #fff; }
   .letter-node.pass { background: var(--orange); border-color: #fde68a; color: #1c1917; }
   .letter-node.active {
-    transform: scale(1.28);
+    transform: scale(1.26);
     border: 2.5px solid #fff;
     box-shadow: 0 0 18px var(--accent);
     z-index: 10;
@@ -432,22 +648,13 @@
 
   .question-panel {
     background: var(--panel);
-    border: 1px solid rgba(56,189,248,0.35);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
-    transition: transform 0.25s ease, opacity 0.22s ease;
+    padding: 18px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
   }
-  .stage-mobile .question-panel {
-    position: relative;
-    width: 100%;
-    padding: 15px;
-    border-radius: 16px;
-  }
-  .question-panel.folding {
-    opacity: 0.25;
-    transform: scale(0.98);
-  }
+  .question-panel.folding { opacity: 0.25; transform: scale(0.98); }
 
   .q-header {
     display: flex;
@@ -458,17 +665,17 @@
     flex-wrap: wrap;
   }
   .rule-badge {
-    background: rgba(56,189,248,0.16);
+    background: rgba(56, 189, 248, 0.18);
     color: var(--accent);
-    border: 1px solid rgba(56,189,248,0.4);
+    border: 1px solid rgba(56, 189, 248, 0.42);
     padding: 5px 11px;
     border-radius: 9px;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
   .level-badge {
     background: var(--panel-2);
-    color: var(--muted);
+    color: #cbd5e1;
     padding: 5px 10px;
     border-radius: 8px;
     font-size: 0.78rem;
@@ -476,29 +683,29 @@
   }
 
   .main-question-banner {
-    background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(99,102,241,0.15));
-    border: 1px solid rgba(56,189,248,0.35);
-    border-radius: 13px;
-    padding: 12px 14px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.18));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    padding: 13px 14px;
     margin-bottom: 10px;
   }
   .main-question-banner small {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     color: var(--accent);
     font-weight: 800;
     margin-bottom: 4px;
   }
   .main-question-banner p {
-    font-size: clamp(1rem, 2.2vw, 1.32rem);
+    font-size: clamp(1rem, 2.2vw, 1.28rem);
     font-weight: 700;
     line-height: 1.38;
     color: #fff;
   }
 
   .answer-reveal-box {
-    background: rgba(34, 197, 94, 0.14);
+    background: rgba(34, 197, 94, 0.16);
     border: 2px solid var(--green);
     border-radius: 13px;
     padding: 10px 14px;
@@ -511,81 +718,67 @@
   }
   .answer-reveal-box small {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
     text-transform: uppercase;
     color: #86efac;
   }
-  .answer-word {
-    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-    font-weight: 900;
-    color: #4ade80;
-  }
-  .answer-tr {
-    font-size: 0.88rem;
-    color: #e2e8f0;
-    font-weight: 600;
-  }
+  .answer-word { font-size: 1.35rem; font-weight: 900; color: #4ade80; }
+  .answer-tr { font-size: 0.88rem; color: #e2e8f0; font-weight: 600; }
 
   .clue-stack { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
   .clue-box {
     background: var(--panel-2);
     border-left: 4px solid var(--accent);
-    padding: 10px 13px;
+    padding: 9px 12px;
     border-radius: 10px;
   }
   .clue-box small {
     display: block;
     color: var(--accent);
     font-weight: 700;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     margin-bottom: 2px;
   }
-  .clue-box p { font-size: clamp(0.92rem, 1.8vw, 1.12rem); line-height: 1.35; font-weight: 600; }
+  .clue-box p { font-size: 0.96rem; line-height: 1.35; font-weight: 600; }
 
   .next-clue-btn {
-    background: rgba(99,102,241,0.18);
+    background: rgba(129, 140, 248, 0.2);
     border: 1px dashed var(--accent-2);
-    color: #c7d2fe;
+    color: #e0e7ff;
     padding: 9px 12px;
     border-radius: 10px;
     cursor: pointer;
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     width: 100%;
     margin-bottom: 12px;
   }
-  .next-clue-btn:hover { background: rgba(99,102,241,0.28); }
 
   .teacher-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .act-btn {
     border: none;
     border-radius: 13px;
     padding: 14px 12px;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 900;
     cursor: pointer;
     color: #fff;
-    transition: transform .12s, filter .15s, opacity .15s;
+    transition: transform 0.12s, opacity 0.15s;
   }
   .act-btn:active:not(:disabled) { transform: scale(0.97); }
-  .act-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    filter: grayscale(0.7);
-  }
+  .act-btn:disabled { opacity: 0.35; cursor: not-allowed; }
   .btn-check {
     grid-column: span 2;
     background: linear-gradient(135deg, #0ea5e9, #2563eb);
-    font-size: 1.05rem;
   }
   .btn-check.revealed {
-    background: linear-gradient(135deg, #1e293b, #334155);
+    background: #1e293b;
     border: 1px solid #4ade80;
     color: #86efac;
   }
-  .btn-correct { background: linear-gradient(135deg, var(--green), var(--green-dark)); grid-column: span 2; font-size: 1.12rem; }
+  .btn-correct { background: linear-gradient(135deg, var(--green), var(--green-dark)); grid-column: span 2; font-size: 1.08rem; }
   .btn-pass { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #111827; }
   .btn-wrong { background: linear-gradient(135deg, var(--red), var(--red-dark)); }
   .btn-undo {
@@ -594,56 +787,49 @@
     border: 1px solid var(--border);
     color: var(--muted);
     padding: 10px;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
 
   .student-controls { display: flex; flex-direction: column; gap: 10px; align-items: center; }
   .mic-status {
     width: 100%;
-    background: #0b1326;
-    border: 1px solid rgba(56,189,248,0.3);
-    padding: 13px;
+    background: #0a1122;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 12px;
     border-radius: 13px;
     text-align: center;
   }
   .mic-wave {
     display: inline-block;
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: var(--muted);
     margin-right: 7px;
   }
-  .mic-wave.listening {
-    background: var(--green);
-    animation: pulse 0.9s infinite;
-  }
+  .mic-wave.listening { background: var(--green); animation: pulse 0.9s infinite; }
+
   .ptt-btn {
     width: 100%;
     border: none;
     border-radius: 14px;
-    padding: 16px 14px;
-    font-size: 1.05rem;
+    padding: 15px 14px;
+    font-size: 1.02rem;
     font-weight: 900;
     cursor: pointer;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
-    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25);
-    transition: transform .12s, background .15s;
   }
   .ptt-btn.listening {
     background: linear-gradient(135deg, var(--green), var(--green-dark));
-    box-shadow: 0 0 22px rgba(34, 197, 94, 0.45);
-    transform: scale(0.99);
   }
 
-  /* Word Game (Modül 2) Styles */
+  /* ==================== MODÜL 2: KELİME OYUNU ==================== */
   .wg-stage-smartboard {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     gap: 20px;
     align-items: start;
-    min-height: calc(100vh - 170px);
   }
   .wg-stage-mobile {
     display: flex;
@@ -655,11 +841,8 @@
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 20px;
-  }
-  body.mobile-view .wg-board-card {
-    padding: 14px;
-    border-radius: 16px;
+    padding: 18px;
+    backdrop-filter: blur(12px);
   }
   .wg-meta-row {
     display: flex;
@@ -676,41 +859,37 @@
     padding: 5px 12px;
     border-radius: 10px;
     font-weight: 900;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
   .tiles-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    margin: 18px 0;
+    gap: 7px;
+    margin: 16px 0;
   }
   .letter-tile {
-    width: 44px;
-    height: 52px;
+    width: 42px;
+    height: 50px;
     border-radius: 11px;
     background: var(--panel-2);
-    border: 2px solid rgba(255,255,255,0.18);
+    border: 2px solid rgba(255, 255, 255, 0.18);
     display: grid;
     place-items: center;
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     font-weight: 900;
     color: #fff;
     text-transform: uppercase;
-    transition: transform .2s ease, background .2s ease, border-color .2s ease;
   }
   body.mobile-view .letter-tile {
-    width: 34px;
-    height: 42px;
-    font-size: 1.15rem;
-    border-radius: 9px;
-    gap: 5px;
+    width: 33px;
+    height: 41px;
+    font-size: 1.12rem;
   }
   .letter-tile.revealed {
-    background: rgba(56, 189, 248, 0.18);
+    background: rgba(56, 189, 248, 0.2);
     border-color: var(--accent);
     color: #7dd3fc;
-    transform: translateY(-2px);
   }
   .letter-tile.solved {
     background: rgba(34, 197, 94, 0.22);
@@ -718,7 +897,7 @@
     color: #4ade80;
   }
   .letter-tile.failed {
-    background: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.22);
     border-color: var(--red);
     color: #fca5a5;
   }
@@ -728,64 +907,41 @@
     gap: 10px;
     margin-top: 10px;
   }
-  .btn-get-letter {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #111827;
-  }
-  .btn-stop-timer {
-    background: linear-gradient(135deg, #ef4444, #b91c1c);
-    color: #fff;
-  }
+  .btn-get-letter { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
+  .btn-stop-timer { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+
   .guess-window-box {
     margin-top: 12px;
-    background: #0b1326;
+    background: #0a1122;
     border: 2px solid var(--orange);
     border-radius: 15px;
-    padding: 14px;
+    padding: 13px;
   }
   .guess-window-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
     margin-bottom: 10px;
-    flex-wrap: wrap;
   }
-  .guess-countdown {
-    font-size: 1.25rem;
-    font-weight: 900;
-    color: var(--orange);
-    font-variant-numeric: tabular-nums;
-  }
-  .guess-feedback {
-    margin-top: 8px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    min-height: 20px;
-    text-align: center;
-  }
-  .guess-input-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-  }
+  .guess-countdown { font-size: 1.25rem; font-weight: 900; color: var(--orange); }
+  .guess-feedback { margin-top: 8px; font-size: 0.86rem; font-weight: 700; min-height: 20px; text-align: center; }
+  .guess-input-row { display: flex; gap: 8px; margin-top: 8px; }
   .guess-input-row input {
     flex: 1;
     background: var(--panel-2);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 11px 12px;
+    padding: 10px 12px;
     border-radius: 11px;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     text-transform: uppercase;
     outline: none;
   }
-  .guess-input-row input:focus { border-color: var(--accent); }
 
-  /* ==================== MODÜL 3: TABU MOBİL STİLLERİ ==================== */
+  /* ==================== MODÜL 3: TABU (SADE MOBİL ODAK) ==================== */
   .tabu-mobile-wrap {
-    max-width: 480px;
+    max-width: 460px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -799,23 +955,12 @@
     gap: 8px;
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 12px;
+    border-radius: 15px;
+    padding: 10px 13px;
   }
-  .tabu-turn-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .tabu-turn-meta strong {
-    font-size: 0.92rem;
-    color: #fff;
-  }
-  .tabu-turn-meta span {
-    font-size: 0.76rem;
-    color: var(--muted);
-    font-weight: 700;
-  }
+  .tabu-turn-meta strong { display: block; font-size: 0.92rem; color: #fff; }
+  .tabu-turn-meta span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
   .tabu-score-strip {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -825,7 +970,7 @@
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 8px 10px;
+    padding: 8px 11px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -834,46 +979,44 @@
   }
   .tabu-score-chip.active-team {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
   }
 
-  /* Sabit Tabu Kart Tasarımı (Oyun & Arşiv Ekranında Aynı Görünüm) */
   .tabu-card {
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
-    border: 2px solid rgba(255,255,255,0.18);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
     user-select: none;
   }
   .tabu-card-head {
-    padding: 14px 16px;
+    padding: 13px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 900;
     font-size: 0.78rem;
-    letter-spacing: .6px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
   }
   .tabu-card-body {
     padding: 16px 18px 20px;
-    background: #0f172a;
+    background: #0d1528;
   }
   .tabu-target-word {
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-size: clamp(1.65rem, 6.2vw, 2.25rem);
     font-weight: 900;
-    letter-spacing: .5px;
     color: #fff;
     padding-bottom: 12px;
     margin-bottom: 12px;
-    border-bottom: 2px dashed rgba(255,255,255,0.16);
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.16);
     text-align: center;
   }
   .tabu-forbidden-label {
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: .8px;
+    letter-spacing: 0.8px;
     color: var(--muted);
     text-align: center;
     margin-bottom: 8px;
@@ -885,8 +1028,8 @@
     gap: 6px;
   }
   .tabu-forbidden-list li {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 10px;
     padding: 8px 12px;
     text-align: center;
@@ -895,29 +1038,13 @@
     color: #f8fafc;
   }
 
-  /* Seviye Kart Renkleri: A1 Sarı, A2 Yeşil, B1 Mavi, B2 Kırmızı */
-  .tabu-lvl-a1 .tabu-card-head {
-    background: #fef08a;
-    color: #422006;
-  }
+  .tabu-lvl-a1 .tabu-card-head { background: #fef08a; color: #422006; }
   .tabu-lvl-a1 { border-color: #eab308; }
-
-  .tabu-lvl-a2 .tabu-card-head {
-    background: #86efac;
-    color: #052e16;
-  }
+  .tabu-lvl-a2 .tabu-card-head { background: #86efac; color: #052e16; }
   .tabu-lvl-a2 { border-color: #22c55e; }
-
-  .tabu-lvl-b1 .tabu-card-head {
-    background: #60a5fa;
-    color: #082f49;
-  }
+  .tabu-lvl-b1 .tabu-card-head { background: #60a5fa; color: #082f49; }
   .tabu-lvl-b1 { border-color: #3b82f6; }
-
-  .tabu-lvl-b2 .tabu-card-head {
-    background: #dc2626;
-    color: #ffffff;
-  }
+  .tabu-lvl-b2 .tabu-card-head { background: #dc2626; color: #ffffff; }
   .tabu-lvl-b2 { border-color: #ef4444; }
 
   .tabu-main-actions {
@@ -925,23 +1052,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .tabu-btn-correct {
-    grid-column: span 2;
-    background: linear-gradient(135deg, var(--green), var(--green-dark));
-    padding: 16px;
-    font-size: 1.08rem;
-  }
-  .tabu-btn-taboo {
-    background: linear-gradient(135deg, var(--red), var(--red-dark));
-    padding: 15px 10px;
-    font-size: 1rem;
-  }
-  .tabu-btn-pass {
-    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-    color: #111827;
-    padding: 15px 10px;
-    font-size: 1rem;
-  }
+  .tabu-btn-correct { grid-column: span 2; background: linear-gradient(135deg, var(--green), var(--green-dark)); padding: 16px; font-size: 1.08rem; }
+  .tabu-btn-taboo { background: linear-gradient(135deg, var(--red), var(--red-dark)); padding: 15px 10px; }
+  .tabu-btn-pass { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #111827; padding: 15px 10px; }
+
   .tabu-sub-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -962,17 +1076,17 @@
     border: 1px solid var(--orange);
     color: #fde68a;
     border-radius: 14px;
-    padding: 14px;
+    padding: 12px;
     text-align: center;
     font-weight: 800;
   }
 
-  /* Dişli (⚙️) Ayarlar Modalı */
+  /* ==================== OYUN İÇİ DİŞLİ (⚙️) AYARLAR MODALI ==================== */
   .gear-modal-backdrop {
     position: fixed;
     inset: 0;
     background: rgba(4, 8, 16, 0.78);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -981,41 +1095,88 @@
   }
   .gear-modal {
     width: 100%;
-    max-width: 380px;
-    background: var(--panel);
+    max-width: 400px;
+    background: var(--panel-solid);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+  }
+  .gear-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .gear-section {
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .gear-section label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
   }
 
-  /* Kazanan Vurgusu & Konfeti */
+  /* Bitiş & Skor Ekranları */
+  .end-card {
+    max-width: 920px;
+    margin: 10px auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    backdrop-filter: blur(12px);
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sum-box { background: var(--panel-2); padding: 14px; border-radius: 14px; text-align: center; }
+  .sum-box strong { display: block; font-size: 1.65rem; }
+
+  .word-review-list {
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin: 14px 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--panel-solid); color: var(--muted); position: sticky; top: 0; }
+
+  .status-dot {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.75rem;
+  }
+  .st-correct { background: rgba(34, 197, 94, 0.2); color: var(--green); }
+  .st-wrong { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+  .st-pass { background: rgba(245, 158, 11, 0.2); color: var(--orange); }
+
   .winner-banner {
-    background: linear-gradient(135deg, rgba(34,197,94,0.22), rgba(56,189,248,0.2));
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(56, 189, 248, 0.22));
     border: 2px solid var(--green);
     border-radius: 18px;
     padding: 18px;
     text-align: center;
     margin: 14px 0;
   }
-  .winner-banner .winner-label {
-    font-size: 0.78rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #86efac;
-  }
-  .winner-banner .winner-name {
-    font-size: clamp(1.5rem, 5vw, 2.2rem);
-    font-weight: 900;
-    color: #fff;
-    margin: 4px 0;
-  }
-  .winner-banner .winner-pts {
-    font-size: 1.35rem;
-    font-weight: 900;
-    color: #4ade80;
-  }
+  .winner-banner .winner-label { font-size: 0.76rem; font-weight: 900; letter-spacing: 1px; color: #86efac; }
+  .winner-banner .winner-name { font-size: clamp(1.5rem, 5vw, 2.15rem); font-weight: 900; color: #fff; margin: 4px 0; }
+  .winner-banner .winner-pts { font-size: 1.35rem; font-weight: 900; color: #4ade80; }
   .loser-box {
     background: var(--panel-2);
     border: 1px solid var(--border);
@@ -1030,16 +1191,13 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 12px 14px;
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .played-cards-grid {
     display: flex;
     flex-direction: column;
     gap: 14px;
     margin-top: 14px;
-  }
-  .played-card-item {
-    position: relative;
   }
   .played-card-tag {
     display: inline-block;
@@ -1064,43 +1222,6 @@
     100% { transform: translateY(105vh) rotate(680deg); opacity: 0; }
   }
 
-  .end-card {
-    max-width: 960px;
-    margin: 10px auto;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 22px;
-  }
-  .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-    margin: 18px 0;
-  }
-  .sum-box { background: var(--panel-2); padding: 14px; border-radius: 14px; text-align: center; }
-  .sum-box strong { display: block; font-size: 1.7rem; }
-  .word-review-list {
-    max-height: 360px;
-    overflow-y: auto;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin: 16px 0;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { background: var(--panel-2); color: var(--muted); position: sticky; top: 0; }
-  .status-dot {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 0.75rem;
-  }
-  .st-correct { background: rgba(34,197,94,0.2); color: var(--green); }
-  .st-wrong { background: rgba(239,68,68,0.2); color: var(--red); }
-  .st-pass { background: rgba(245,158,11,0.2); color: var(--orange); }
-
   @media (max-width: 960px) {
     .stage-smartboard, .wg-stage-smartboard { grid-template-columns: 1fr; }
   }
@@ -1108,318 +1229,289 @@
 </head>
 <body>
 
-<header class="topbar" id="mainTopbar">
+<header class="topbar">
   <div class="brand">
-    <span class="brand-badge" id="topModuleBadge">ARENA • MODÜL 1</span>
-    <span id="topModuleTitle">Passaparola</span>
+    <span class="brand-badge" id="topModuleBadge">ARENA</span>
+    <span id="topModuleTitle">İngilizce Kelime Oyunları</span>
   </div>
-  <div class="topbar-actions" id="standardTopbarActions">
-    <button class="pill-btn active" id="btnSoundToggle" onclick="toggleSoundEnabled()">🔊 Ses</button>
-    <button class="pill-btn" id="btnViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
-    <button class="pill-btn" id="btnViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
-    <button class="pill-btn" id="btnTopLeaderboard" onclick="openLeaderboard('passaparola')">🏆 Skor</button>
-    <button class="pill-btn" onclick="goHome()">🏠 Menü</button>
-  </div>
-  <div class="topbar-actions hidden" id="tabuTopbarActions">
-    <button class="pill-btn" onclick="openGearModal()">⚙️ Ayarlar</button>
-    <button class="pill-btn" onclick="goHome()">🏠 Menü</button>
+  <div class="topbar-actions">
+    <button type="button" class="pill-btn" id="btnTopLeaderboard" onclick="openLeaderboard('passaparola')">🏆 Skor</button>
+    <button type="button" class="pill-btn hidden" id="btnTopHome" onclick="goHome()">🏠 Menü</button>
+    <button type="button" class="pill-btn gear-icon-btn hidden" id="btnTopGear" onclick="openGearModal()" title="Oyun Ayarları">⚙️</button>
   </div>
 </header>
 
 <div class="container">
 
+  <!-- ==================== ANA MENÜ ==================== -->
   <section id="setupScreen">
-    <div class="arena-header">
+    <div class="arena-hero">
       <h1>İngilizce Kelime Oyunları Arenası</h1>
-      <p>Tüm Lise Öğrencileri ve İngilizce Öğrenenler İçin Oxford 3000 Kelime Platformu</p>
+      <p>Oyununu seç, ayarlarını tamamla ve doğrudan sahaya çık</p>
     </div>
 
+    <!-- 1. SADE & RENKLİ 3 OYUN SEÇİM ALANI -->
     <div class="game-cards">
-      <div class="game-card selected" id="cardMod1" onclick="selectModule('passaparola')">
-        <span class="tag">AKTİF • MODÜL 1</span>
-        <div>
-          <h3>Passaparola (A–Z Çember)</h3>
-          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">26 harflik dairesel kelime yarışması, Teacher & Student Mode.</p>
+      <div class="game-card mod1-theme selected" id="cardMod1" onclick="selectModule('passaparola')">
+        <div class="card-top-row">
+          <div class="game-icon-box">🔤</div>
         </div>
-        <strong style="color:var(--accent);font-size:.85rem;" id="statusMod1">✓ Seçili — Aşağıdan başlat</strong>
+        <div>
+          <h3>Passaparola</h3>
+          <p>A–Z harf çemberinde zamana karşı hızlı kelime yarışı.</p>
+        </div>
       </div>
-      <div class="game-card" id="cardMod2" onclick="selectModule('wordgame')">
-        <span class="tag">AKTİF • MODÜL 2</span>
-        <div>
-          <h3>Kelime Oyunu (4–10 Harf)</h3>
-          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">Harf alarak, süreyi durdurup 15 sn içinde kelime bulma yarışı.</p>
+
+      <div class="game-card mod2-theme" id="cardMod2" onclick="selectModule('wordgame')">
+        <div class="card-top-row">
+          <div class="game-icon-box">🧩</div>
         </div>
-        <strong style="color:var(--muted);font-size:.85rem;" id="statusMod2">Seçmek için tıkla</strong>
+        <div>
+          <h3>Kelime Oyunu</h3>
+          <p>Harf alarak ve süreyi durdurarak 15 sn içinde kelimeyi bul.</p>
+        </div>
       </div>
-      <div class="game-card" id="cardMod3" onclick="selectModule('taboo')">
-        <span class="tag">AKTİF • MODÜL 3</span>
-        <div>
-          <h3>Tabu & Yasaklı Kelimeler</h3>
-          <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">Takımlı veya bireysel mobil anlatım oyunu; yasaklı kelimelere dikkat!</p>
+
+      <div class="game-card mod3-theme" id="cardMod3" onclick="selectModule('taboo')">
+        <div class="card-top-row">
+          <div class="game-icon-box">🃏</div>
+          <span class="mobile-rec-badge">📱 Mobil cihazlarda tavsiye edilir</span>
         </div>
-        <strong style="color:var(--muted);font-size:.85rem;" id="statusMod3">Seçmek için tıkla</strong>
+        <div>
+          <h3>Tabu</h3>
+          <p>Yasaklı kelimeleri kullanmadan takımına kelimeyi anlat.</p>
+        </div>
       </div>
     </div>
 
-    <!-- MODÜL 1 & 2 KURULUM EKRANI -->
-    <div id="mod12SetupGrid" class="setup-grid">
-      <div class="card">
-        <h3>1. Oyun Modu ve Oyuncu Bilgisi</h3>
-        <div class="seg-group">
-          <button class="seg-btn active" id="modeTeacher" onclick="setPlayMode('teacher')">👨‍🏫 Teacher Mode<br><small style="font-weight:400;color:var(--muted)">Butonlu / Tahta</small></button>
-          <button class="seg-btn" id="modeStudent" onclick="setPlayMode('student')">🎙️ Student Mode<br><small style="font-weight:400;color:var(--muted)">Yazma & Bas-Konuş</small></button>
+    <!-- 2. ANA MENÜDE OYUN AYARLARI -->
+    <div class="main-settings-shell">
+      <div class="settings-shell-header">
+        <div class="settings-shell-title">
+          <span>⚙️</span>
+          <span id="settingsHeaderLabel">Passaparola — Oyun Ayarları</span>
         </div>
-
-        <div id="teacherTournamentToggle" class="seg-group">
-          <button class="seg-btn active" id="tournSingle" onclick="setTournamentMode(false)">Tek Oyun</button>
-          <button class="seg-btn" id="tournMulti" onclick="setTournamentMode(true)">🏅 Turnuva Modu</button>
-        </div>
-
-        <div class="field hidden" id="tournamentNameField">
-          <label>Turnuva Adı</label>
-          <input class="input" id="inputTournamentName" placeholder="Örn: 10. Sınıf İngilizce Turnuvası" onchange="resetTournamentUsedPool()" />
-          <div id="tournamentPoolInfo" style="font-size:.78rem;color:var(--accent);margin-top:5px;">Turnuva havuzu: 0 kelime kullanıldı</div>
-        </div>
-
-        <div class="field">
-          <label>Öğrenci / Oyuncu Adı *</label>
-          <input class="input" id="inputStudentName" placeholder="Adı soyadı girin..." />
-        </div>
-
-        <div class="field">
-          <label>Sınıf / Grup</label>
-          <input class="input" id="inputClassName" placeholder="Örn: 9-A, 11-B veya Bireysel" />
-        </div>
+        <span id="dbStatusBadge" style="font-size:0.8rem;color:var(--muted);">Kelime havuzu hazır</span>
       </div>
 
-      <div class="card">
-        <h3 id="timeCardTitle">2. Zamanlayıcı Modu</h3>
-
-        <div id="passaparolaTimeControls">
+      <!-- MODÜL 1 & 2 AYARLARI -->
+      <div id="mod12SetupGrid" class="setup-grid">
+        <div class="sub-card">
+          <h4>1. Oyuncu & Görünüm</h4>
           <div class="seg-group">
-            <button class="seg-btn active" id="timeTimer" onclick="setTimeMode('timer')">⏳ Timer Mode<br><small style="font-weight:400;color:var(--muted)">Ayarlı Geri Sayım</small></button>
-            <button class="seg-btn" id="timeRally" onclick="setTimeMode('rally')">⏱️ Rally Mode<br><small style="font-weight:400;color:var(--muted)">Kronometre (Düz)</small></button>
+            <button type="button" class="seg-btn active" id="modeTeacher" onclick="setPlayMode('teacher')">👨‍🏫 Teacher</button>
+            <button type="button" class="seg-btn" id="modeStudent" onclick="setPlayMode('student')">🎙️ Student</button>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" id="setupViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
+            <button type="button" class="seg-btn active" id="setupViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
           </div>
 
-          <div id="timerDialBox" class="dial-wrap">
-            <div class="dial-circle">
-              <svg width="156" height="156">
-                <circle cx="78" cy="78" r="66" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"></circle>
-                <circle id="dialProgress" cx="78" cy="78" r="66" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="207"></circle>
-              </svg>
-              <div class="dial-value">
-                <strong id="dialSecondsText">120</strong>
-                <span>saniye</span>
+          <div id="teacherTournamentToggle" class="seg-group">
+            <button type="button" class="seg-btn active" id="tournSingle" onclick="setTournamentMode(false)">Tek Oyun</button>
+            <button type="button" class="seg-btn" id="tournMulti" onclick="setTournamentMode(true)">🏅 Turnuva</button>
+          </div>
+
+          <div class="field hidden" id="tournamentNameField">
+            <label>Turnuva Adı</label>
+            <input class="input" id="inputTournamentName" placeholder="Örn: 10. Sınıf Turnuvası" onchange="resetTournamentUsedPool()" />
+            <div id="tournamentPoolInfo" style="font-size:0.75rem;color:var(--accent);margin-top:4px;">Turnuva havuzu: 0 kelime</div>
+          </div>
+
+          <div class="field">
+            <label>Öğrenci / Oyuncu Adı *</label>
+            <input class="input" id="inputStudentName" placeholder="Adı soyadı girin..." />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Sınıf / Grup</label>
+            <input class="input" id="inputClassName" placeholder="Örn: 9-A veya Bireysel" />
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h4>2. Süre Seçimi (Döner Radyo Düğmesi)</h4>
+
+          <div id="passaparolaTimeControls">
+            <div class="seg-group">
+              <button type="button" class="seg-btn active" id="timeTimer" onclick="setTimeMode('timer')">⏳ Geri Sayım</button>
+              <button type="button" class="seg-btn" id="timeRally" onclick="setTimeMode('rally')">⏱️ Kronometre</button>
+            </div>
+
+            <div id="timerDialBox" class="rotary-container">
+              <div class="rotary-dial" id="rotaryPass" data-module="pass">
+                <div class="rotary-ticks" id="ticksPass"></div>
+                <div class="rotary-knob">
+                  <div class="rotary-pointer-ring" id="pointerPass"><div class="rotary-pointer-dot"></div></div>
+                  <strong id="dialSecondsText">120</strong>
+                  <span>SANİYE</span>
+                </div>
+              </div>
+              <div class="rotary-steps">
+                <button type="button" class="dial-step" onclick="adjustTimer(-15)">−15</button>
+                <button type="button" class="dial-step" onclick="adjustTimer(-5)">−5</button>
+                <button type="button" class="dial-step" onclick="adjustTimer(5)">+5</button>
+                <button type="button" class="dial-step" onclick="adjustTimer(15)">+15</button>
               </div>
             </div>
-            <div class="dial-controls">
-              <button class="dial-step" onclick="adjustTimer(-15)">−15</button>
-              <button class="dial-step" onclick="adjustTimer(-5)">−5</button>
-              <button class="dial-step" onclick="adjustTimer(5)">+5</button>
-              <button class="dial-step" onclick="adjustTimer(15)">+15</button>
-            </div>
-            <div class="chips" style="margin-top:6px;">
-              <button class="chip" onclick="setTimerSeconds(60)">60 sn</button>
-              <button class="chip" onclick="setTimerSeconds(90)">90 sn</button>
-              <button class="chip active" onclick="setTimerSeconds(120)">120 sn</button>
-              <button class="chip" onclick="setTimerSeconds(180)">180 sn</button>
+
+            <div id="rallyInfoBox" class="hidden" style="padding:28px 10px;text-align:center;color:var(--muted);">
+              <strong style="color:#fff;display:block;margin-bottom:6px;">Kronometreli Rally Modu</strong>
+              <span style="font-size:0.84rem;">Süre 00:00'dan yukarı sayar; tüm harfler en kısa sürede tamamlanır.</span>
             </div>
           </div>
 
-          <div id="rallyInfoBox" class="hidden" style="padding:26px 12px;text-align:center;color:var(--muted);">
-            <p style="font-size:1rem;color:var(--text);font-weight:700;margin-bottom:6px;">Kronometreli Rally Modu</p>
-            <p style="font-size:.88rem;">Süre 00:00'dan yukarı sayar. 26 harfi en yüksek doğru ve en kısa sürede tamamlama hedeflenir.</p>
-          </div>
-        </div>
-
-        <div id="wordGameTimeControls" class="hidden">
-          <div class="dial-wrap">
-            <div class="dial-circle">
-              <svg width="156" height="156">
-                <circle cx="78" cy="78" r="66" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"></circle>
-                <circle id="wgDialProgress" cx="78" cy="78" r="66" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="82"></circle>
-              </svg>
-              <div class="dial-value">
-                <strong id="wgDialSecondsText">240</strong>
-                <span>saniye (4 dk)</span>
+          <div id="wordGameTimeControls" class="hidden">
+            <div class="rotary-container">
+              <div class="rotary-dial" id="rotaryWg" data-module="wg">
+                <div class="rotary-ticks" id="ticksWg"></div>
+                <div class="rotary-knob">
+                  <div class="rotary-pointer-ring" id="pointerWg"><div class="rotary-pointer-dot"></div></div>
+                  <strong id="wgDialSecondsText">240</strong>
+                  <span>SANİYE</span>
+                </div>
+              </div>
+              <div class="rotary-steps">
+                <button type="button" class="dial-step" onclick="adjustWgTimer(-30)">−30</button>
+                <button type="button" class="dial-step" onclick="adjustWgTimer(-15)">−15</button>
+                <button type="button" class="dial-step" onclick="adjustWgTimer(15)">+15</button>
+                <button type="button" class="dial-step" onclick="adjustWgTimer(30)">+30</button>
               </div>
             </div>
-            <div class="dial-controls">
-              <button class="dial-step" onclick="adjustWgTimer(-30)">−30</button>
-              <button class="dial-step" onclick="adjustWgTimer(-15)">−15</button>
-              <button class="dial-step" onclick="adjustWgTimer(15)">+15</button>
-              <button class="dial-step" onclick="adjustWgTimer(30)">+30</button>
-            </div>
-            <div class="chips" style="margin-top:6px;">
-              <button class="chip" onclick="setWgTimerSeconds(180)">180 sn</button>
-              <button class="chip active" onclick="setWgTimerSeconds(240)">240 sn (4 dk)</button>
-              <button class="chip" onclick="setWgTimerSeconds(300)">300 sn</button>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h4>3. Seviye, Ses ve İpuçları</h4>
+          <div class="field">
+            <label>CEFR Seviyesi</label>
+            <div class="chips" id="levelChips">
+              <button type="button" class="chip active" data-lvl="A1" onclick="toggleLevel(this)">A1</button>
+              <button type="button" class="chip" data-lvl="A2" onclick="toggleLevel(this)">A2</button>
+              <button type="button" class="chip" data-lvl="B1" onclick="toggleLevel(this)">B1</button>
+              <button type="button" class="chip" data-lvl="B2" onclick="toggleLevel(this)">B2</button>
+              <button type="button" class="chip" data-lvl="ALL" onclick="toggleLevel(this)">Karma</button>
             </div>
           </div>
-          <p style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:6px;">
-            Süreyi Durdur deyince <strong>15 sn</strong> tahmin penceresi açılır. Pas yoktur.
-          </p>
+
+          <div class="field" id="passFlowField">
+            <label>Pas Geçişi & Ses</label>
+            <div class="seg-group" style="margin-bottom:8px;">
+              <button type="button" class="seg-btn active" id="passAuto" onclick="setPassFlow('auto')">Otomatik Pas</button>
+              <button type="button" class="seg-btn" id="passManual" onclick="setPassFlow('manual')">Manuel Pas</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <button type="button" class="pill-btn active" style="width:100%;justify-content:center;" id="setupSoundBtn" onclick="toggleSoundEnabled()">🔊 Ses Efektleri: Açık</button>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label>Ek İpucu Sırası</label>
+            <div class="hint-list" id="hintOrderList"></div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>3. Seviye (Oxford 3000) ve Kurallar</h3>
-        <div class="field">
-          <label>CEFR Seviyesi Seçin (Seçilen seviyeye kesin sadık kalınır)</label>
-          <div class="chips" id="levelChips">
-            <button class="chip active" data-lvl="A1" onclick="toggleLevel(this)">A1</button>
-            <button class="chip" data-lvl="A2" onclick="toggleLevel(this)">A2</button>
-            <button class="chip" data-lvl="B1" onclick="toggleLevel(this)">B1</button>
-            <button class="chip" data-lvl="B2" onclick="toggleLevel(this)">B2</button>
-            <button class="chip" data-lvl="ALL" onclick="toggleLevel(this)">A1–B2 Karma</button>
-          </div>
-        </div>
-
-        <div class="field" id="passFlowField" style="margin-top:16px;">
-          <label>Tur Sonu Turuncu (Pas) Harf Geçişi</label>
+      <!-- MODÜL 3: TABU AYARLARI -->
+      <div id="tabuSetupGrid" class="setup-grid hidden">
+        <div class="sub-card">
+          <h4>1. Mod ve Takım Bilgisi</h4>
           <div class="seg-group">
-            <button class="seg-btn active" id="passAuto" onclick="setPassFlow('auto')">Otomatik Devam</button>
-            <button class="seg-btn" id="passManual" onclick="setPassFlow('manual')">Manuel Seçim</button>
+            <button type="button" class="seg-btn active" id="tabuModeTeam" onclick="setTabuPlayMode('team')">👥 Takımlı</button>
+            <button type="button" class="seg-btn" id="tabuModeSolo" onclick="setTabuPlayMode('solo')">🙋 Bireysel</button>
           </div>
-        </div>
 
-        <div class="field hidden" id="wgRulesInfoField" style="margin-top:14px;">
-          <label>Kelime Oyunu Formatı</label>
-          <div style="font-size:.82rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;line-height:1.45;">
-            • <strong>14 Kelime:</strong> 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10 harf<br>
-            • <strong>Puan:</strong> Harf × 100 (her açık harf −100 puan)<br>
-            • <strong>Türler:</strong> Noun, Verb, Adj, Adv
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Veri Kaynağı Durumu</label>
-          <div id="dbStatusBadge" style="font-size:.84rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;">
-            Kelime havuzu yükleniyor...
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>4. İpucu Seçimi ve Sıralaması</h3>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Soru üstte görünür; seçili ek ipuçları belirlediğin sırayla açılır.</p>
-        <div class="hint-list" id="hintOrderList"></div>
-      </div>
-    </div>
-
-    <!-- MODÜL 3: TABU KURULUM EKRANI (MOBİL ODAKLI) -->
-    <div id="tabuSetupGrid" class="setup-grid hidden">
-      <div class="card">
-        <h3>1. Mod ve Takım / Oyuncu</h3>
-        <div class="seg-group">
-          <button class="seg-btn active" id="tabuModeTeam" onclick="setTabuPlayMode('team')">👥 Takımlı</button>
-          <button class="seg-btn" id="tabuModeSolo" onclick="setTabuPlayMode('solo')">🙋 Bireysel</button>
-        </div>
-
-        <div id="tabuTeamNamesBox">
-          <div class="field">
-            <label>1. Takım Adı</label>
-            <input class="input" id="inputTeamA" value="Team A" />
-          </div>
-          <div class="field">
-            <label>2. Takım Adı</label>
-            <input class="input" id="inputTeamB" value="Team B" />
-          </div>
-        </div>
-
-        <div id="tabuSoloNameBox" class="hidden">
-          <div class="field">
-            <label>Oyuncu Adı</label>
-            <input class="input" id="inputSoloPlayer" placeholder="Adını yaz..." />
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>2. Tur Süresi (Varsayılan 90 sn, En Fazla 300 sn)</h3>
-        <div class="dial-wrap">
-          <div class="dial-circle">
-            <svg width="156" height="156">
-              <circle cx="78" cy="78" r="66" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"></circle>
-              <circle id="tabuDialProgress" cx="78" cy="78" r="66" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="290"></circle>
-            </svg>
-            <div class="dial-value">
-              <strong id="tabuDialSecondsText">90</strong>
-              <span>saniye</span>
+          <div id="tabuTeamNamesBox">
+            <div class="field">
+              <label>1. Takım Adı</label>
+              <input class="input" id="inputTeamA" value="Team A" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>2. Takım Adı</label>
+              <input class="input" id="inputTeamB" value="Team B" />
             </div>
           </div>
-          <div class="dial-controls">
-            <button class="dial-step" onclick="adjustTabuTimer(-15)">−15</button>
-            <button class="dial-step" onclick="adjustTabuTimer(-5)">−5</button>
-            <button class="dial-step" onclick="adjustTabuTimer(5)">+5</button>
-            <button class="dial-step" onclick="adjustTabuTimer(15)">+15</button>
+
+          <div id="tabuSoloNameBox" class="hidden">
+            <div class="field" style="margin-bottom:0;">
+              <label>Oyuncu Adı</label>
+              <input class="input" id="inputSoloPlayer" placeholder="Adını yaz..." />
+            </div>
           </div>
-          <div class="chips" style="margin-top:6px;">
-            <button class="chip" onclick="setTabuTimerSeconds(60)">60 sn</button>
-            <button class="chip active" onclick="setTabuTimerSeconds(90)">90 sn</button>
-            <button class="chip" onclick="setTabuTimerSeconds(120)">120 sn</button>
-            <button class="chip" onclick="setTabuTimerSeconds(300)">300 sn</button>
+        </div>
+
+        <div class="sub-card">
+          <h4>2. Tur Süresi (Döner Radyo Düğmesi)</h4>
+          <div class="rotary-container">
+            <div class="rotary-dial" id="rotaryTabu" data-module="tabu">
+              <div class="rotary-ticks" id="ticksTabu"></div>
+              <div class="rotary-knob">
+                <div class="rotary-pointer-ring" id="pointerTabu"><div class="rotary-pointer-dot"></div></div>
+                <strong id="tabuDialSecondsText">90</strong>
+                <span>SANİYE</span>
+              </div>
+            </div>
+            <div class="rotary-steps">
+              <button type="button" class="dial-step" onclick="adjustTabuTimer(-15)">−15</button>
+              <button type="button" class="dial-step" onclick="adjustTabuTimer(-5)">−5</button>
+              <button type="button" class="dial-step" onclick="adjustTabuTimer(5)">+5</button>
+              <button type="button" class="dial-step" onclick="adjustTabuTimer(15)">+15</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h4>3. Tur, Seviye ve Ses</h4>
+          <div class="field">
+            <label>Toplam Tur (3–10) & Ara Tur (0–5)</label>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="dial-step" onclick="adjustTabuRounds(-1)">−</button>
+                <strong id="tabuRoundsValue" style="color:var(--accent);font-size:0.95rem;">3 Tur</strong>
+                <button type="button" class="dial-step" onclick="adjustTabuRounds(1)">+</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="dial-step" onclick="adjustTabuSubRounds(-1)">−</button>
+                <strong id="tabuSubRoundsValue" style="color:var(--orange);font-size:0.95rem;">1 Ara</strong>
+                <button type="button" class="dial-step" onclick="adjustTabuSubRounds(1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>CEFR Seviyesi</label>
+            <div class="chips" id="tabuLevelChips">
+              <button type="button" class="chip active" data-tlvl="A1" onclick="toggleTabuLevel(this)">A1</button>
+              <button type="button" class="chip" data-tlvl="A2" onclick="toggleTabuLevel(this)">A2</button>
+              <button type="button" class="chip" data-tlvl="B1" onclick="toggleTabuLevel(this)">B1</button>
+              <button type="button" class="chip" data-tlvl="B2" onclick="toggleTabuLevel(this)">B2</button>
+              <button type="button" class="chip" data-tlvl="ALL" onclick="toggleTabuLevel(this)">Karma</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <button type="button" class="pill-btn active" style="width:100%;justify-content:center;" id="setupTabuSoundBtn" onclick="toggleSoundEnabled()">🔊 Ses Efektleri: Açık</button>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>3. Tur ve Ara Tur Ayarı</h3>
-        <div class="field">
-          <label>Toplam Tur Sayısı (3 – 10 Tur)</label>
-          <div class="dial-controls" style="justify-content:flex-start;gap:12px;">
-            <button class="dial-step" onclick="adjustTabuRounds(-1)">−</button>
-            <strong id="tabuRoundsValue" style="font-size:1.4rem;color:var(--accent);min-width:64px;text-align:center;">3 Tur</strong>
-            <button class="dial-step" onclick="adjustTabuRounds(1)">+</button>
-          </div>
-        </div>
-
-        <div class="field" style="margin-top:14px;">
-          <label>Ara Tur Sayısı (0 – 5 Ara Tur)</label>
-          <div class="dial-controls" style="justify-content:flex-start;gap:12px;">
-            <button class="dial-step" onclick="adjustTabuSubRounds(-1)">−</button>
-            <strong id="tabuSubRoundsValue" style="font-size:1.4rem;color:var(--orange);min-width:84px;text-align:center;">1 Ara Tur</strong>
-            <button class="dial-step" onclick="adjustTabuSubRounds(1)">+</button>
-          </div>
-          <p style="font-size:.78rem;color:var(--muted);margin-top:6px;">Tur geçişlerinde pas hakkı yoktur; ara turlar tur akışı içinde ek mola/geçiş olarak uygulanır.</p>
-        </div>
+      <div class="start-bar">
+        <button type="button" class="primary-btn" id="btnStartArena" onclick="startSelectedGame()">🚀 Oyuna Başla</button>
       </div>
-
-      <div class="card">
-        <h3>4. CEFR Seviyesi & Yasaklı Kelime Kuralı</h3>
-        <div class="field">
-          <label>Seviye Seçin (Kart Rengi: A1 Sarı, A2 Yeşil, B1 Mavi, B2 Kırmızı)</label>
-          <div class="chips" id="tabuLevelChips">
-            <button class="chip active" data-tlvl="A1" onclick="toggleTabuLevel(this)">A1 (4 Yasak)</button>
-            <button class="chip" data-tlvl="A2" onclick="toggleTabuLevel(this)">A2 (4 Yasak)</button>
-            <button class="chip" data-tlvl="B1" onclick="toggleTabuLevel(this)">B1 (5 Yasak)</button>
-            <button class="chip" data-tlvl="B2" onclick="toggleTabuLevel(this)">B2 (5 Yasak)</button>
-            <button class="chip" data-tlvl="ALL" onclick="toggleTabuLevel(this)">A1–B2 Karma</button>
-          </div>
-        </div>
-        <div style="font-size:.82rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;line-height:1.45;">
-          • <strong>Türler:</strong> Yalnızca <strong>Noun</strong> ve <strong>Verb</strong><br>
-          • <strong>Puan:</strong> Doğru <strong>+1</strong>, Tabu <strong>-1</strong>, Pas <strong>0</strong> (Turda 3 Pas hakkı)
-        </div>
-      </div>
-    </div>
-
-    <div class="start-bar">
-      <button class="primary-btn" id="btnStartArena" onclick="startSelectedGame()">🚀 Passaparola Oyununu Başlat</button>
     </div>
   </section>
 
-  <!-- MODÜL 1: PASSAPAROLA -->
+  <!-- ==================== MODÜL 1: PASSAPAROLA (ODAKLI OYUN EKRANI) ==================== -->
   <section id="gameScreen" class="hidden">
     <div class="game-hud">
       <div class="hud-stats">
-        <strong id="hudPlayerInfo" style="color:var(--accent);font-size:.85rem;">Oyuncu</strong>
+        <strong id="hudPlayerInfo" style="color:var(--accent);font-size:0.86rem;">Oyuncu</strong>
         <span class="stat-pill stat-green">✓ <span id="hudCorrect">0</span></span>
         <span class="stat-pill stat-red">✕ <span id="hudWrong">0</span></span>
         <span class="stat-pill stat-orange">↻ <span id="hudPass">0</span></span>
       </div>
       <div class="timer-display" id="hudTimer">02:00</div>
-      <button class="pill-btn" onclick="finishGame('manual')">🏁 Bitir</button>
+      <button type="button" class="pill-btn" onclick="finishGame('manual')">🏁 Bitir</button>
     </div>
 
     <div id="stageContainer" class="stage-smartboard">
@@ -1453,20 +1545,20 @@
 
         <div class="clue-stack" id="clueStack"></div>
 
-        <button class="next-clue-btn" id="btnNextClue" onclick="revealNextClue()">💡 Sonraki İpucunu Göster</button>
+        <button type="button" class="next-clue-btn" id="btnNextClue" onclick="revealNextClue()">💡 Sonraki İpucunu Göster</button>
 
         <div class="teacher-controls" id="teacherControls">
-          <button class="act-btn btn-check" id="btnCheckAnswer" onclick="triggerCheckAnswer()">👁️ CHECK (Cevabı Gör & Pası İptal Et)</button>
-          <button class="act-btn btn-correct" onclick="markAnswer('correct')">✓ DOĞRU (Yeşil)</button>
-          <button class="act-btn btn-pass" id="btnPassAnswer" onclick="markAnswer('pass')">↻ PAS (Turuncu)</button>
-          <button class="act-btn btn-wrong" onclick="markAnswer('wrong')">✕ YANLIŞ (Kırmızı)</button>
-          <button class="act-btn btn-undo" onclick="undoLastAction()">↩ Son İşlemi Geri Al (Undo)</button>
+          <button type="button" class="act-btn btn-check" id="btnCheckAnswer" onclick="triggerCheckAnswer()">👁️ CHECK (Cevabı Gör & Pası İptal Et)</button>
+          <button type="button" class="act-btn btn-correct" onclick="markAnswer('correct')">✓ DOĞRU (Yeşil)</button>
+          <button type="button" class="act-btn btn-pass" id="btnPassAnswer" onclick="markAnswer('pass')">↻ PAS (Turuncu)</button>
+          <button type="button" class="act-btn btn-wrong" onclick="markAnswer('wrong')">✕ YANLIŞ (Kırmızı)</button>
+          <button type="button" class="act-btn btn-undo" onclick="undoLastAction()">↩ Son İşlemi Geri Al</button>
         </div>
 
         <div class="student-controls hidden" id="studentControls">
           <div class="mic-status">
             <div><span class="mic-wave" id="micWaveDot"></span><strong id="micStateText">Bas-Konuş için butona basın</strong></div>
-            <div id="heardTranscript" style="color:var(--accent);font-size:.95rem;font-weight:700;margin-top:6px;">Algılanan: —</div>
+            <div id="heardTranscript" style="color:var(--accent);font-size:0.92rem;font-weight:700;margin-top:5px;">Algılanan: —</div>
           </div>
           <button type="button" class="ptt-btn" id="btnPushToTalk" onclick="togglePushToTalk()">🎙️ BAS & KONUŞ</button>
           <button type="button" class="act-btn btn-pass" style="width:100%;padding:12px;" onclick="markAnswer('pass')">↻ PAS GEÇ</button>
@@ -1475,18 +1567,18 @@
     </div>
   </section>
 
-  <!-- MODÜL 2: KELİME OYUNU (ENGLISH GAME UI) -->
+  <!-- ==================== MODÜL 2: KELİME OYUNU (ODAKLI OYUN EKRANI) ==================== -->
   <section id="wordGameScreen" class="hidden">
     <div class="game-hud">
       <div class="hud-stats">
-        <strong id="wgHudPlayer" style="color:var(--accent);font-size:.85rem;">Player</strong>
+        <strong id="wgHudPlayer" style="color:var(--accent);font-size:0.86rem;">Player</strong>
         <span class="stat-pill stat-blue">Q: <span id="wgHudQNum">1</span>/14</span>
         <span class="stat-pill stat-green">PTS: <span id="wgHudScore">0</span></span>
         <span class="stat-pill stat-green">✓ <span id="wgHudCorrect">0</span></span>
         <span class="stat-pill stat-red">✕ <span id="wgHudWrong">0</span></span>
       </div>
       <div class="timer-display" id="wgHudTimer">04:00</div>
-      <button class="pill-btn" onclick="finishWordGame('manual')">Finish</button>
+      <button type="button" class="pill-btn" onclick="finishWordGame('manual')">Finish</button>
     </div>
 
     <div id="wgStageContainer" class="wg-stage-smartboard">
@@ -1519,7 +1611,7 @@
 
         <div class="guess-window-box hidden" id="wgGuessWindowBox">
           <div class="guess-window-header">
-            <strong style="color:var(--orange);font-size:.92rem;">⏱️ Guess Window (15s)</strong>
+            <strong style="color:var(--orange);font-size:0.9rem;">⏱️ Guess Window (15s)</strong>
             <span class="guess-countdown" id="wgGuessCountdown">15s</span>
           </div>
 
@@ -1529,8 +1621,8 @@
               <button type="button" class="pill-btn" id="btnWgToggleKeyboard" style="padding:13px;" onclick="toggleWgKeyboard()">⌨️ Keyboard</button>
             </div>
             <div class="mic-status" style="margin-top:8px;padding:10px;">
-              <div><span class="mic-wave" id="wgMicDot"></span><span id="wgMicState" style="font-size:.85rem;font-weight:700;">Press Push to Talk to answer</span></div>
-              <div id="wgHeardText" style="color:var(--accent);font-size:.88rem;font-weight:700;margin-top:4px;">Heard: —</div>
+              <div><span class="mic-wave" id="wgMicDot"></span><span id="wgMicState" style="font-size:0.84rem;font-weight:700;">Press Push to Talk to answer</span></div>
+              <div id="wgHeardText" style="color:var(--accent);font-size:0.86rem;font-weight:700;margin-top:4px;">Heard: —</div>
             </div>
 
             <div class="guess-input-row hidden" id="wgTypingRow">
@@ -1562,7 +1654,7 @@
     </div>
   </section>
 
-  <!-- MODÜL 3: TABU OYUN EKRANI (SADE MOBİL ARAYÜZ) -->
+  <!-- ==================== MODÜL 3: TABU (ODAKLI MOBİL EKRAN) ==================== -->
   <section id="tabuGameScreen" class="hidden">
     <div class="tabu-mobile-wrap">
       <div class="tabu-top-bar">
@@ -1604,11 +1696,11 @@
     </div>
   </section>
 
-  <!-- MODÜL 3: TABU BİTİŞ EKRANI -->
+  <!-- ==================== MODÜL 3: TABU BİTİŞ EKRANI ==================== -->
   <section id="tabuEndScreen" class="end-card hidden" style="max-width:480px;">
     <h2>🏁 Tabu Bitti</h2>
 
-    <div class="winner-banner" id="tabuWinnerBanner">
+    <div class="winner-banner">
       <div class="winner-label">KAZANAN</div>
       <div class="winner-name" id="tabuWinnerName">Team A</div>
       <div class="winner-pts" id="tabuWinnerScore">0 Puan</div>
@@ -1620,27 +1712,27 @@
         ▾ Detaylar (Tur & İstatistik)
       </button>
       <div class="collapsible-box hidden" id="tabuDetailsCollapse">
-        <div id="tabuDetailsContent" style="font-size:.86rem;line-height:1.55;color:var(--muted);"></div>
+        <div id="tabuDetailsContent" style="font-size:0.86rem;line-height:1.55;color:var(--muted);"></div>
       </div>
 
-      <button type="button" class="pill-btn active" style="padding:12px;text-align:center;" onclick="openTabuPlayedCardsScreen()">
+      <button type="button" class="pill-btn active" style="padding:12px;justify-content:center;" onclick="openTabuPlayedCardsScreen()">
         🃏 Oynanan Kartları Görüntüle (<span id="tabuPlayedCountBtn">0</span>)
       </button>
     </div>
 
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
-      <button class="primary-btn" style="padding:13px 22px;font-size:.98rem;" onclick="startTabuGame()">🔄 Tekrar Oyna</button>
-      <button class="pill-btn" style="padding:13px 18px;" onclick="goHome()">🏠 Ana Menü</button>
+      <button type="button" class="primary-btn" style="padding:13px 22px;font-size:0.98rem;" onclick="startTabuGame()">🔄 Tekrar Oyna</button>
+      <button type="button" class="pill-btn" style="padding:13px 18px;" onclick="goHome()">🏠 Ana Menü</button>
     </div>
   </section>
 
-  <!-- MODÜL 3: OYNANAN KARTLAR AYRI KAYDIRILABİLİR EKRAN -->
+  <!-- ==================== MODÜL 3: OYNANAN KARTLAR ==================== -->
   <section id="tabuCardsArchiveScreen" class="end-card hidden" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
       <h3>🃏 Oynanan Kartlar</h3>
       <button type="button" class="pill-btn" onclick="showScreen('tabuEndScreen')">← Bitiş Ekranı</button>
     </div>
-    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">Kartlar oyun ekranındaki sabit kart görünümüyle listelenir.</p>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Kartlar oyun ekranındaki sabit kart görünümüyle listelenir.</p>
     <div class="played-cards-grid" id="tabuPlayedCardsList"></div>
   </section>
 
@@ -1648,8 +1740,8 @@
     <h2>İlk Tur Tamamlandı!</h2>
     <p style="color:var(--muted);margin:10px 0 20px;">Çemberde <strong id="remainingPassCount" style="color:var(--orange);">0</strong> adet turuncu (Pas) harf bekliyor.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <button class="primary-btn" onclick="continuePassRound()">↻ Turuncu Harflere Geç</button>
-      <button class="pill-btn" style="padding:14px 22px;" onclick="finishGame('completed')">Oyunu Şimdi Bitir</button>
+      <button type="button" class="primary-btn" onclick="continuePassRound()">↻ Turuncu Harflere Geç</button>
+      <button type="button" class="pill-btn" style="padding:14px 22px;" onclick="finishGame('completed')">Oyunu Şimdi Bitir</button>
     </div>
   </section>
 
@@ -1657,30 +1749,17 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <div>
         <h2 id="endTitle">Oyun Tamamlandı</h2>
-        <p id="endSubtitle" style="color:var(--muted);font-size:.9rem;"></p>
+        <p id="endSubtitle" style="color:var(--muted);font-size:0.9rem;"></p>
       </div>
-      <span id="saveStatusText" class="tag">Skor kaydedildi</span>
+      <span id="saveStatusText" class="pill-btn" style="cursor:default;">Skor kaydedildi</span>
     </div>
 
-    <div class="summary-grid" id="endSummaryGrid">
-      <div class="sum-box"><strong style="color:var(--green);" id="endCorrect">0</strong><span>Doğru</span></div>
-      <div class="sum-box"><strong style="color:var(--red);" id="endWrong">0</strong><span>Yanlış</span></div>
-      <div class="sum-box"><strong style="color:var(--orange);" id="endPass">0</strong><span>Pas</span></div>
-      <div class="sum-box"><strong style="color:var(--accent);" id="endTime">00:00</strong><span id="endTimeLabel">Süre</span></div>
-    </div>
+    <div class="summary-grid" id="endSummaryGrid"></div>
 
     <h3 style="margin-top:12px;">Kelime Özeti</h3>
     <div class="word-review-list">
       <table>
-        <thead id="reviewTableHead">
-          <tr>
-            <th>Harf</th>
-            <th>Kural</th>
-            <th>Kelime</th>
-            <th>Türkçe Anlam</th>
-            <th>Durum</th>
-          </tr>
-        </thead>
+        <thead id="reviewTableHead"></thead>
         <tbody id="reviewTableBody"></tbody>
       </table>
     </div>
@@ -1690,15 +1769,7 @@
       <div class="word-review-list">
         <table>
           <thead>
-            <tr>
-              <th>#</th>
-              <th>Öğrenci</th>
-              <th>Sınıf</th>
-              <th>Doğru</th>
-              <th>Yanlış</th>
-              <th>Pas</th>
-              <th>Süre (sn)</th>
-            </tr>
+            <tr><th>#</th><th>Öğrenci</th><th>Sınıf</th><th>Doğru</th><th>Yanlış</th><th>Pas</th><th>Süre (sn)</th></tr>
           </thead>
           <tbody id="tournamentTableBody"></tbody>
         </table>
@@ -1706,10 +1777,10 @@
     </div>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
-      <button class="primary-btn" id="btnNextTournamentStudent" onclick="nextTournamentStudent()">➕ Sıradaki Öğrenci (Turnuva)</button>
-      <button class="pill-btn" style="padding:14px 20px;" id="btnFinishTournament" onclick="showTournamentScoreboard()">🏆 Turnuvayı Bitir & Skorboard</button>
-      <button class="pill-btn" style="padding:14px 20px;" onclick="restartSameSettings()">🔄 Yeni Oyun</button>
-      <button class="pill-btn" style="padding:14px 20px;" onclick="goHome()">🏠 Ana Menü</button>
+      <button type="button" class="primary-btn" id="btnNextTournamentStudent" onclick="nextTournamentStudent()">➕ Sıradaki Öğrenci</button>
+      <button type="button" class="pill-btn" style="padding:14px 20px;" id="btnFinishTournament" onclick="showTournamentScoreboard()">🏆 Turnuva Skorboard</button>
+      <button type="button" class="pill-btn" style="padding:14px 20px;" onclick="restartSameSettings()">🔄 Yeni Oyun</button>
+      <button type="button" class="pill-btn" style="padding:14px 20px;" onclick="goHome()">🏠 Ana Menü</button>
     </div>
   </section>
 
@@ -1717,9 +1788,9 @@
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
       <h2>🏆 Liderlik Tablosu</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="pill-btn active" id="btnLbPassaparola" onclick="openLeaderboard('passaparola')">Passaparola</button>
-        <button class="pill-btn" id="btnLbWordGame" onclick="openLeaderboard('wordgame')">Kelime Oyunu</button>
-        <button class="pill-btn" onclick="goHome()">✕ Kapat</button>
+        <button type="button" class="pill-btn active" id="btnLbPassaparola" onclick="openLeaderboard('passaparola')">Passaparola</button>
+        <button type="button" class="pill-btn" id="btnLbWordGame" onclick="openLeaderboard('wordgame')">Kelime Oyunu</button>
+        <button type="button" class="pill-btn" onclick="goHome()">✕ Kapat</button>
       </div>
     </div>
     <div class="word-review-list">
@@ -1734,22 +1805,49 @@
 
 </div>
 
-<!-- DİŞLİ (⚙️) AYARLAR MODALI -->
+<!-- ==================== OYUN İÇİ DİŞLİ (⚙️) AYARLAR MODALI ==================== -->
 <div class="gear-modal-backdrop hidden" id="gearModalBackdrop" onclick="if(event.target===this) closeGearModal()">
   <div class="gear-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h3>⚙️ Oyun Ayarları</h3>
+    <div class="gear-modal-head">
+      <h3>⚙️ Oyun İçi Ayarlar</h3>
       <button type="button" class="pill-btn" onclick="closeGearModal()">✕</button>
     </div>
-    <div class="field">
+
+    <div class="gear-section">
       <label>Ses Efektleri</label>
-      <button type="button" class="pill-btn active" style="width:100%;padding:10px;" id="modalSoundBtn" onclick="toggleSoundEnabled(); syncGearModalUI();">🔊 Ses Açık</button>
+      <button type="button" class="pill-btn active" style="width:100%;justify-content:center;padding:10px;" id="modalSoundBtn" onclick="toggleSoundEnabled()">🔊 Ses Açık</button>
     </div>
-    <div class="field">
-      <label>Aktif Tur Bilgisi</label>
-      <div id="gearTurnInfo" style="font-size:.84rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;">—</div>
+
+    <div class="gear-section" id="gearViewSection">
+      <label>Ekran Görünümü</label>
+      <div class="seg-group" style="margin-bottom:0;">
+        <button type="button" class="seg-btn" id="modalViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
+        <button type="button" class="seg-btn active" id="modalViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
+      </div>
     </div>
-    <button type="button" class="primary-btn" style="width:100%;padding:11px;font-size:.92rem;margin-top:6px;" onclick="closeGearModal()">Tamam</button>
+
+    <div class="gear-section" id="gearDialSection">
+      <label>Süre Ayarı (Sonraki Tur / Oyun İçin)</label>
+      <div class="rotary-container" style="padding:2px 0;">
+        <div class="rotary-dial" id="rotaryModal" data-module="modal" style="width:144px;height:144px;">
+          <div class="rotary-ticks" id="ticksModal"></div>
+          <div class="rotary-knob" style="width:94px;height:94px;">
+            <div class="rotary-pointer-ring" id="pointerModal"><div class="rotary-pointer-dot"></div></div>
+            <strong id="modalDialSecondsText" style="font-size:1.45rem;">120</strong>
+            <span>SANİYE</span>
+          </div>
+        </div>
+        <div class="rotary-steps">
+          <button type="button" class="dial-step" onclick="adjustActiveModuleTimer(-15)">−15</button>
+          <button type="button" class="dial-step" onclick="adjustActiveModuleTimer(15)">+15</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+      <button type="button" class="primary-btn" style="padding:11px;font-size:0.9rem;" onclick="closeGearModal()">Oyuna Dön</button>
+      <button type="button" class="pill-btn" style="padding:11px;justify-content:center;" onclick="closeGearModal(); goHome();">Ana Menüye Dön</button>
+    </div>
   </div>
 </div>
 
@@ -1822,7 +1920,7 @@ const state = {
   passFlow: 'auto',
   hintOrder: [
     { id: 'synant', label: 'Antonym / Synonym', enabled: true },
-    { id: 'definition', label: 'İngilizce Anlam (Definition)', enabled: true },
+    { id: 'definition', label: 'İngilizce Anlam', enabled: true },
     { id: 'tr', label: 'Türkçe Anlam', enabled: true }
   ],
   deck: [],
@@ -1838,7 +1936,7 @@ const state = {
   isListeningPtt: false,
   gameActive: false,
 
-  // Word Game (Modül 2) state
+  // Modül 2
   wgDeck: [],
   wgIndex: 0,
   wgScore: 0,
@@ -1851,7 +1949,7 @@ const state = {
   wgGuessRemaining: 15,
   wgActive: false,
 
-  // Tabu (Modül 3) state
+  // Modül 3: Tabu
   tabuPlayMode: 'team',
   tabuTeamA: 'Team A',
   tabuTeamB: 'Team B',
@@ -1881,6 +1979,7 @@ const state = {
 };
 
 window.addEventListener('DOMContentLoaded', () => {
+  initAllRotaryDials();
   setDeviceMode(state.deviceMode);
   updateSoundToggleUI();
   renderHintOrderList();
@@ -1897,6 +1996,84 @@ window.addEventListener('resize', () => {
   if (state.deck.length && !document.getElementById('gameScreen').classList.contains('hidden')) renderWheel();
 });
 
+/* ==================== DÖNER RADYO DÜĞMESİ (ROTARY DIAL) ==================== */
+function initAllRotaryDials() {
+  buildRotaryTicks('ticksPass', 24);
+  buildRotaryTicks('ticksWg', 24);
+  buildRotaryTicks('ticksTabu', 24);
+  buildRotaryTicks('ticksModal', 20, 62);
+
+  bindRotaryDrag('rotaryPass', 30, 300, 5, val => setTimerSeconds(val));
+  bindRotaryDrag('rotaryWg', 60, 480, 15, val => setWgTimerSeconds(val));
+  bindRotaryDrag('rotaryTabu', 30, 300, 5, val => setTabuTimerSeconds(val));
+  bindRotaryDrag('rotaryModal', 30, 300, 5, val => {
+    if (state.activeModule === 'taboo') setTabuTimerSeconds(val);
+    else if (state.activeModule === 'wordgame') setWgTimerSeconds(val);
+    else setTimerSeconds(val);
+    syncGearModalUI();
+  });
+}
+
+function buildRotaryTicks(containerId, count, radius = 78) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const tick = document.createElement('div');
+    tick.className = 'rotary-tick';
+    const deg = -135 + (i / (count - 1)) * 270;
+    tick.style.transformOrigin = `50% ${radius}px`;
+    tick.style.transform = `translateX(-50%) rotate(${deg}deg)`;
+    el.appendChild(tick);
+  }
+}
+
+function updateRotaryVisual(pointerId, ticksId, value, min, max) {
+  const ratio = Math.min(1, Math.max(0, (value - min) / (max - min)));
+  const deg = -135 + ratio * 270;
+  const ptr = document.getElementById(pointerId);
+  if (ptr) ptr.style.transform = `rotate(${deg}deg)`;
+
+  const ticksEl = document.getElementById(ticksId);
+  if (ticksEl) {
+    const ticks = [...ticksEl.querySelectorAll('.rotary-tick')];
+    const litCount = Math.round(ratio * ticks.length);
+    ticks.forEach((t, idx) => t.classList.toggle('lit', idx <= litCount));
+  }
+}
+
+function bindRotaryDrag(dialId, min, max, step, onChange) {
+  const dial = document.getElementById(dialId);
+  if (!dial) return;
+  let dragging = false;
+
+  const updateFromEvent = (clientX, clientY) => {
+    const rect = dial.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let angle = Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI) + 90;
+    if (angle > 180) angle -= 360;
+    const clamped = Math.min(135, Math.max(-135, angle));
+    const ratio = (clamped + 135) / 270;
+    const raw = min + ratio * (max - min);
+    const snapped = Math.round(raw / step) * step;
+    onChange(Math.min(max, Math.max(min, snapped)));
+  };
+
+  dial.addEventListener('pointerdown', e => {
+    dragging = true;
+    dial.setPointerCapture(e.pointerId);
+    updateFromEvent(e.clientX, e.clientY);
+  });
+  dial.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    updateFromEvent(e.clientX, e.clientY);
+  });
+  dial.addEventListener('pointerup', () => { dragging = false; });
+  dial.addEventListener('pointercancel', () => { dragging = false; });
+}
+
+/* ==================== SES EFEKTLERİ ==================== */
 function getAudioContext() {
   if (!state.audioCtx) {
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -1970,13 +2147,17 @@ function toggleSoundEnabled() {
 }
 
 function updateSoundToggleUI() {
-  const btn = document.getElementById('btnSoundToggle');
-  if (!btn) return;
-  btn.textContent = state.soundEnabled ? '🔊 Ses' : '🔇 Kapalı';
-  btn.classList.toggle('active', state.soundEnabled);
-  btn.classList.toggle('muted', !state.soundEnabled);
+  const txt = state.soundEnabled ? '🔊 Ses Efektleri: Açık' : '🔇 Ses Efektleri: Kapalı';
+  ['setupSoundBtn', 'setupTabuSoundBtn'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) {
+      b.textContent = txt;
+      b.classList.toggle('active', state.soundEnabled);
+    }
+  });
 }
 
+/* ==================== MODÜL SEÇİMİ & TOPBAR DURUMU ==================== */
 function selectModule(mod) {
   state.activeModule = mod;
   const isPass = mod === 'passaparola';
@@ -1987,61 +2168,52 @@ function selectModule(mod) {
   document.getElementById('cardMod2').classList.toggle('selected', isWg);
   document.getElementById('cardMod3').classList.toggle('selected', isTabu);
 
-  document.getElementById('statusMod1').textContent = isPass ? '✓ Seçili — Aşağıdan başlat' : 'Seçmek için tıkla';
-  document.getElementById('statusMod1').style.color = isPass ? 'var(--accent)' : 'var(--muted)';
-  document.getElementById('statusMod2').textContent = isWg ? '✓ Seçili — Aşağıdan başlat' : 'Seçmek için tıkla';
-  document.getElementById('statusMod2').style.color = isWg ? 'var(--accent)' : 'var(--muted)';
-  document.getElementById('statusMod3').textContent = isTabu ? '✓ Seçili — Aşağıdan başlat' : 'Seçmek için tıkla';
-  document.getElementById('statusMod3').style.color = isTabu ? 'var(--accent)' : 'var(--muted)';
-
   document.getElementById('mod12SetupGrid').classList.toggle('hidden', isTabu);
   document.getElementById('tabuSetupGrid').classList.toggle('hidden', !isTabu);
-
-  // Tabu'da tahta modu ve liderlik tablosu yok; doğrudan mobil odak
-  document.getElementById('standardTopbarActions').classList.toggle('hidden', isTabu);
-  document.getElementById('tabuTopbarActions').classList.toggle('hidden', !isTabu);
-  if (isTabu) {
-    document.body.classList.add('mobile-view');
-  } else {
-    document.body.classList.toggle('mobile-view', state.deviceMode === 'mobile');
-  }
 
   document.getElementById('passaparolaTimeControls').classList.toggle('hidden', !isPass);
   document.getElementById('wordGameTimeControls').classList.toggle('hidden', !isWg);
   document.getElementById('passFlowField').classList.toggle('hidden', !isPass);
-  document.getElementById('wgRulesInfoField').classList.toggle('hidden', !isWg);
 
   if (!isPass) setTournamentMode(false);
   document.getElementById('teacherTournamentToggle').classList.toggle('hidden', !(isPass && state.playMode === 'teacher'));
 
   if (isPass) {
-    document.getElementById('topModuleBadge').textContent = 'ARENA • MODÜL 1';
+    document.getElementById('settingsHeaderLabel').textContent = 'Passaparola — Oyun Ayarları';
     document.getElementById('topModuleTitle').textContent = 'Passaparola';
     document.getElementById('btnStartArena').textContent = '🚀 Passaparola Oyununu Başlat';
   } else if (isWg) {
-    document.getElementById('topModuleBadge').textContent = 'ARENA • MODÜL 2';
-    document.getElementById('topModuleTitle').textContent = 'Word Game';
+    document.getElementById('settingsHeaderLabel').textContent = 'Kelime Oyunu — Oyun Ayarları';
+    document.getElementById('topModuleTitle').textContent = 'Kelime Oyunu';
     document.getElementById('btnStartArena').textContent = '🚀 Kelime Oyununu Başlat';
   } else {
-    document.getElementById('topModuleBadge').textContent = 'MODÜL 3 • MOBİL';
+    document.getElementById('settingsHeaderLabel').textContent = 'Tabu — Oyun Ayarları';
     document.getElementById('topModuleTitle').textContent = 'Tabu';
     document.getElementById('btnStartArena').textContent = '🚀 Tabu Oyununu Başlat';
   }
+
+  updateTopbarForScreen('setupScreen');
+}
+
+function updateTopbarForScreen(screenId) {
+  const isInSetup = screenId === 'setupScreen';
+  const isTabu = state.activeModule === 'taboo';
+
+  // Oyun başladığında detaylar dişli ikonunda toplanır; ana menüde sadece Skor görünür
+  document.getElementById('btnTopLeaderboard').classList.toggle('hidden', !isInSetup || isTabu);
+  document.getElementById('btnTopHome').classList.toggle('hidden', isInSetup);
+  document.getElementById('btnTopGear').classList.toggle('hidden', isInSetup);
 }
 
 function startSelectedGame() {
-  if (state.activeModule === 'taboo') {
-    startTabuGame();
-  } else if (state.activeModule === 'wordgame') {
-    startWordGame();
-  } else {
-    startGame();
-  }
+  if (state.activeModule === 'taboo') startTabuGame();
+  else if (state.activeModule === 'wordgame') startWordGame();
+  else startGame();
 }
 
 function updateTournamentPoolBadge() {
   const el = document.getElementById('tournamentPoolInfo');
-  if (el) el.textContent = `Turnuva havuzu: ${state.usedTournamentWords.size} kelime kullanıldı (tekrar engelli)`;
+  if (el) el.textContent = `Turnuva havuzu: ${state.usedTournamentWords.size} kelime`;
 }
 
 function resetTournamentUsedPool() {
@@ -2055,8 +2227,14 @@ function setDeviceMode(mode) {
   if (state.activeModule !== 'taboo') {
     document.body.classList.toggle('mobile-view', mode === 'mobile');
   }
-  document.getElementById('btnViewSmart').classList.toggle('active', mode === 'smartboard');
-  document.getElementById('btnViewMobile').classList.toggle('active', mode === 'mobile');
+  ['setupViewSmart', 'modalViewSmart'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', mode === 'smartboard');
+  });
+  ['setupViewMobile', 'modalViewMobile'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', mode === 'mobile');
+  });
   document.getElementById('stageContainer').className = mode === 'smartboard' ? 'stage-smartboard' : 'stage-mobile';
   document.getElementById('wgStageContainer').className = mode === 'smartboard' ? 'wg-stage-smartboard' : 'wg-stage-mobile';
   if (state.deck.length && !document.getElementById('gameScreen').classList.contains('hidden')) renderWheel();
@@ -2100,10 +2278,7 @@ function setTimerSeconds(sec) {
 
 function updateDialUI() {
   document.getElementById('dialSecondsText').textContent = state.timerSeconds;
-  const max = 300;
-  const circumference = 414.69;
-  const offset = circumference - (state.timerSeconds / max) * circumference;
-  document.getElementById('dialProgress').style.strokeDashoffset = offset;
+  updateRotaryVisual('pointerPass', 'ticksPass', state.timerSeconds, 30, 300);
 }
 
 function adjustWgTimer(delta) {
@@ -2117,10 +2292,7 @@ function setWgTimerSeconds(sec) {
 
 function updateWgDialUI() {
   document.getElementById('wgDialSecondsText').textContent = state.wgTimerSeconds;
-  const max = 480;
-  const circumference = 414.69;
-  const offset = circumference - (state.wgTimerSeconds / max) * circumference;
-  document.getElementById('wgDialProgress').style.strokeDashoffset = offset;
+  updateRotaryVisual('pointerWg', 'ticksWg', state.wgTimerSeconds, 60, 480);
 }
 
 function toggleLevel(btn) {
@@ -2136,9 +2308,7 @@ function toggleLevel(btn) {
       .filter(b => b.classList.contains('active') && b.dataset.lvl !== 'ALL')
       .map(b => b.dataset.lvl);
     state.selectedLevels = activeLvls.length ? activeLvls : ['A1'];
-    if (!activeLvls.length) {
-      document.querySelector('#levelChips .chip[data-lvl="A1"]').classList.add('active');
-    }
+    if (!activeLvls.length) document.querySelector('#levelChips .chip[data-lvl="A1"]').classList.add('active');
   }
 }
 
@@ -2160,8 +2330,8 @@ function renderHintOrderList() {
         <span>${idx + 1}. ${item.label}</span>
       </label>
       <div class="hint-arrows">
-        <button onclick="moveHint(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
-        <button onclick="moveHint(${idx}, 1)" ${idx === state.hintOrder.length - 1 ? 'disabled' : ''}>↓</button>
+        <button type="button" onclick="moveHint(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+        <button type="button" onclick="moveHint(${idx}, 1)" ${idx === state.hintOrder.length - 1 ? 'disabled' : ''}>↓</button>
       </div>
     `;
     list.appendChild(row);
@@ -2184,19 +2354,16 @@ function moveHint(idx, dir) {
 
 async function fetchWordsFromSheet() {
   const badge = document.getElementById('dbStatusBadge');
-  badge.textContent = 'Kelime havuzu yükleniyor...';
   try {
     const res = await fetch(`${state.apiUrl}?action=words&level=ALL`);
     const data = await res.json();
     if (data.status === 'ok' && Array.isArray(data.words) && data.words.length > 0) {
       state.wordBank = data.words;
-      badge.textContent = `✓ Hazır (${data.words.length} kelime yüklendi)`;
-      badge.style.color = '#22c55e';
-    } else {
-      badge.textContent = '✓ Yerleşik kelime havuzu hazır';
+      badge.textContent = `✓ ${data.words.length} kelime hazır`;
+      badge.style.color = '#34d399';
     }
   } catch (err) {
-    badge.textContent = '✓ Yerleşik kelime havuzu hazır';
+    badge.textContent = '✓ Yerleşik havuz hazır';
   }
 }
 
@@ -2210,15 +2377,12 @@ function normalizeQuestionPrompt(rawPrompt, fallbackDef, fallbackTr) {
     }
     return `What is the English word for "${fallbackTr || ''}"?`;
   }
-
   text = text.replace(/\b(Which|What)\s+(A1|A2|B1|B2)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi, '$1 ');
   text = text.replace(/\b(Which|What)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi, '$1 ');
-  text = text.replace(/\s+/g, ' ').trim();
-  return text;
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 /* ==================== MODÜL 1: PASSAPAROLA ==================== */
-
 function buildDeck() {
   const allowedLevels = state.selectedLevels.map(l => l.toUpperCase());
   const levelPool = state.wordBank.filter(w => allowedLevels.includes(String(w.level || '').toUpperCase()));
@@ -2251,7 +2415,6 @@ function buildDeck() {
 
     const finalPool = freshCandidates.length ? freshCandidates : candidates;
     const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
-
     usedInThisDeck.add(chosen.word.toLowerCase());
     if (state.isTournament) state.usedTournamentWords.add(chosen.word.toLowerCase());
 
@@ -2273,6 +2436,7 @@ function startGame() {
 
   playStartSound();
   state.activeModule = 'passaparola';
+  document.body.classList.toggle('mobile-view', state.deviceMode === 'mobile');
   state.deck = buildDeck();
   updateTournamentPoolBadge();
   state.currentIndex = 0;
@@ -2282,15 +2446,11 @@ function startGame() {
   state.history = [];
   state.gameActive = true;
 
-  if (state.timeMode === 'timer') {
-    state.remainingTime = state.timerSeconds;
-    state.elapsedTime = 0;
-  } else {
-    state.elapsedTime = 0;
-  }
+  state.remainingTime = state.timerSeconds;
+  state.elapsedTime = 0;
 
   const className = document.getElementById('inputClassName').value.trim();
-  document.getElementById('hudPlayerInfo').textContent = `${studentName}${className ? ' (' + className + ')' : ''} • ${state.selectedLevels.join(',')} • ${state.playMode === 'teacher' ? 'Teacher' : 'Student'}`;
+  document.getElementById('hudPlayerInfo').textContent = `${studentName}${className ? ' (' + className + ')' : ''}`;
 
   const isTeacher = state.playMode === 'teacher';
   document.getElementById('teacherControls').classList.toggle('hidden', !isTeacher);
@@ -2308,8 +2468,8 @@ function startGame() {
 function renderWheel() {
   const wheel = document.getElementById('wheelBox');
   wheel.querySelectorAll('.letter-node').forEach(n => n.remove());
-  const size = wheel.offsetWidth || (state.deviceMode === 'mobile' ? 270 : 500);
-  const nodeSize = state.deviceMode === 'mobile' ? 24 : 40;
+  const size = wheel.offsetWidth || (state.deviceMode === 'mobile' ? 265 : 500);
+  const nodeSize = state.deviceMode === 'mobile' ? 24 : 38;
   const radius = size * 0.42;
   const center = size / 2;
 
@@ -2324,7 +2484,7 @@ function renderWheel() {
     if (idx === state.currentIndex) node.classList.add('active');
     node.style.width = `${nodeSize}px`;
     node.style.height = `${nodeSize}px`;
-    node.style.fontSize = state.deviceMode === 'mobile' ? '0.68rem' : '0.95rem';
+    node.style.fontSize = state.deviceMode === 'mobile' ? '0.68rem' : '0.92rem';
     node.style.left = `${x - nodeSize / 2}px`;
     node.style.top = `${y - nodeSize / 2}px`;
     node.textContent = item.letter;
@@ -2375,7 +2535,6 @@ function updateAnswerRevealUI() {
 function renderCurrentQuestion(animate = false) {
   const item = state.deck[state.currentIndex];
   if (!item) return;
-
   const panel = document.getElementById('questionPanel');
   if (animate) {
     panel.classList.add('folding');
@@ -2384,7 +2543,7 @@ function renderCurrentQuestion(animate = false) {
         populateQuestionContent(item);
         panel.classList.remove('folding');
         if (state.playMode === 'student' && state.gameActive) resetPushToTalkForQuestion();
-      }, 120);
+      }, 110);
     });
   } else {
     populateQuestionContent(item);
@@ -2410,7 +2569,7 @@ function populateQuestionContent(item) {
       const parts = [];
       if (w.synonyms) parts.push(`Synonym: ${w.synonyms}`);
       if (w.antonyms) parts.push(`Antonym: ${w.antonyms}`);
-      text = parts.length ? parts.join(' | ') : '(Bu kelime için eş/zıt anlam kaydı yok)';
+      text = parts.length ? parts.join(' | ') : '(Eş/zıt anlam kaydı yok)';
     } else if (h.id === 'definition') {
       text = w.definition || '—';
     } else if (h.id === 'tr') {
@@ -2445,7 +2604,7 @@ function markAnswer(result) {
 
   updateHUD();
   renderWheel();
-  setTimeout(() => advanceTurn(), 160);
+  setTimeout(() => advanceTurn(), 150);
 }
 
 function undoLastAction() {
@@ -2729,7 +2888,6 @@ function finishGame(reason) {
 }
 
 /* ==================== MODÜL 2: KELİME OYUNU ==================== */
-
 function isCleanSingleWordForWg(wordStr) {
   const clean = String(wordStr || '').trim().toLowerCase();
   return /^[a-z]+$/.test(clean);
@@ -2791,6 +2949,7 @@ function startWordGame() {
 
   playStartSound();
   state.activeModule = 'wordgame';
+  document.body.classList.toggle('mobile-view', state.deviceMode === 'mobile');
   state.wgDeck = buildWordGameDeck();
   state.wgIndex = 0;
   state.wgScore = 0;
@@ -2818,9 +2977,7 @@ function startWgMainClock() {
     state.wgRemainingTime--;
     state.wgElapsedTime++;
     renderWgMainClock();
-    if (state.wgRemainingTime <= 0) {
-      finishWordGame('timeout');
-    }
+    if (state.wgRemainingTime <= 0) finishWordGame('timeout');
   }, 1000);
 }
 
@@ -2879,8 +3036,7 @@ function renderWgQuestion() {
 function renderWgTiles(item) {
   const row = document.getElementById('wgTilesRow');
   row.innerHTML = '';
-  const letters = item.word.split('');
-  letters.forEach((ch, idx) => {
+  item.word.split('').forEach((ch, idx) => {
     const tile = document.createElement('div');
     tile.className = 'letter-tile';
     const isRevealed = item.revealedIndices.has(idx);
@@ -3001,9 +3157,7 @@ function toggleWgKeyboard() {
   const row = document.getElementById('wgTypingRow');
   const isHidden = row.classList.contains('hidden');
   row.classList.toggle('hidden', !isHidden);
-  if (isHidden) {
-    setTimeout(() => document.getElementById('wgGuessInput').focus(), 50);
-  }
+  if (isHidden) setTimeout(() => document.getElementById('wgGuessInput').focus(), 50);
 }
 
 function submitWgTypedGuess() {
@@ -3146,7 +3300,7 @@ function wgResolveCurrentWord(isCorrect) {
     } else {
       finishWordGame('completed');
     }
-  }, 1100);
+  }, 1050);
 }
 
 function finishWordGame(reason) {
@@ -3214,8 +3368,7 @@ function finishWordGame(reason) {
   showScreen('endScreen');
 }
 
-/* ==================== MODÜL 3: TABU & YASAKLI KELİMELER ==================== */
-
+/* ==================== MODÜL 3: TABU ==================== */
 function setTabuPlayMode(mode) {
   state.tabuPlayMode = mode;
   document.getElementById('tabuModeTeam').classList.toggle('active', mode === 'team');
@@ -3235,10 +3388,7 @@ function setTabuTimerSeconds(sec) {
 
 function updateTabuDialUI() {
   document.getElementById('tabuDialSecondsText').textContent = state.tabuDurationSec;
-  const max = 300;
-  const circumference = 414.69;
-  const offset = circumference - (state.tabuDurationSec / max) * circumference;
-  document.getElementById('tabuDialProgress').style.strokeDashoffset = offset;
+  updateRotaryVisual('pointerTabu', 'ticksTabu', state.tabuDurationSec, 30, 300);
 }
 
 function adjustTabuRounds(delta) {
@@ -3253,7 +3403,7 @@ function adjustTabuSubRounds(delta) {
 
 function updateTabuRoundLabels() {
   document.getElementById('tabuRoundsValue').textContent = `${state.tabuTotalRounds} Tur`;
-  document.getElementById('tabuSubRoundsValue').textContent = `${state.tabuSubRounds} Ara Tur`;
+  document.getElementById('tabuSubRoundsValue').textContent = `${state.tabuSubRounds} Ara`;
 }
 
 function toggleTabuLevel(btn) {
@@ -3269,9 +3419,7 @@ function toggleTabuLevel(btn) {
       .filter(b => b.classList.contains('active') && b.dataset.tlvl !== 'ALL')
       .map(b => b.dataset.tlvl);
     state.tabuLevels = activeLvls.length ? activeLvls : ['A1'];
-    if (!activeLvls.length) {
-      document.querySelector('#tabuLevelChips .chip[data-tlvl="A1"]').classList.add('active');
-    }
+    if (!activeLvls.length) document.querySelector('#tabuLevelChips .chip[data-tlvl="A1"]').classList.add('active');
   }
 }
 
@@ -3304,11 +3452,9 @@ function buildTabooWordsForEntry(entry, allPool) {
     }
   };
 
-  // 1. Synonyms & Antonyms
   String(entry.synonyms || '').split(/[,;/|]+/).forEach(addToken);
   String(entry.antonyms || '').split(/[,;/|]+/).forEach(addToken);
 
-  // 2. Semantic category words from pool
   const catLower = String(entry.category || entry.semanticCategory || '').trim().toLowerCase();
   if (catLower) {
     const sameCat = allPool.filter(w =>
@@ -3316,21 +3462,16 @@ function buildTabooWordsForEntry(entry, allPool) {
       String(w.word || '').trim().toLowerCase() !== targetLower
     );
     sameCat.sort(() => Math.random() - 0.5).forEach(w => addToken(w.word));
-
     catLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).forEach(addToken);
   }
 
-  // 3. Same level / same POS fallback words
   const sameLevelPos = allPool.filter(w =>
     String(w.level || '').toUpperCase() === lvl &&
     String(w.pos || '').toLowerCase() === String(entry.pos || '').toLowerCase()
   );
   sameLevelPos.sort(() => Math.random() - 0.5).forEach(w => addToken(w.word));
 
-  // 4. Guaranteed filler tokens if still short
-  const fillers = ['thing', 'action', 'place', 'event', 'idea', 'state', 'object', 'person', 'work', 'life'];
-  fillers.forEach(addToken);
-
+  ['thing', 'action', 'place', 'event', 'idea', 'state', 'object', 'person', 'work', 'life'].forEach(addToken);
   return result.slice(0, targetCount);
 }
 
@@ -3345,19 +3486,16 @@ function buildTabuCardPool() {
   );
 
   const fallbackNv = FALLBACK_WORDS.filter(w => isNounOrVerb(w) && isCleanTabooCandidate(w.word));
-  if (pool.length < 15) {
-    pool = [...pool, ...fallbackNv];
-  }
+  if (pool.length < 15) pool = [...pool, ...fallbackNv];
 
-  const shuffled = [...pool].sort(() => Math.random() - 0.5);
-  return shuffled.map(entry => {
+  return [...pool].sort(() => Math.random() - 0.5).map(entry => {
     const lvl = String(entry.level || 'A1').toUpperCase();
     return {
       word: String(entry.word || '').trim().toUpperCase(),
       level: lvl,
       pos: String(entry.pos || 'Noun').trim(),
       forbidden: buildTabooWordsForEntry(entry, pool),
-      outcome: null // 'correct' | 'taboo' | 'pass'
+      outcome: null
     };
   });
 }
@@ -3395,9 +3533,7 @@ function startTabuGame() {
 }
 
 function drawNextTabuCard() {
-  if (!state.tabuCardPool.length) {
-    state.tabuCardPool = buildTabuCardPool();
-  }
+  if (!state.tabuCardPool.length) state.tabuCardPool = buildTabuCardPool();
   state.tabuCurrentCard = state.tabuCardPool.pop();
   renderTabuCard(state.tabuCurrentCard);
 }
@@ -3467,9 +3603,7 @@ function startTabuTimer() {
     if (!state.tabuActive || state.tabuPaused) return;
     state.tabuRemainingTime--;
     renderTabuTimer();
-    if (state.tabuRemainingTime <= 0) {
-      handleTabuTurnTimeUp();
-    }
+    if (state.tabuRemainingTime <= 0) handleTabuTurnTimeUp();
   }, 1000);
 }
 
@@ -3521,7 +3655,6 @@ function handleTabuAction(type) {
   }
 
   if (type === 'taboo') {
-    // Orijinal Tabu kuralı: kart anında yanar (-1 puan) ve doğrudan sonraki karta geçilir
     state.tabuTabooCount++;
     if (state.tabuPlayMode === 'team') {
       if (state.tabuActiveTeam === 'A') state.tabuScoreA -= 1;
@@ -3544,7 +3677,6 @@ function recordPlayedTabuCard(card, outcome) {
     forbidden: [...card.forbidden],
     outcome,
     round: state.tabuCurrentRound,
-    subRound: state.tabuCurrentSubRound,
     holder: state.tabuPlayMode === 'team'
       ? (state.tabuActiveTeam === 'A' ? state.tabuTeamA : state.tabuTeamB)
       : state.tabuSoloName
@@ -3571,7 +3703,7 @@ function handleTabuTurnTimeUp() {
   }
 
   if (state.tabuSubRounds > 0) {
-    state.tabuCurrentSubRound = ((state.tabuTurnIndex) % state.tabuSubRounds) + 1;
+    state.tabuCurrentSubRound = (state.tabuTurnIndex % state.tabuSubRounds) + 1;
   }
 
   if (state.tabuPlayMode === 'team') {
@@ -3595,7 +3727,6 @@ function finishTabuGame() {
   clearInterval(state.tabuInterval);
   playSfx('finish');
 
-  const banner = document.getElementById('tabuWinnerBanner');
   const winnerNameEl = document.getElementById('tabuWinnerName');
   const winnerScoreEl = document.getElementById('tabuWinnerScore');
   const loserInfoEl = document.getElementById('tabuLoserInfo');
@@ -3658,7 +3789,6 @@ function openTabuPlayedCardsScreen() {
       : '<span class="played-card-tag st-pass">↻ PAS (0)</span>';
 
     const wrap = document.createElement('div');
-    wrap.className = 'played-card-item';
     wrap.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;">
         ${badge}
@@ -3698,6 +3828,7 @@ function launchConfetti() {
   }
 }
 
+/* ==================== OYUN İÇİ DİŞLİ (⚙️) AYARLAR MODALI ==================== */
 function openGearModal() {
   syncGearModalUI();
   document.getElementById('gearModalBackdrop').classList.remove('hidden');
@@ -3707,17 +3838,36 @@ function closeGearModal() {
   document.getElementById('gearModalBackdrop').classList.add('hidden');
 }
 
+function adjustActiveModuleTimer(delta) {
+  if (state.activeModule === 'taboo') adjustTabuTimer(delta);
+  else if (state.activeModule === 'wordgame') adjustWgTimer(delta);
+  else adjustTimer(delta);
+  syncGearModalUI();
+}
+
 function syncGearModalUI() {
   const btn = document.getElementById('modalSoundBtn');
   if (btn) {
     btn.textContent = state.soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
     btn.classList.toggle('active', state.soundEnabled);
-    btn.classList.toggle('muted', !state.soundEnabled);
   }
-  const info = document.getElementById('gearTurnInfo');
-  if (info && state.tabuActive) {
-    info.textContent = `Tur ${state.tabuCurrentRound}/${state.tabuTotalRounds} • Süre: ${state.tabuDurationSec} sn • Pas hakkı: ${Math.max(0, 3 - state.tabuTurnPassesUsed)}/3`;
+
+  const isTabu = state.activeModule === 'taboo';
+  document.getElementById('gearViewSection').classList.toggle('hidden', isTabu);
+
+  let currentSec = state.timerSeconds;
+  let min = 30;
+  let max = 300;
+  if (state.activeModule === 'wordgame') {
+    currentSec = state.wgTimerSeconds;
+    min = 60;
+    max = 480;
+  } else if (state.activeModule === 'taboo') {
+    currentSec = state.tabuDurationSec;
   }
+
+  document.getElementById('modalDialSecondsText').textContent = currentSec;
+  updateRotaryVisual('pointerModal', 'ticksModal', currentSec, min, max);
 }
 
 function escapeHtml(str) {
@@ -3727,7 +3877,6 @@ function escapeHtml(str) {
 }
 
 /* ==================== ORTAK SKOR, LİDERLİK VE NAVİGASYON ==================== */
-
 async function sendResultToSheets(payload) {
   const badge = document.getElementById('saveStatusText');
   badge.textContent = 'Skor kaydediliyor...';
@@ -3740,7 +3889,7 @@ async function sendResultToSheets(payload) {
     });
     badge.textContent = '✓ Skor kaydedildi';
   } catch (e) {
-    badge.textContent = 'Kayıt sırasında bağlantı hatası oluştu';
+    badge.textContent = 'Kayıt hatası';
   }
 }
 
@@ -3870,6 +4019,7 @@ function showScreen(id) {
   ].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
+  updateTopbarForScreen(id);
 }
 </script>
 </body>

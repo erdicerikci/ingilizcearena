@@ -191,7 +191,7 @@
     margin-bottom: 6px;
     font-weight: 600;
   }
-  .input, select, input[type="file"] {
+  .input, select {
     width: 100%;
     background: var(--panel-2);
     border: 1px solid var(--border);
@@ -202,24 +202,6 @@
     outline: none;
   }
   .input:focus, select:focus { border-color: var(--accent); }
-
-  .audio-custom-box {
-    background: var(--panel-2);
-    border: 1px dashed rgba(56,189,248,0.4);
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-top: 8px;
-  }
-  .audio-status-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 0.8rem;
-    color: var(--muted);
-    flex-wrap: wrap;
-  }
 
   .dial-wrap {
     display: flex;
@@ -616,9 +598,30 @@
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--muted);
     margin-right: 7px;
-    animation: pulse 1s infinite;
+  }
+  .mic-wave.listening {
+    background: var(--green);
+    animation: pulse 0.9s infinite;
+  }
+  .ptt-btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 14px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25);
+    transition: transform .12s, background .15s;
+  }
+  .ptt-btn.listening {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    box-shadow: 0 0 22px rgba(34, 197, 94, 0.45);
+    transform: scale(0.99);
   }
 
   .end-card {
@@ -675,7 +678,6 @@
     <button class="pill-btn" id="btnViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
     <button class="pill-btn" id="btnViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
     <button class="pill-btn" onclick="openModal('leaderboardView')">🏆 Skor</button>
-    <button class="pill-btn" onclick="openModal('apiView')">🔗 API</button>
     <button class="pill-btn" onclick="goHome()">🏠 Menü</button>
   </div>
 </header>
@@ -718,7 +720,7 @@
         <h3>1. Oyun Modu ve Oyuncu Bilgisi</h3>
         <div class="seg-group">
           <button class="seg-btn active" id="modeTeacher" onclick="setPlayMode('teacher')">👨‍🏫 Teacher Mode<br><small style="font-weight:400;color:var(--muted)">Butonlu / Tahta</small></button>
-          <button class="seg-btn" id="modeStudent" onclick="setPlayMode('student')">🎙️ Student Mode<br><small style="font-weight:400;color:var(--muted)">Sesli / Mikrofonlu</small></button>
+          <button class="seg-btn" id="modeStudent" onclick="setPlayMode('student')">🎙️ Student Mode<br><small style="font-weight:400;color:var(--muted)">Bas-Konuş Mikrofon</small></button>
         </div>
 
         <div id="teacherTournamentToggle" class="seg-group">
@@ -740,18 +742,6 @@
         <div class="field">
           <label>Sınıf / Grup</label>
           <input class="input" id="inputClassName" placeholder="Örn: 9-A, 11-B veya Bireysel" />
-        </div>
-
-        <div class="audio-custom-box">
-          <label style="display:block;font-size:.8rem;color:var(--accent);font-weight:700;margin-bottom:6px;">🎵 Özel Passaparola Başlangıç Sesi (İsteğe Bağlı)</label>
-          <input type="file" id="customIntroAudioInput" accept="audio/*" onchange="handleCustomIntroAudio(this)" />
-          <div class="audio-status-row">
-            <span id="customAudioStatus">Varsayılan açılış sesi aktif</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="pill-btn" style="padding:4px 9px;font-size:.75rem;" onclick="previewStartSound()">▶ Test</button>
-              <button type="button" class="pill-btn" style="padding:4px 9px;font-size:.75rem;" onclick="clearCustomIntroAudio()">Sıfırla</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -817,7 +807,7 @@
         <div class="field">
           <label>Veri Kaynağı Durumu</label>
           <div id="dbStatusBadge" style="font-size:.84rem;color:var(--muted);background:var(--panel-2);padding:10px;border-radius:10px;">
-            Hazır: Yerleşik Oxford 3000 örnek havuzu (API URL bağlanabilir)
+            Google Sheets veritabanına bağlanılıyor...
           </div>
         </div>
       </div>
@@ -889,13 +879,11 @@
 
         <div class="student-controls hidden" id="studentControls">
           <div class="mic-status">
-            <div><span class="mic-wave"></span><strong id="micStateText">Mikrofon hazırlanıyor...</strong></div>
+            <div><span class="mic-wave" id="micWaveDot"></span><strong id="micStateText">Bas-Konuş için butona basın</strong></div>
             <div id="heardTranscript" style="color:var(--accent);font-size:.95rem;font-weight:700;margin-top:6px;">Algılanan: —</div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
-            <button type="button" class="pill-btn" style="padding:11px;" onclick="restartMicNow()">🎙️ Mikrofonu Yenile</button>
-            <button type="button" class="act-btn btn-pass" style="padding:11px;" onclick="markAnswer('pass')">↻ Pas Geç</button>
-          </div>
+          <button type="button" class="ptt-btn" id="btnPushToTalk" onclick="togglePushToTalk()">🎙️ BAS & KONUŞ</button>
+          <button type="button" class="act-btn btn-pass" style="width:100%;padding:12px;" onclick="markAnswer('pass')">↻ PAS GEÇ</button>
         </div>
       </div>
     </div>
@@ -990,74 +978,54 @@
           </tr>
         </thead>
         <tbody id="leaderboardTableBody">
-          <tr><td colspan="8" style="color:var(--muted);">Henüz kayıt yok veya Google Sheets API bağlı değil.</td></tr>
+          <tr><td colspan="8" style="color:var(--muted);">Henüz kayıt bulunmuyor.</td></tr>
         </tbody>
       </table>
-    </div>
-  </section>
-
-  <section id="apiView" class="end-card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h2>🔗 Google Sheets Apps Script Bağlantısı</h2>
-      <button class="pill-btn" onclick="goHome()">✕ Kapat</button>
-    </div>
-    <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px;">
-      Google Sheets'te dağıttığın Apps Script <strong>Web Uygulaması URL'sini</strong> aşağıya yapıştır.
-    </p>
-    <div class="field">
-      <label>Web App URL (https://script.google.com/macros/s/.../exec)</label>
-      <input class="input" id="inputApiUrl" placeholder="https://script.google.com/macros/s/..." />
-    </div>
-    <div style="display:flex;gap:10px;">
-      <button class="primary-btn" onclick="saveApiUrl()">Kaydet & Kelimeleri Yükle</button>
-      <button class="pill-btn" onclick="clearApiUrl()">Bağlantıyı Sıfırla</button>
     </div>
   </section>
 
 </div>
 
 <script>
+const EMBEDDED_API_URL = 'https://script.google.com/macros/s/AKfycbyF5zXRIgRspq2dcfrL_XdizxHYCyiIWUZdBC5q7BPNhBLz0EJU8L213XkTLf0xYvqB3Q/exec';
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const CONTAINS_LETTERS = ['Q', 'X', 'Z'];
 
 const FALLBACK_WORDS = [
-  { word: 'apple', level: 'A1', pos: 'Noun', tr: 'elma', definition: 'A round fruit with red, green, or yellow skin.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a round fruit with red or green skin?' },
-  { word: 'book', level: 'A1', pos: 'Noun', tr: 'kitap', definition: 'A set of printed pages fastened together inside a cover.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun has printed pages inside a cover that you read?' },
-  { word: 'cat', level: 'A1', pos: 'Noun', tr: 'kedi', definition: 'A small animal with fur and four legs kept as a pet.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a small furry pet that says meow?' },
-  { word: 'dog', level: 'A1', pos: 'Noun', tr: 'köpek', definition: 'A common animal with four legs that barks.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a loyal four-legged pet that barks?' },
-  { word: 'eat', level: 'A1', pos: 'Verb', tr: 'yemek yemek', definition: 'To put food into the mouth and chew and swallow it.', synonyms: 'consume', antonyms: '', questionPrompt: 'Which A1 verb means taking food into your mouth and swallowing it?' },
-  { word: 'friend', level: 'A1', pos: 'Noun', tr: 'arkadaş', definition: 'A person you know well and like.', synonyms: 'buddy, pal', antonyms: 'enemy', questionPrompt: 'Which A1 noun means someone you like and spend time with?' },
-  { word: 'good', level: 'A1', pos: 'Adj', tr: 'iyi', definition: 'Of a high standard or pleasant.', synonyms: 'nice, fine', antonyms: 'bad', questionPrompt: 'Which A1 adjective means pleasant or of a high standard?' },
-  { word: 'house', level: 'A1', pos: 'Noun', tr: 'ev', definition: 'A building where people live.', synonyms: 'home', antonyms: '', questionPrompt: 'Which A1 noun is a building where a family lives?' },
-  { word: 'ice', level: 'A1', pos: 'Noun', tr: 'buz', definition: 'Water frozen into a solid state.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is water frozen into a hard solid?' },
-  { word: 'jump', level: 'A1', pos: 'Verb', tr: 'zıplamak, atlamak', definition: 'To push yourself off the ground into the air.', synonyms: 'leap, hop', antonyms: '', questionPrompt: 'Which A1 verb means pushing off the ground into the air?' },
-  { word: 'key', level: 'A1', pos: 'Noun', tr: 'anahtar', definition: 'A metal piece used to open a lock or start a car.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is used to unlock a door?' },
-  { word: 'love', level: 'A1', pos: 'Verb', tr: 'sevmek', definition: 'To feel strong affection for someone or something.', synonyms: 'like, adore', antonyms: 'hate', questionPrompt: 'Which A1 verb means having strong affection for someone or something?' },
-  { word: 'milk', level: 'A1', pos: 'Noun', tr: 'süt', definition: 'A white liquid produced by cows.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a white drink that comes from cows?' },
-  { word: 'name', level: 'A1', pos: 'Noun', tr: 'isim, ad', definition: 'The word or words that a person or thing is known by.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is what a person or thing is called?' },
-  { word: 'open', level: 'A1', pos: 'Verb', tr: 'açmak', definition: 'To move a door or window so things can go through.', synonyms: '', antonyms: 'close', questionPrompt: 'Which A1 verb means moving a door so you can enter?' },
-  { word: 'pen', level: 'A1', pos: 'Noun', tr: 'tükenmez kalem', definition: 'An instrument for writing or drawing with ink.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is used for writing with ink on paper?' },
-  { word: 'quiet', level: 'A1', pos: 'Adj', tr: 'sessiz, sakin', definition: 'Making very little or no noise.', synonyms: 'silent', antonyms: 'noisy, loud', questionPrompt: 'Which A1 adjective means making very little or no noise?' },
-  { word: 'run', level: 'A1', pos: 'Verb', tr: 'koşmak', definition: 'To move faster than a walk using your legs.', synonyms: 'jog, sprint', antonyms: 'walk', questionPrompt: 'Which A1 verb means moving quickly on foot?' },
-  { word: 'school', level: 'A1', pos: 'Noun', tr: 'okul', definition: 'A place where children go to be educated.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is the place where students study and learn?' },
-  { word: 'tree', level: 'A1', pos: 'Noun', tr: 'ağaç', definition: 'A tall plant with a wooden trunk and branches.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a tall plant with wood, leaves, and branches?' },
-  { word: 'umbrella', level: 'A1', pos: 'Noun', tr: 'şemsiye', definition: 'An object used to protect yourself from rain or sun.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun do you open to stay dry in the rain?' },
-  { word: 'very', level: 'A1', pos: 'Adv', tr: 'çok', definition: 'Used to add force to an adjective or adverb.', synonyms: 'extremely', antonyms: '', questionPrompt: 'Which A1 adverb makes an adjective stronger, like in "very good"?' },
-  { word: 'water', level: 'A1', pos: 'Noun', tr: 'su', definition: 'A clear liquid without color or taste that we drink.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is the clear liquid we drink every day?' },
-  { word: 'box', level: 'A1', pos: 'Noun', tr: 'kutu', definition: 'A container with flat sides and a lid.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a square container with sides and a lid?' },
-  { word: 'yellow', level: 'A1', pos: 'Adj', tr: 'sarı', definition: 'Having the color of lemon or gold.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 adjective describes the color of a ripe lemon?' },
-  { word: 'zoo', level: 'A1', pos: 'Noun', tr: 'hayvanat bahçesi', definition: 'A park where wild animals are kept for people to see.', synonyms: '', antonyms: '', questionPrompt: 'Which A1 noun is a place where you can see many wild animals?' },
-  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect.', synonyms: 'advantage', antonyms: 'disadvantage', questionPrompt: 'Which A2 noun means a helpful or positive result?' },
-  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To find a number or amount by using math.', synonyms: 'compute', antonyms: '', questionPrompt: 'Which B1 verb means finding an amount or total using numbers?' },
-  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek', definition: 'To leave a place or thing permanently.', synonyms: 'leave, desert', antonyms: 'keep, stay', questionPrompt: 'Which B2 verb means leaving a place or thing behind for good?' }
+  { word: 'apple', level: 'A1', pos: 'Noun', tr: 'elma', definition: 'A round fruit with red, green, or yellow skin.', synonyms: '', antonyms: '', questionPrompt: 'What is a round fruit with red, green, or yellow skin?' },
+  { word: 'book', level: 'A1', pos: 'Noun', tr: 'kitap', definition: 'A set of printed pages fastened together inside a cover.', synonyms: '', antonyms: '', questionPrompt: 'What has printed pages inside a cover that you read?' },
+  { word: 'cat', level: 'A1', pos: 'Noun', tr: 'kedi', definition: 'A small animal with fur and four legs kept as a pet.', synonyms: '', antonyms: '', questionPrompt: 'What is a small furry pet that says meow?' },
+  { word: 'dog', level: 'A1', pos: 'Noun', tr: 'köpek', definition: 'A common animal with four legs that barks.', synonyms: '', antonyms: '', questionPrompt: 'What is a four-legged pet that barks?' },
+  { word: 'eat', level: 'A1', pos: 'Verb', tr: 'yemek yemek', definition: 'To put food into the mouth and chew and swallow it.', synonyms: 'consume', antonyms: '', questionPrompt: 'What do you do when you put food in your mouth and swallow it?' },
+  { word: 'friend', level: 'A1', pos: 'Noun', tr: 'arkadaş', definition: 'A person you know well and like.', synonyms: 'buddy, pal', antonyms: 'enemy', questionPrompt: 'Who is someone you know well and like spending time with?' },
+  { word: 'good', level: 'A1', pos: 'Adj', tr: 'iyi', definition: 'Of a high standard or pleasant.', synonyms: 'nice, fine', antonyms: 'bad', questionPrompt: 'How do you describe something nice and of a high standard?' },
+  { word: 'house', level: 'A1', pos: 'Noun', tr: 'ev', definition: 'A building where people live.', synonyms: 'home', antonyms: '', questionPrompt: 'What is a building where people live?' },
+  { word: 'ice', level: 'A1', pos: 'Noun', tr: 'buz', definition: 'Water frozen into a solid state.', synonyms: '', antonyms: '', questionPrompt: 'What is water when it freezes into a hard solid?' },
+  { word: 'jump', level: 'A1', pos: 'Verb', tr: 'zıplamak, atlamak', definition: 'To push yourself off the ground into the air.', synonyms: 'leap, hop', antonyms: '', questionPrompt: 'What do you do when you push off the ground into the air?' },
+  { word: 'key', level: 'A1', pos: 'Noun', tr: 'anahtar', definition: 'A metal piece used to open a lock or start a car.', synonyms: '', antonyms: '', questionPrompt: 'What do you use to unlock a door?' },
+  { word: 'love', level: 'A1', pos: 'Verb', tr: 'sevmek', definition: 'To feel strong affection for someone or something.', synonyms: 'like, adore', antonyms: 'hate', questionPrompt: 'What do you feel when you care deeply for someone or something?' },
+  { word: 'milk', level: 'A1', pos: 'Noun', tr: 'süt', definition: 'A white liquid produced by cows.', synonyms: '', antonyms: '', questionPrompt: 'What is the white drink that comes from cows?' },
+  { word: 'name', level: 'A1', pos: 'Noun', tr: 'isim, ad', definition: 'The word or words that a person or thing is known by.', synonyms: '', antonyms: '', questionPrompt: 'What is a person or thing called?' },
+  { word: 'open', level: 'A1', pos: 'Verb', tr: 'açmak', definition: 'To move a door or window so things can go through.', synonyms: '', antonyms: 'close', questionPrompt: 'What do you do to a door so people can walk through?' },
+  { word: 'pen', level: 'A1', pos: 'Noun', tr: 'tükenmez kalem', definition: 'An instrument for writing or drawing with ink.', synonyms: '', antonyms: '', questionPrompt: 'What do you write with using ink?' },
+  { word: 'quiet', level: 'A1', pos: 'Adj', tr: 'sessiz, sakin', definition: 'Making very little or no noise.', synonyms: 'silent', antonyms: 'noisy, loud', questionPrompt: 'How do you describe a place with very little or no noise?' },
+  { word: 'run', level: 'A1', pos: 'Verb', tr: 'koşmak', definition: 'To move faster than a walk using your legs.', synonyms: 'jog, sprint', antonyms: 'walk', questionPrompt: 'What do you do when you move faster than a walk?' },
+  { word: 'school', level: 'A1', pos: 'Noun', tr: 'okul', definition: 'A place where children go to be educated.', synonyms: '', antonyms: '', questionPrompt: 'Where do students go to study and learn?' },
+  { word: 'tree', level: 'A1', pos: 'Noun', tr: 'ağaç', definition: 'A tall plant with a wooden trunk and branches.', synonyms: '', antonyms: '', questionPrompt: 'What tall plant has a wooden trunk and branches?' },
+  { word: 'umbrella', level: 'A1', pos: 'Noun', tr: 'şemsiye', definition: 'An object used to protect yourself from rain or sun.', synonyms: '', antonyms: '', questionPrompt: 'What do you hold over your head when it rains?' },
+  { word: 'very', level: 'A1', pos: 'Adv', tr: 'çok', definition: 'Used to add force to an adjective or adverb.', synonyms: 'extremely', antonyms: '', questionPrompt: 'What word makes "good" stronger in "___ good"?' },
+  { word: 'water', level: 'A1', pos: 'Noun', tr: 'su', definition: 'A clear liquid without color or taste that we drink.', synonyms: '', antonyms: '', questionPrompt: 'What clear liquid do we drink every day?' },
+  { word: 'box', level: 'A1', pos: 'Noun', tr: 'kutu', definition: 'A container with flat sides and a lid.', synonyms: '', antonyms: '', questionPrompt: 'What container has flat sides and a lid?' },
+  { word: 'yellow', level: 'A1', pos: 'Adj', tr: 'sarı', definition: 'Having the color of lemon or gold.', synonyms: '', antonyms: '', questionPrompt: 'What color is a ripe lemon or the sun?' },
+  { word: 'zoo', level: 'A1', pos: 'Noun', tr: 'hayvanat bahçesi', definition: 'A park where wild animals are kept for people to see.', synonyms: '', antonyms: '', questionPrompt: 'Where can you see many wild animals in one place?' },
+  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect.', synonyms: 'advantage', antonyms: 'disadvantage', questionPrompt: 'What is a helpful or good effect?' },
+  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To find a number or amount by using math.', synonyms: 'compute', antonyms: '', questionPrompt: 'What do you do when you find a total using numbers?' },
+  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek', definition: 'To leave a place or thing permanently.', synonyms: 'leave, desert', antonyms: 'keep, stay', questionPrompt: 'What does it mean to leave a place or thing for good?' }
 ];
 
 const state = {
-  apiUrl: localStorage.getItem('passaparola_api_url') || '',
+  apiUrl: EMBEDDED_API_URL,
   soundEnabled: localStorage.getItem('passaparola_sound_enabled') !== 'false',
-  customIntroAudioUrl: '',
-  customIntroAudioName: '',
-  customIntroAudioEl: null,
   audioCtx: null,
   wordBank: [...FALLBACK_WORDS],
   deviceMode: window.innerWidth < 900 ? 'mobile' : 'smartboard',
@@ -1084,6 +1052,7 @@ const state = {
   timerInterval: null,
   history: [],
   recognition: null,
+  isListeningPtt: false,
   gameActive: false
 };
 
@@ -1093,8 +1062,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderHintOrderList();
   updateDialUI();
   updateTournamentPoolBadge();
-  document.getElementById('inputApiUrl').value = state.apiUrl;
-  if (state.apiUrl) fetchWordsFromSheet();
+  fetchWordsFromSheet();
 });
 
 window.addEventListener('resize', () => {
@@ -1155,59 +1123,17 @@ function playSfx(kind) {
   }
 }
 
-function handleCustomIntroAudio(input) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  if (state.customIntroAudioUrl) URL.revokeObjectURL(state.customIntroAudioUrl);
-  state.customIntroAudioUrl = URL.createObjectURL(file);
-  state.customIntroAudioName = file.name;
-  state.customIntroAudioEl = new Audio(state.customIntroAudioUrl);
-  document.getElementById('customAudioStatus').textContent = `Seçildi: ${file.name}`;
-  document.getElementById('customAudioStatus').style.color = '#4ade80';
-}
-
-function clearCustomIntroAudio() {
-  if (state.customIntroAudioEl) {
-    state.customIntroAudioEl.pause();
-    state.customIntroAudioEl = null;
-  }
-  if (state.customIntroAudioUrl) {
-    URL.revokeObjectURL(state.customIntroAudioUrl);
-    state.customIntroAudioUrl = '';
-  }
-  state.customIntroAudioName = '';
-  const input = document.getElementById('customIntroAudioInput');
-  if (input) input.value = '';
-  document.getElementById('customAudioStatus').textContent = 'Varsayılan açılış sesi aktif';
-  document.getElementById('customAudioStatus').style.color = '';
-}
-
 function playStartSound() {
   if (!state.soundEnabled) return;
-  if (state.customIntroAudioEl) {
-    try {
-      state.customIntroAudioEl.currentTime = 0;
-      state.customIntroAudioEl.play().catch(() => {});
-      return;
-    } catch (e) {}
-  }
   playTone(392.0, 0.12, 'triangle', 0, 0.16);
   playTone(523.25, 0.12, 'triangle', 0.11, 0.16);
   playTone(659.25, 0.14, 'triangle', 0.22, 0.17);
   playTone(783.99, 0.28, 'triangle', 0.34, 0.19);
 }
 
-function previewStartSound() {
-  const prev = state.soundEnabled;
-  state.soundEnabled = true;
-  playStartSound();
-  state.soundEnabled = prev;
-}
-
 function toggleSoundEnabled() {
   state.soundEnabled = !state.soundEnabled;
   localStorage.setItem('passaparola_sound_enabled', String(state.soundEnabled));
-  if (!state.soundEnabled && state.customIntroAudioEl) state.customIntroAudioEl.pause();
   updateSoundToggleUI();
 }
 
@@ -1344,39 +1270,21 @@ function moveHint(idx, dir) {
 }
 
 async function fetchWordsFromSheet() {
-  if (!state.apiUrl) return;
   const badge = document.getElementById('dbStatusBadge');
-  badge.textContent = 'Google Sheets veritabanı yükleniyor...';
+  badge.textContent = 'Kelime havuzu yükleniyor...';
   try {
     const res = await fetch(`${state.apiUrl}?action=words&level=ALL`);
     const data = await res.json();
     if (data.status === 'ok' && Array.isArray(data.words) && data.words.length > 0) {
       state.wordBank = data.words;
-      badge.textContent = `✓ Bağlı: Google Sheets (${data.words.length} kelime yüklendi)`;
+      badge.textContent = `✓ Hazır (${data.words.length} kelime yüklendi)`;
       badge.style.color = '#22c55e';
     } else {
-      badge.textContent = 'Uyarı: Sheets boş döndü, yerleşik havuz kullanılıyor.';
+      badge.textContent = '✓ Yerleşik kelime havuzu hazır';
     }
   } catch (err) {
-    badge.textContent = 'Bağlantı hatası: Yerleşik Oxford 3000 havuzu devrede.';
+    badge.textContent = '✓ Yerleşik kelime havuzu hazır';
   }
-}
-
-function saveApiUrl() {
-  const url = document.getElementById('inputApiUrl').value.trim();
-  state.apiUrl = url;
-  localStorage.setItem('passaparola_api_url', url);
-  fetchWordsFromSheet();
-  goHome();
-}
-
-function clearApiUrl() {
-  state.apiUrl = '';
-  localStorage.removeItem('passaparola_api_url');
-  document.getElementById('inputApiUrl').value = '';
-  state.wordBank = [...FALLBACK_WORDS];
-  document.getElementById('dbStatusBadge').textContent = 'Hazır: Yerleşik Oxford 3000 örnek havuzu';
-  goHome();
 }
 
 function buildDeck() {
@@ -1467,7 +1375,7 @@ function startGame() {
   startClock();
 
   if (!isTeacher) {
-    startVoiceRecognition();
+    resetPushToTalkForQuestion();
   }
 }
 
@@ -1515,15 +1423,8 @@ function normalizeQuestionPrompt(rawPrompt, fallbackDef, fallbackTr) {
     return `What is the English word for "${fallbackTr || ''}"?`;
   }
 
-  // Seviye ve kelime türü tekrarını temizle ("Which A1 noun means..." -> "Which means...")
-  text = text.replace(
-    /\b(Which|What)\s+(A1|A2|B1|B2)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi,
-    '$1 '
-  );
-  text = text.replace(
-    /\b(Which|What)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi,
-    '$1 '
-  );
+  text = text.replace(/\b(Which|What)\s+(A1|A2|B1|B2)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi, '$1 ');
+  text = text.replace(/\b(Which|What)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi, '$1 ');
   text = text.replace(/\s+/g, ' ').trim();
   return text;
 }
@@ -1573,11 +1474,17 @@ function renderCurrentQuestion(animate = false) {
       setTimeout(() => {
         populateQuestionContent(item);
         panel.classList.remove('folding');
+        if (state.playMode === 'student' && state.gameActive) {
+          resetPushToTalkForQuestion();
+        }
       }, 120);
     });
   } else {
     populateQuestionContent(item);
     panel.classList.remove('folding');
+    if (state.playMode === 'student' && state.gameActive) {
+      resetPushToTalkForQuestion();
+    }
   }
 }
 
@@ -1625,6 +1532,7 @@ function markAnswer(result) {
   if (!state.gameActive) return;
   if (result === 'pass' && state.passCancelledForCurrent) return;
 
+  stopRecognitionNow();
   playSfx(result);
 
   const idx = state.currentIndex;
@@ -1731,26 +1639,55 @@ function renderClock() {
   el.classList.toggle('danger', state.timeMode === 'timer' && sec <= 15);
 }
 
-function restartMicNow() {
-  startVoiceRecognition();
-}
-
-function startVoiceRecognition() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const statusEl = document.getElementById('micStateText');
-  const heardEl = document.getElementById('heardTranscript');
-
-  if (!SpeechRec) {
-    statusEl.textContent = 'Bu tarayıcı SpeechRecognition desteklemiyor (Chrome kullanın).';
-    return;
-  }
-
+function stopRecognitionNow() {
+  state.isListeningPtt = false;
   if (state.recognition) {
     try {
       state.recognition.onend = null;
       state.recognition.abort();
     } catch (e) {}
+    state.recognition = null;
   }
+  const btn = document.getElementById('btnPushToTalk');
+  const dot = document.getElementById('micWaveDot');
+  if (btn) {
+    btn.classList.remove('listening');
+    btn.textContent = '🎙️ BAS & KONUŞ';
+  }
+  if (dot) dot.classList.remove('listening');
+}
+
+function resetPushToTalkForQuestion() {
+  stopRecognitionNow();
+  const statusEl = document.getElementById('micStateText');
+  const heardEl = document.getElementById('heardTranscript');
+  if (statusEl) statusEl.textContent = 'Bu soru için BAS & KONUŞ butonuna basın';
+  if (heardEl) heardEl.textContent = 'Algılanan: —';
+}
+
+function togglePushToTalk() {
+  if (!state.gameActive || state.playMode !== 'student') return;
+  if (state.isListeningPtt) {
+    stopRecognitionNow();
+    document.getElementById('micStateText').textContent = 'Mikrofon kapatıldı — tekrar konuşmak için basın';
+    return;
+  }
+  startPushToTalkRecognition();
+}
+
+function startPushToTalkRecognition() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const statusEl = document.getElementById('micStateText');
+  const heardEl = document.getElementById('heardTranscript');
+  const btn = document.getElementById('btnPushToTalk');
+  const dot = document.getElementById('micWaveDot');
+
+  if (!SpeechRec) {
+    statusEl.textContent = 'Bu tarayıcı SpeechRecognition desteklemiyor.';
+    return;
+  }
+
+  stopRecognitionNow();
 
   const rec = new SpeechRec();
   rec.lang = 'en-US';
@@ -1758,23 +1695,24 @@ function startVoiceRecognition() {
   rec.interimResults = true;
   rec.maxAlternatives = 5;
 
-  rec.onstart = () => {
-    statusEl.textContent = '🎙️ Dinleniyor... İngilizce kelimeyi söyleyin';
-  };
+  state.isListeningPtt = true;
+  state.recognition = rec;
+  btn.classList.add('listening');
+  btn.textContent = '🛑 DİNLENİYOR... (Kapatmak için Bas)';
+  dot.classList.add('listening');
 
-  rec.onaudiostart = () => {
-    statusEl.textContent = '🎙️ Ses girişi aktif — konuşabilirsiniz';
+  rec.onstart = () => {
+    statusEl.textContent = '🎙️ Dinleniyor... Kelimeyi söyleyin';
   };
 
   rec.onerror = (event) => {
+    stopRecognitionNow();
     if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-      statusEl.textContent = 'Mikrofon izni verilmedi. Tarayıcı site ayarlarından İzin Ver seçin.';
-    } else if (event.error === 'network') {
-      statusEl.textContent = 'Ses servisine erişilemedi (VPN/ağ/DNS kontrol edin).';
+      statusEl.textContent = 'Mikrofon izni verilmedi. Site ayarlarından İzin Ver seçin.';
     } else if (event.error === 'no-speech') {
-      statusEl.textContent = 'Ses duyulmadı, yeniden dinleniyor...';
+      statusEl.textContent = 'Ses duyulmadı — tekrar BAS & KONUŞ yapın.';
     } else {
-      statusEl.textContent = `Ses durumu: ${event.error}`;
+      statusEl.textContent = `Mikrofon uyarısı (${event.error}) — tekrar BAS & KONUŞ yapın.`;
     }
   };
 
@@ -1812,20 +1750,17 @@ function startVoiceRecognition() {
   };
 
   rec.onend = () => {
-    if (state.gameActive && state.playMode === 'student') {
-      setTimeout(() => {
-        if (state.gameActive && state.playMode === 'student') {
-          startVoiceRecognition();
-        }
-      }, 220);
+    if (state.isListeningPtt && state.gameActive && state.playMode === 'student') {
+      stopRecognitionNow();
+      statusEl.textContent = 'Algılama bitti — tekrar konuşmak için BAS & KONUŞ yapın';
     }
   };
 
-  state.recognition = rec;
   try {
     rec.start();
   } catch (e) {
-    statusEl.textContent = 'Mikrofon başlatılamadı; "Mikrofonu Yenile" butonuna basın.';
+    stopRecognitionNow();
+    statusEl.textContent = 'Mikrofon açılamadı — tekrar BAS & KONUŞ yapın.';
   }
 }
 
@@ -1835,12 +1770,7 @@ function finishGame(reason) {
   state.answerRevealed = false;
   state.passCancelledForCurrent = false;
   clearInterval(state.timerInterval);
-  if (state.recognition) {
-    try {
-      state.recognition.onend = null;
-      state.recognition.abort();
-    } catch (e) {}
-  }
+  stopRecognitionNow();
 
   playSfx('finish');
 
@@ -1907,11 +1837,7 @@ function finishGame(reason) {
 
 async function sendResultToSheets(payload) {
   const badge = document.getElementById('saveStatusText');
-  if (!state.apiUrl) {
-    badge.textContent = 'Yerel oturum (Sheets API bağlı değil)';
-    return;
-  }
-  badge.textContent = 'Google Sheets\'e kaydediliyor...';
+  badge.textContent = 'Skor kaydediliyor...';
   try {
     await fetch(state.apiUrl, {
       method: 'POST',
@@ -1919,7 +1845,7 @@ async function sendResultToSheets(payload) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    badge.textContent = '✓ Google Sheets\'e kaydedildi';
+    badge.textContent = '✓ Skor kaydedildi';
   } catch (e) {
     badge.textContent = 'Kayıt sırasında bağlantı hatası oluştu';
   }
@@ -1966,18 +1892,13 @@ function goHome() {
   state.answerRevealed = false;
   state.passCancelledForCurrent = false;
   clearInterval(state.timerInterval);
-  if (state.recognition) {
-    try {
-      state.recognition.onend = null;
-      state.recognition.abort();
-    } catch (e) {}
-  }
+  stopRecognitionNow();
   showScreen('setupScreen');
 }
 
 async function openModal(id) {
   showScreen(id);
-  if (id === 'leaderboardView' && state.apiUrl) {
+  if (id === 'leaderboardView') {
     const tbody = document.getElementById('leaderboardTableBody');
     tbody.innerHTML = '<tr><td colspan="8">Yükleniyor...</td></tr>';
     try {
@@ -2009,7 +1930,7 @@ async function openModal(id) {
 }
 
 function showScreen(id) {
-  ['setupScreen', 'gameScreen', 'passPromptScreen', 'endScreen', 'leaderboardView', 'apiView'].forEach(s => {
+  ['setupScreen', 'gameScreen', 'passPromptScreen', 'endScreen', 'leaderboardView'].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
 }

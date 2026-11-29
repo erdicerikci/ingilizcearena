@@ -939,7 +939,7 @@
     outline: none;
   }
 
-  /* ==================== MODÜL 3: TABU (SADE MOBİL ODAK + HAZIRIM EKRANI) ==================== */
+  /* ==================== MODÜL 3: TABU (GERÇEK TABU KARTI TASARIMI) ==================== */
   .tabu-mobile-wrap {
     max-width: 460px;
     margin: 0 auto;
@@ -1034,70 +1034,72 @@
     color: #e2e8f0;
   }
 
+  /* Gerçek Tabu Kartı: Üstte renkli dolu ana kelime bloğu + ayırıcı çizgi + altta sade/boş alan */
   .tabu-card {
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    border: 3px solid rgba(255, 255, 255, 0.25);
     user-select: none;
+    background: #10192e;
   }
   .tabu-card-head {
-    padding: 13px 16px;
+    padding: 10px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 900;
-    font-size: 0.78rem;
-    letter-spacing: 0.6px;
+    font-size: 0.76rem;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
   }
-  .tabu-card-body {
-    padding: 16px 18px 20px;
-    background: #0d1528;
+  .tabu-main-word-banner {
+    padding: 28px 18px;
+    text-align: center;
+    border-bottom: 4px solid rgba(15, 23, 42, 0.45);
   }
   .tabu-target-word {
-    font-size: clamp(1.65rem, 6.2vw, 2.25rem);
-    font-weight: 900;
-    color: #fff;
-    padding-bottom: 12px;
-    margin-bottom: 12px;
-    border-bottom: 2px dashed rgba(255, 255, 255, 0.16);
-    text-align: center;
-  }
-  .tabu-forbidden-label {
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
+    font-size: clamp(2.15rem, 8.5vw, 3.15rem);
+    font-weight: 950;
     letter-spacing: 0.8px;
-    color: var(--muted);
-    text-align: center;
-    margin-bottom: 8px;
+    line-height: 1.08;
+    text-transform: uppercase;
+    word-break: break-word;
   }
-  .tabu-forbidden-list {
-    list-style: none;
+  .tabu-card-body {
+    padding: 20px 18px 22px;
+    background: #0d1528;
+    min-height: 112px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    justify-content: center;
   }
-  .tabu-forbidden-list li {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 10px;
-    padding: 8px 12px;
-    text-align: center;
-    font-weight: 800;
-    font-size: 1rem;
-    color: #f8fafc;
+  .tabu-card-divider-note {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: rgba(148, 163, 184, 0.65);
+    text-transform: uppercase;
   }
 
-  .tabu-lvl-a1 .tabu-card-head { background: #fef08a; color: #422006; }
+  /* Seviyeye göre komple dolu ana kelime renkleri */
   .tabu-lvl-a1 { border-color: #eab308; }
-  .tabu-lvl-a2 .tabu-card-head { background: #86efac; color: #052e16; }
-  .tabu-lvl-a2 { border-color: #22c55e; }
-  .tabu-lvl-b1 .tabu-card-head { background: #60a5fa; color: #082f49; }
-  .tabu-lvl-b1 { border-color: #3b82f6; }
-  .tabu-lvl-b2 .tabu-card-head { background: #dc2626; color: #ffffff; }
-  .tabu-lvl-b2 { border-color: #ef4444; }
+  .tabu-lvl-a1 .tabu-card-head { background: #eab308; color: #2a1700; }
+  .tabu-lvl-a1 .tabu-main-word-banner { background: #fef08a; color: #3b1f00; }
+
+  .tabu-lvl-a2 { border-color: #16a34a; }
+  .tabu-lvl-a2 .tabu-card-head { background: #16a34a; color: #ffffff; }
+  .tabu-lvl-a2 .tabu-main-word-banner { background: #86efac; color: #052e16; }
+
+  .tabu-lvl-b1 { border-color: #2563eb; }
+  .tabu-lvl-b1 .tabu-card-head { background: #2563eb; color: #ffffff; }
+  .tabu-lvl-b1 .tabu-main-word-banner { background: #60a5fa; color: #062242; }
+
+  .tabu-lvl-b2 { border-color: #b91c1c; }
+  .tabu-lvl-b2 .tabu-card-head { background: #b91c1c; color: #ffffff; }
+  .tabu-lvl-b2 .tabu-main-word-banner { background: #dc2626; color: #ffffff; }
 
   .tabu-main-actions {
     display: grid;
@@ -1743,12 +1745,13 @@
         <div class="tabu-card tabu-lvl-a1" id="tabuActiveCard">
           <div class="tabu-card-head">
             <span id="tabuCardLevel">A1 • NOUN</span>
-            <span id="tabuCardPts">+1 / -1 PTS</span>
+            <span id="tabuCardPts">TABU KARTI</span>
+          </div>
+          <div class="tabu-main-word-banner">
+            <div class="tabu-target-word" id="tabuTargetWord">WORD</div>
           </div>
           <div class="tabu-card-body">
-            <div class="tabu-target-word" id="tabuTargetWord">WORD</div>
-            <div class="tabu-forbidden-label">Yasaklı Kelimeler</div>
-            <ul class="tabu-forbidden-list" id="tabuForbiddenList"></ul>
+            <div class="tabu-card-divider-note">ANLATIM KARTI</div>
           </div>
         </div>
 
@@ -3507,6 +3510,10 @@ function sanitizeTabooToken(tok, targetLower) {
 }
 
 function buildTabooWordsForEntry(entry, allPool) {
+  if (Array.isArray(entry.taboo) && entry.taboo.length > 0) {
+    return entry.taboo.map(t => String(t || '').trim().toUpperCase()).filter(Boolean);
+  }
+
   const lvl = String(entry.level || 'A1').toUpperCase();
   const targetCount = (lvl === 'B1' || lvl === 'B2') ? 5 : 4;
   const targetLower = String(entry.word || '').trim().toLowerCase();
@@ -3649,16 +3656,8 @@ function renderTabuCard(card) {
   cardEl.classList.add(['a1', 'a2', 'b1', 'b2'].includes(lvlKey) ? `tabu-lvl-${lvlKey}` : 'tabu-lvl-a1');
 
   document.getElementById('tabuCardLevel').textContent = `${card.level} • ${card.pos.toUpperCase()}`;
-  document.getElementById('tabuCardPts').textContent = `${card.forbidden.length} TABU`;
+  document.getElementById('tabuCardPts').textContent = 'TABU KARTI';
   document.getElementById('tabuTargetWord').textContent = card.word;
-
-  const listEl = document.getElementById('tabuForbiddenList');
-  listEl.innerHTML = '';
-  card.forbidden.forEach(fw => {
-    const li = document.createElement('li');
-    li.textContent = fw;
-    listEl.appendChild(li);
-  });
 }
 
 function renderTabuHud() {
@@ -3855,10 +3854,10 @@ function finishTabuGame() {
   }
 
   document.getElementById('tabuDetailsContent').innerHTML = `
-    • Mod: <strong>${state.tabuPlayMode === 'team' ? 'Takımlı' : 'Bireysel'}</strong><br>
-    • Tur / Ara Tur: <strong>${state.tabuTotalRounds} Tur / ${state.tabuSubRounds} Ara Tur</strong><br>
-    • Tur Süresi: <strong>${state.tabuDurationSec} sn</strong><br>
-    • Toplam Doğru: <strong style="color:var(--green);">${state.tabuCorrectCount}</strong> • Tabu: <strong style="color:var(--red);">${state.tabuTabooCount}</strong> • Pas: <strong style="color:var(--orange);">${state.tabuPassCount}</strong>
+- Mod: <strong>${state.tabuPlayMode === 'team' ? 'Takımlı' : 'Bireysel'}</strong><br>
+- Tur / Ara Tur: <strong>${state.tabuTotalRounds} Tur / ${state.tabuSubRounds} Ara Tur</strong><br>
+- Tur Süresi: <strong>${state.tabuDurationSec} sn</strong><br>
+- Toplam Doğru: <strong style="color:var(--green);">${state.tabuCorrectCount}</strong> • Tabu: <strong style="color:var(--red);">${state.tabuTabooCount}</strong> • Pas: <strong style="color:var(--orange);">${state.tabuPassCount}</strong>
   `;
 
   document.getElementById('tabuDetailsCollapse').classList.add('hidden');
@@ -3902,12 +3901,11 @@ function openTabuPlayedCardsScreen() {
           <span>${item.level} • ${item.pos.toUpperCase()}</span>
           <span>TUR ${item.round}</span>
         </div>
-        <div class="tabu-card-body">
+        <div class="tabu-main-word-banner">
           <div class="tabu-target-word">${escapeHtml(item.word)}</div>
-          <div class="tabu-forbidden-label">Yasaklı Kelimeler</div>
-          <ul class="tabu-forbidden-list">
-            ${item.forbidden.map(fw => `<li>${escapeHtml(fw)}</li>`).join('')}
-          </ul>
+        </div>
+        <div class="tabu-card-body">
+          <div class="tabu-card-divider-note">ANLATIM KARTI</div>
         </div>
       </div>
     `;

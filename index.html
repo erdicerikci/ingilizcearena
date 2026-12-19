@@ -1,1310 +1,18 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>İngilizce Kelime Oyunları Arenası</title>
-<style>
-  :root {
-    --bg: #080d1a;
-    --panel: rgba(18, 28, 52, 0.86);
-    --panel-solid: #121c34;
-    --panel-2: rgba(28, 42, 76, 0.78);
-    --border: rgba(255, 255, 255, 0.12);
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-2: #818cf8;
-    --pink: #f472b6;
-    --amber: #fbbf24;
-    --emerald: #34d399;
-    --green: #22c55e;
-    --green-dark: #15803d;
-    --red: #ef4444;
-    --red-dark: #b91c1c;
-    --orange: #f59e0b;
-    --orange-dark: #b45309;
-    --idle: #1e293b;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  }
-
-  body {
-    background:
-      radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
-      radial-gradient(circle at 85% 18%, rgba(244, 114, 182, 0.18) 0%, transparent 44%),
-      radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.22) 0%, transparent 50%),
-      linear-gradient(160deg, #090f20 0%, #0d1630 50%, #070b16 100%);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  .hidden { display: none !important; }
-
-  /* Minimal Topbar */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 18px;
-    background: rgba(10, 16, 32, 0.78);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 40;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 800;
-    font-size: 1rem;
-    letter-spacing: 0.2px;
-  }
-
-  .brand-badge {
-    background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 900;
-    letter-spacing: 0.6px;
-    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-  }
-
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .pill-btn {
-    background: var(--panel-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 7px 13px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 0.84rem;
-    font-weight: 700;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .pill-btn:hover {
-    border-color: var(--accent);
-    transform: translateY(-1px);
-  }
-
-  .pill-btn.active {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    border-color: transparent;
-  }
-
-  .gear-icon-btn {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border-radius: 12px;
-    justify-content: center;
-    font-size: 1.15rem;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.25));
-    border: 1px solid rgba(56, 189, 248, 0.45);
-  }
-
-  .container {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 18px 16px 32px;
-  }
-
-  /* ==================== ANA MENÜ: SADE & RENKLİ OYUN SEÇİMİ ==================== */
-  .arena-hero {
-    text-align: center;
-    margin: 6px 0 22px;
-  }
-
-  .arena-hero h1 {
-    font-size: clamp(1.65rem, 3.4vw, 2.5rem);
-    font-weight: 900;
-    background: linear-gradient(135deg, #ffffff 10%, #7dd3fc 50%, #f9a8d4 95%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 6px;
-  }
-
-  .arena-hero p {
-    color: var(--muted);
-    font-size: 0.94rem;
-  }
-
-  .game-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 22px;
-  }
-
-  @media (max-width: 860px) {
-    .game-cards {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .game-card {
-    position: relative;
-    border-radius: 22px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    border: 2px solid rgba(255, 255, 255, 0.12);
-    overflow: hidden;
-    backdrop-filter: blur(12px);
-  }
-
-  .game-card.mod1-theme {
-    background: linear-gradient(155deg, rgba(14, 116, 144, 0.45) 0%, rgba(18, 28, 52, 0.92) 70%);
-  }
-  .game-card.mod2-theme {
-    background: linear-gradient(155deg, rgba(109, 40, 217, 0.45) 0%, rgba(18, 28, 52, 0.92) 70%);
-  }
-  .game-card.mod3-theme {
-    background: linear-gradient(155deg, rgba(217, 119, 6, 0.45) 0%, rgba(18, 28, 52, 0.92) 70%);
-  }
-
-  .game-card:hover {
-    transform: translateY(-3px);
-  }
-
-  .game-card.mod1-theme.selected {
-    border-color: #38bdf8;
-    box-shadow: 0 12px 32px rgba(56, 189, 248, 0.28);
-  }
-  .game-card.mod2-theme.selected {
-    border-color: #c084fc;
-    box-shadow: 0 12px 32px rgba(192, 132, 252, 0.28);
-  }
-  .game-card.mod3-theme.selected {
-    border-color: #fbbf24;
-    box-shadow: 0 12px 32px rgba(251, 191, 36, 0.28);
-  }
-
-  .card-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .game-icon-box {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 1.5rem;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-  }
-
-  .mobile-rec-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(251, 191, 36, 0.22);
-    border: 1px solid rgba(251, 191, 36, 0.55);
-    color: #fde68a;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 4px 9px;
-    border-radius: 999px;
-  }
-
-  .game-card h3 {
-    font-size: 1.2rem;
-    font-weight: 900;
-    color: #fff;
-    margin-bottom: 4px;
-  }
-
-  .game-card p {
-    color: #cbd5e1;
-    font-size: 0.88rem;
-    line-height: 1.42;
-  }
-
-  /* Ana Menü Altındaki Tek Ayar Paneli */
-  .main-settings-shell {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 20px;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
-  }
-
-  .settings-shell-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 14px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-
-  .settings-shell-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1.08rem;
-    font-weight: 800;
-  }
-
-  .setup-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-  }
-
-  .sub-card {
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 16px;
-  }
-
-  .sub-card h4 {
-    font-size: 0.94rem;
-    color: #e2e8f0;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .seg-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .seg-btn {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 8px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 0.86rem;
-    transition: 0.2s;
-    text-align: center;
-  }
-
-  .seg-btn.active {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.34));
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  .field { margin-bottom: 11px; }
-  .field label {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 5px;
-    font-weight: 600;
-  }
-
-  .input {
-    width: 100%;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 12px;
-    border-radius: 11px;
-    font-size: 0.9rem;
-    outline: none;
-  }
-  .input:focus { border-color: var(--accent); }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-  .chip {
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 0.84rem;
-    transition: 0.15s;
-  }
-  .chip.active {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    border-color: transparent;
-  }
-
-  /* ==================== ARABA RADYOSU DÖNER DÜĞME (ROTARY DIAL) ==================== */
-  .rotary-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 0;
-    user-select: none;
-  }
-
-  .rotary-dial {
-    position: relative;
-    width: 176px;
-    height: 176px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #263863 0%, #0f172a 72%);
-    border: 3px solid rgba(56, 189, 248, 0.35);
-    box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.55),
-      inset 0 2px 10px rgba(255, 255, 255, 0.12);
-    display: grid;
-    place-items: center;
-    cursor: grab;
-    touch-action: none;
-  }
-
-  .rotary-dial:active { cursor: grabbing; }
-
-  .rotary-ticks {
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .rotary-tick {
-    position: absolute;
-    top: 4px;
-    left: 50%;
-    width: 3px;
-    height: 9px;
-    background: rgba(148, 163, 184, 0.45);
-    border-radius: 2px;
-    transform-origin: 50% 78px;
-  }
-
-  .rotary-tick.lit {
-    background: #38bdf8;
-    box-shadow: 0 0 6px #38bdf8;
-  }
-
-  .rotary-knob {
-    position: relative;
-    width: 116px;
-    height: 116px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #1e2d52, #0c1326);
-    border: 2px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-  }
-
-  .rotary-pointer-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .rotary-pointer-dot {
-    position: absolute;
-    top: 7px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #fbbf24;
-    box-shadow: 0 0 10px #fbbf24;
-  }
-
-  .rotary-knob strong {
-    font-size: 1.75rem;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1;
-  }
-
-  .rotary-knob span {
-    font-size: 0.72rem;
-    color: var(--accent);
-    font-weight: 700;
-    margin-top: 3px;
-  }
-
-  .rotary-steps {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .dial-step {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .dial-step:hover { border-color: var(--accent); }
-
-  .hint-list { display: flex; flex-direction: column; gap: 7px; }
-  .hint-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    padding: 8px 11px;
-    border-radius: 10px;
-    gap: 8px;
-  }
-  .hint-left { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; }
-  .hint-arrows button {
-    background: rgba(255, 255, 255, 0.08);
-    border: none;
-    color: #fff;
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 700;
-  }
-
-  .start-bar {
-    margin-top: 18px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .primary-btn {
-    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #ec4899 100%);
-    color: #fff;
-    border: none;
-    padding: 15px 38px;
-    border-radius: 16px;
-    font-size: 1.08rem;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.38);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .primary-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(236, 72, 153, 0.36);
-  }
-
-  /* ==================== OYUN İÇİ ODAKLI HUD ==================== */
-  .game-hud {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 10px 14px;
-    border-radius: 16px;
-    margin-bottom: 14px;
-    backdrop-filter: blur(10px);
-  }
-
-  .hud-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .stat-pill {
-    padding: 5px 10px;
-    border-radius: 9px;
-    font-weight: 800;
-    font-size: 0.82rem;
-    background: var(--panel-2);
-  }
-  .stat-green { color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
-  .stat-red { color: var(--red); border: 1px solid rgba(239, 68, 68, 0.35); }
-  .stat-orange { color: var(--orange); border: 1px solid rgba(245, 158, 11, 0.35); }
-  .stat-blue { color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
-
-  .timer-display {
-    font-size: 1.38rem;
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-    padding: 5px 14px;
-    border-radius: 11px;
-    background: #080e1d;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-  }
-  .timer-display.danger { color: var(--red); border-color: var(--red); animation: pulse 1s infinite; }
-  .timer-display.paused { color: var(--orange); border-color: var(--orange); }
-  @keyframes pulse { 50% { opacity: 0.6; } }
-
-  /* ==================== MODÜL 1: PASSAPAROLA ==================== */
-  .stage-smartboard {
-    display: grid;
-    grid-template-columns: minmax(380px, 1.05fr) minmax(380px, 0.95fr);
-    gap: 20px;
-    align-items: center;
-  }
-  .stage-mobile {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding-bottom: 24px;
-  }
-
-  .wheel-box {
-    position: relative;
-    width: min(500px, 86vw);
-    height: min(500px, 86vw);
-    margin: 0 auto;
-    display: grid;
-    place-items: center;
-  }
-  .stage-mobile .wheel-box {
-    width: min(265px, 70vw);
-    height: min(265px, 70vw);
-  }
-  .wheel-center-info {
-    width: 44%;
-    height: 44%;
-    border-radius: 50%;
-    background: radial-gradient(circle, #1c2c54 0%, #0d152a 100%);
-    border: 2px solid rgba(56, 189, 248, 0.38);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 10px;
-  }
-  .wheel-center-letter {
-    font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-    font-weight: 900;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .wheel-center-rule {
-    font-size: 0.68rem;
-    color: var(--muted);
-    margin-top: 4px;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-  .letter-node {
-    position: absolute;
-    border-radius: 50%;
-    background: var(--idle);
-    border: 2px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-    transition: transform 0.2s ease, background 0.2s ease;
-    user-select: none;
-  }
-  .letter-node.correct { background: var(--green); border-color: #bbf7d0; color: #052e16; }
-  .letter-node.wrong { background: var(--red); border-color: #fecaca; color: #fff; }
-  .letter-node.pass { background: var(--orange); border-color: #fde68a; color: #1c1917; }
-  .letter-node.active {
-    transform: scale(1.26);
-    border: 2.5px solid #fff;
-    box-shadow: 0 0 18px var(--accent);
-    z-index: 10;
-  }
-
-  .question-panel {
-    background: var(--panel);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 20px;
-    padding: 18px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(12px);
-  }
-  .question-panel.folding { opacity: 0.25; transform: scale(0.98); }
-
-  .q-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .rule-badge {
-    background: rgba(56, 189, 248, 0.18);
-    color: var(--accent);
-    border: 1px solid rgba(56, 189, 248, 0.42);
-    padding: 5px 11px;
-    border-radius: 9px;
-    font-weight: 800;
-    font-size: 0.84rem;
-  }
-  .level-badge {
-    background: var(--panel-2);
-    color: #cbd5e1;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-
-  .main-question-banner {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.18));
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 14px;
-    padding: 13px 14px;
-    margin-bottom: 10px;
-  }
-  .main-question-banner small {
-    display: block;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .main-question-banner p {
-    font-size: clamp(1rem, 2.2vw, 1.28rem);
-    font-weight: 700;
-    line-height: 1.38;
-    color: #fff;
-  }
-
-  .answer-reveal-box {
-    background: rgba(34, 197, 94, 0.16);
-    border: 2px solid var(--green);
-    border-radius: 13px;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .answer-reveal-box small {
-    display: block;
-    font-size: 0.68rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: #86efac;
-  }
-  .answer-word { font-size: 1.35rem; font-weight: 900; color: #4ade80; }
-  .answer-tr { font-size: 0.88rem; color: #e2e8f0; font-weight: 600; }
-
-  .clue-stack { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
-  .clue-box {
-    background: var(--panel-2);
-    border-left: 4px solid var(--accent);
-    padding: 9px 12px;
-    border-radius: 10px;
-  }
-  .clue-box small {
-    display: block;
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-  }
-  .clue-box p { font-size: 0.96rem; line-height: 1.35; font-weight: 600; }
-
-  .next-clue-btn {
-    background: rgba(129, 140, 248, 0.2);
-    border: 1px dashed var(--accent-2);
-    color: #e0e7ff;
-    padding: 9px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 0.84rem;
-    width: 100%;
-    margin-bottom: 12px;
-  }
-
-  .teacher-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .act-btn {
-    border: none;
-    border-radius: 13px;
-    padding: 14px 12px;
-    font-size: 0.98rem;
-    font-weight: 900;
-    cursor: pointer;
-    color: #fff;
-    transition: transform 0.12s, opacity 0.15s;
-  }
-  .act-btn:active:not(:disabled) { transform: scale(0.97); }
-  .act-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .btn-check {
-    grid-column: span 2;
-    background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  }
-  .btn-check.revealed {
-    background: #1e293b;
-    border: 1px solid #4ade80;
-    color: #86efac;
-  }
-  .btn-correct { background: linear-gradient(135deg, var(--green), var(--green-dark)); grid-column: span 2; font-size: 1.08rem; }
-  .btn-pass { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #111827; }
-  .btn-wrong { background: linear-gradient(135deg, var(--red), var(--red-dark)); }
-  .btn-undo {
-    grid-column: span 2;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 10px;
-    font-size: 0.84rem;
-  }
-
-  .student-controls { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-  .mic-status {
-    width: 100%;
-    background: #0a1122;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 12px;
-    border-radius: 13px;
-    text-align: center;
-  }
-  .mic-wave {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--muted);
-    margin-right: 7px;
-  }
-  .mic-wave.listening { background: var(--green); animation: pulse 0.9s infinite; }
-
-  .ptt-btn {
-    width: 100%;
-    border: none;
-    border-radius: 14px;
-    padding: 15px 14px;
-    font-size: 1.02rem;
-    font-weight: 900;
-    cursor: pointer;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-  }
-  .ptt-btn.listening {
-    background: linear-gradient(135deg, var(--green), var(--green-dark));
-  }
-
-  /* ==================== MODÜL 2: KELİME OYUNU ==================== */
-  .wg-stage-smartboard {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 20px;
-    align-items: start;
-  }
-  .wg-stage-mobile {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-bottom: 24px;
-  }
-  .wg-board-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 18px;
-    backdrop-filter: blur(12px);
-  }
-  .wg-meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-  .wg-pts-pill {
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    color: var(--accent);
-    padding: 5px 12px;
-    border-radius: 10px;
-    font-weight: 900;
-    font-size: 0.88rem;
-  }
-  .tiles-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 7px;
-    margin: 16px 0;
-  }
-  .letter-tile {
-    width: 42px;
-    height: 50px;
-    border-radius: 11px;
-    background: var(--panel-2);
-    border: 2px solid rgba(255, 255, 255, 0.18);
-    display: grid;
-    place-items: center;
-    font-size: 1.4rem;
-    font-weight: 900;
-    color: #fff;
-    text-transform: uppercase;
-  }
-  body.mobile-view .letter-tile {
-    width: 33px;
-    height: 41px;
-    font-size: 1.12rem;
-  }
-  .letter-tile.revealed {
-    background: rgba(56, 189, 248, 0.2);
-    border-color: var(--accent);
-    color: #7dd3fc;
-  }
-  .letter-tile.solved {
-    background: rgba(34, 197, 94, 0.22);
-    border-color: var(--green);
-    color: #4ade80;
-  }
-  .letter-tile.failed {
-    background: rgba(239, 68, 68, 0.22);
-    border-color: var(--red);
-    color: #fca5a5;
-  }
-  .wg-action-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .btn-get-letter { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
-  .btn-stop-timer { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
-
-  .guess-window-box {
-    margin-top: 12px;
-    background: #0a1122;
-    border: 2px solid var(--orange);
-    border-radius: 15px;
-    padding: 13px;
-  }
-  .guess-window-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .guess-countdown { font-size: 1.25rem; font-weight: 900; color: var(--orange); }
-  .guess-feedback { margin-top: 8px; font-size: 0.86rem; font-weight: 700; min-height: 20px; text-align: center; }
-  .guess-input-row { display: flex; gap: 8px; margin-top: 8px; }
-  .guess-input-row input {
-    flex: 1;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 12px;
-    border-radius: 11px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    outline: none;
-  }
-
-  /* ==================== MODÜL 3: TABU (GERÇEK TABU KARTI TASARIMI) ==================== */
-  .tabu-mobile-wrap {
-    max-width: 460px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-bottom: 24px;
-  }
-  .tabu-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 10px 13px;
-  }
-  .tabu-turn-meta strong { display: block; font-size: 0.92rem; color: #fff; }
-  .tabu-turn-meta span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
-
-  .tabu-score-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 8px;
-  }
-  .tabu-score-chip {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 8px 11px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.84rem;
-    font-weight: 800;
-  }
-  .tabu-score-chip.active-team {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
-  }
-
-  .tabu-ready-card {
-    background: linear-gradient(155deg, rgba(30, 44, 84, 0.94), rgba(13, 21, 40, 0.98));
-    border: 2px solid rgba(56, 189, 248, 0.45);
-    border-radius: 24px;
-    padding: 28px 20px;
-    text-align: center;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .tabu-ready-tag {
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    color: var(--accent);
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-  .tabu-ready-title {
-    font-size: clamp(1.5rem, 5.8vw, 2.05rem);
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.2;
-  }
-  .tabu-ready-sub {
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.45;
-    max-width: 340px;
-  }
-  .tabu-ready-meta {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: 2px 0 6px;
-  }
-  .tabu-ready-pill {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 10px;
-    font-size: 0.82rem;
-    font-weight: 800;
-    color: #e2e8f0;
-  }
-
-  /* Gerçek Tabu Kartı: Üstte renkli dolu ana kelime bloğu + ayırıcı çizgi + altta yasaklı kelimeler */
-  .tabu-card {
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    border: 3px solid rgba(255, 255, 255, 0.25);
-    user-select: none;
-    background: #10192e;
-  }
-  .tabu-card-head {
-    padding: 10px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 900;
-    font-size: 0.76rem;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
-  }
-  .tabu-main-word-banner {
-    padding: 24px 18px;
-    text-align: center;
-    border-bottom: 4px solid rgba(15, 23, 42, 0.55);
-  }
-  .tabu-target-word {
-    font-size: clamp(2.1rem, 8.2vw, 3.05rem);
-    font-weight: 950;
-    letter-spacing: 0.8px;
-    line-height: 1.08;
-    text-transform: uppercase;
-    word-break: break-word;
-  }
-  .tabu-card-body {
-    padding: 16px 18px 18px;
-    background: #0d1528;
-    min-height: 156px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  .tabu-forbidden-box {
-    width: 100%;
-    max-width: 290px;
-  }
-  .tabu-forbidden-title {
-    font-size: 0.74rem;
-    font-weight: 900;
-    letter-spacing: 0.8px;
-    color: #fca5a5;
-    text-align: center;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }
-  .tabu-forbidden-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    color: #f8fafc;
-    font-size: 1rem;
-  }
-  .tabu-forbidden-list li {
-    padding: 6px 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    text-align: center;
-  }
-  .tabu-forbidden-list li:last-child {
-    border-bottom: none;
-  }
-
-  /* Seviyeye göre komple dolu ana kelime renkleri */
-  .tabu-lvl-a1 { border-color: #eab308; }
-  .tabu-lvl-a1 .tabu-card-head { background: #eab308; color: #2a1700; }
-  .tabu-lvl-a1 .tabu-main-word-banner { background: #fef08a; color: #3b1f00; }
-
-  .tabu-lvl-a2 { border-color: #16a34a; }
-  .tabu-lvl-a2 .tabu-card-head { background: #16a34a; color: #ffffff; }
-  .tabu-lvl-a2 .tabu-main-word-banner { background: #86efac; color: #052e16; }
-
-  .tabu-lvl-b1 { border-color: #2563eb; }
-  .tabu-lvl-b1 .tabu-card-head { background: #2563eb; color: #ffffff; }
-  .tabu-lvl-b1 .tabu-main-word-banner { background: #60a5fa; color: #062242; }
-
-  .tabu-lvl-b2 { border-color: #b91c1c; }
-  .tabu-lvl-b2 .tabu-card-head { background: #b91c1c; color: #ffffff; }
-  .tabu-lvl-b2 .tabu-main-word-banner { background: #dc2626; color: #ffffff; }
-
-  .tabu-main-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .tabu-btn-correct { grid-column: span 2; background: linear-gradient(135deg, var(--green), var(--green-dark)); padding: 16px; font-size: 1.08rem; }
-  .tabu-btn-taboo { background: linear-gradient(135deg, var(--red), var(--red-dark)); padding: 15px 10px; }
-  .tabu-btn-pass { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #111827; padding: 15px 10px; }
-
-  .tabu-sub-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .tabu-small-btn {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 11px;
-    border-radius: 12px;
-    font-weight: 800;
-    font-size: 0.88rem;
-    cursor: pointer;
-  }
-  .tabu-pause-banner {
-    background: rgba(245, 158, 11, 0.16);
-    border: 1px solid var(--orange);
-    color: #fde68a;
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-    font-weight: 800;
-  }
-
-  /* ==================== OYUN İÇİ DİŞLİ (⚙️) AYARLAR MODALI ==================== */
-  .gear-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(4, 8, 16, 0.78);
-    backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 80;
-  }
-  .gear-modal {
-    width: 100%;
-    max-width: 400px;
-    background: var(--panel-solid);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 22px;
-    padding: 20px;
-    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
-  }
-  .gear-modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .gear-section {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .gear-section label {
-    display: block;
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  /* Bitiş & Skor Ekranları */
-  .end-card {
-    max-width: 920px;
-    margin: 10px auto;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 22px;
-    backdrop-filter: blur(12px);
-  }
-  .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-    gap: 12px;
-    margin: 16px 0;
-  }
-  .sum-box { background: var(--panel-2); padding: 14px; border-radius: 14px; text-align: center; }
-  .sum-box strong { display: block; font-size: 1.65rem; }
-
-  .word-review-list {
-    max-height: 360px;
-    overflow-y: auto;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin: 14px 0;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { background: var(--panel-solid); color: var(--muted); position: sticky; top: 0; }
-
-  .status-dot {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 0.75rem;
-  }
-  .st-correct { background: rgba(34, 197, 94, 0.2); color: var(--green); }
-  .st-wrong { background: rgba(239, 68, 68, 0.2); color: var(--red); }
-  .st-pass { background: rgba(245, 158, 11, 0.2); color: var(--orange); }
-
-  .winner-banner {
-    background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(56, 189, 248, 0.22));
-    border: 2px solid var(--green);
-    border-radius: 18px;
-    padding: 18px;
-    text-align: center;
-    margin: 14px 0;
-  }
-  .winner-banner .winner-label { font-size: 0.76rem; font-weight: 900; letter-spacing: 1px; color: #86efac; }
-  .winner-banner .winner-name { font-size: clamp(1.5rem, 5vw, 2.15rem); font-weight: 900; color: #fff; margin: 4px 0; }
-  .winner-banner .winner-pts { font-size: 1.35rem; font-weight: 900; color: #4ade80; }
-  .loser-box {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 14px;
-    margin-top: 10px;
-    font-size: 0.86rem;
-    color: var(--muted);
-  }
-  .collapsible-box {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-top: 8px;
-  }
-  .played-cards-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 14px;
-  }
-  .played-card-tag {
-    display: inline-block;
-    margin-bottom: 6px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 800;
-  }
-  .confetti-piece {
-    position: fixed;
-    top: -16px;
-    width: 10px;
-    height: 14px;
-    z-index: 95;
-    pointer-events: none;
-    border-radius: 2px;
-    animation: confettiFall 2.8s linear forwards;
-  }
-  @keyframes confettiFall {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(105vh) rotate(680deg); opacity: 0; }
-  }
-
-  @media (max-width: 960px) {
-    .stage-smartboard, .wg-stage-smartboard { grid-template-columns: 1fr; }
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#080d1a" />
+<meta name="description" content="Passaparola, Kelime Oyunu ve Tabu — İngilizce ve Türkçe kelime oyunları arenası." />
+<title>Kelime Oyunları Arenası</title>
+<link rel="stylesheet" href="css/arena.css" />
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
+<div id="appLoading">Yükleniyor…</div>
+<noscript>Bu oyun için JavaScript'in açık olması gerekiyor.</noscript>
+
 
 <header class="topbar">
   <div class="brand">
@@ -1312,9 +20,13 @@
     <span id="topModuleTitle">İngilizce Kelime Oyunları</span>
   </div>
   <div class="topbar-actions">
-    <button type="button" class="pill-btn" id="btnTopLeaderboard" onclick="openLeaderboard('passaparola')">🏆 Skor</button>
-    <button type="button" class="pill-btn hidden" id="btnTopHome" onclick="goHome()">🏠 Menü</button>
-    <button type="button" class="pill-btn gear-icon-btn hidden" id="btnTopGear" onclick="openGearModal()" title="Oyun Ayarları">⚙️</button>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Oyun dili">
+      <button type="button" class="lang-btn" data-a="dilSec" data-v="en" title="English">🇬🇧 EN</button>
+      <button type="button" class="lang-btn" data-a="dilSec" data-v="tr" title="Türkçe">🇹🇷 TR</button>
+    </div>
+    <button type="button" class="pill-btn" id="btnTopLeaderboard" data-a="liderlik">🏆 Skor</button>
+    <button type="button" class="pill-btn hidden" id="btnTopHome" data-a="anaMenu">🏠 Menü</button>
+    <button type="button" class="pill-btn gear-icon-btn hidden" id="btnTopGear" data-a="disliAc" title="Oyun Ayarları">⚙️</button>
   </div>
 </header>
 
@@ -1323,23 +35,23 @@
   <!-- ==================== ANA MENÜ ==================== -->
   <section id="setupScreen">
     <div class="arena-hero">
-      <h1>İngilizce Kelime Oyunları Arenası</h1>
+      <h1 id="arenaTitle">İngilizce Kelime Oyunları Arenası</h1>
       <p>Oyununu seç, ayarlarını tamamla ve doğrudan sahaya çık</p>
     </div>
 
     <!-- 1. SADE & RENKLİ 3 OYUN SEÇİM ALANI -->
     <div class="game-cards">
-      <div class="game-card mod1-theme selected" id="cardMod1" onclick="selectModule('passaparola')">
+      <button type="button" class="game-card mod1-theme selected" id="card-passaparola" data-a="modulSec" data-v="passaparola">
         <div class="card-top-row">
           <div class="game-icon-box">🔤</div>
         </div>
         <div>
           <h3>Passaparola</h3>
-          <p>A–Z harf çemberinde zamana karşı hızlı kelime yarışı.</p>
+          <p>Harf çemberinde zamana karşı hızlı kelime yarışı.</p>
         </div>
-      </div>
+      </button>
 
-      <div class="game-card mod2-theme" id="cardMod2" onclick="selectModule('wordgame')">
+      <button type="button" class="game-card mod2-theme" id="card-wordgame" data-a="modulSec" data-v="wordgame">
         <div class="card-top-row">
           <div class="game-icon-box">🧩</div>
         </div>
@@ -1347,9 +59,9 @@
           <h3>Kelime Oyunu</h3>
           <p>Harf alarak ve süreyi durdurarak 15 sn içinde kelimeyi bul.</p>
         </div>
-      </div>
+      </button>
 
-      <div class="game-card mod3-theme" id="cardMod3" onclick="selectModule('taboo')">
+      <button type="button" class="game-card mod3-theme" id="card-taboo" data-a="modulSec" data-v="taboo">
         <div class="card-top-row">
           <div class="game-icon-box">🃏</div>
           <span class="mobile-rec-badge">📱 Mobil cihazlarda tavsiye edilir</span>
@@ -1358,7 +70,7 @@
           <h3>Tabu</h3>
           <p>Yasaklı kelimeleri kullanmadan takımına kelimeyi anlat.</p>
         </div>
-      </div>
+      </button>
     </div>
 
     <!-- 2. ANA MENÜDE OYUN AYARLARI -->
@@ -1368,7 +80,7 @@
           <span>⚙️</span>
           <span id="settingsHeaderLabel">Passaparola — Oyun Ayarları</span>
         </div>
-        <span id="dbStatusBadge" style="font-size:0.8rem;color:var(--muted);">Kelime havuzu hazır</span>
+        <span id="dbStatusBadge" class="db-badge db-bekle">Kelime havuzu yükleniyor…</span>
       </div>
 
       <!-- MODÜL 1 & 2 AYARLARI -->
@@ -1376,22 +88,22 @@
         <div class="sub-card">
           <h4>1. Oyuncu & Görünüm</h4>
           <div class="seg-group">
-            <button type="button" class="seg-btn active" id="modeTeacher" onclick="setPlayMode('teacher')">👨‍🏫 Teacher</button>
-            <button type="button" class="seg-btn" id="modeStudent" onclick="setPlayMode('student')">🎙️ Student</button>
+            <button type="button" class="seg-btn active" id="modeTeacher" data-a="oyunModu" data-v="teacher">👨‍🏫 Teacher</button>
+            <button type="button" class="seg-btn" id="modeStudent" data-a="oyunModu" data-v="student">🎙️ Student</button>
           </div>
           <div class="seg-group">
-            <button type="button" class="seg-btn" id="setupViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
-            <button type="button" class="seg-btn active" id="setupViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
+            <button type="button" class="seg-btn" id="setupViewSmart" data-a="cihaz" data-v="smartboard">🖥️ Tahta</button>
+            <button type="button" class="seg-btn active" id="setupViewMobile" data-a="cihaz" data-v="mobile">📱 Mobil</button>
           </div>
 
           <div id="teacherTournamentToggle" class="seg-group">
-            <button type="button" class="seg-btn active" id="tournSingle" onclick="setTournamentMode(false)">Tek Oyun</button>
-            <button type="button" class="seg-btn" id="tournMulti" onclick="setTournamentMode(true)">🏅 Turnuva</button>
+            <button type="button" class="seg-btn active" id="tournSingle" data-a="turnuva" data-v="false">Tek Oyun</button>
+            <button type="button" class="seg-btn" id="tournMulti" data-a="turnuva" data-v="true">🏅 Turnuva</button>
           </div>
 
           <div class="field hidden" id="tournamentNameField">
             <label>Turnuva Adı</label>
-            <input class="input" id="inputTournamentName" placeholder="Örn: 10. Sınıf Turnuvası" onchange="resetTournamentUsedPool()" />
+            <input class="input" id="inputTournamentName" placeholder="Örn: 10. Sınıf Turnuvası" />
             <div id="tournamentPoolInfo" style="font-size:0.75rem;color:var(--accent);margin-top:4px;">Turnuva havuzu: 0 kelime</div>
           </div>
 
@@ -1410,8 +122,8 @@
 
           <div id="passaparolaTimeControls">
             <div class="seg-group">
-              <button type="button" class="seg-btn active" id="timeTimer" onclick="setTimeMode('timer')">⏳ Geri Sayım</button>
-              <button type="button" class="seg-btn" id="timeRally" onclick="setTimeMode('rally')">⏱️ Kronometre</button>
+              <button type="button" class="seg-btn active" id="timeTimer" data-a="zamanModu" data-v="timer">⏳ Geri Sayım</button>
+              <button type="button" class="seg-btn" id="timeRally" data-a="zamanModu" data-v="rally">⏱️ Kronometre</button>
             </div>
 
             <div id="timerDialBox" class="rotary-container">
@@ -1424,10 +136,10 @@
                 </div>
               </div>
               <div class="rotary-steps">
-                <button type="button" class="dial-step" onclick="adjustTimer(-15)">−15</button>
-                <button type="button" class="dial-step" onclick="adjustTimer(-5)">−5</button>
-                <button type="button" class="dial-step" onclick="adjustTimer(5)">+5</button>
-                <button type="button" class="dial-step" onclick="adjustTimer(15)">+15</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="passaparola:-15">−15</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="passaparola:-5">−5</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="passaparola:5">+5</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="passaparola:15">+15</button>
               </div>
             </div>
 
@@ -1448,10 +160,10 @@
                 </div>
               </div>
               <div class="rotary-steps">
-                <button type="button" class="dial-step" onclick="adjustWgTimer(-30)">−30</button>
-                <button type="button" class="dial-step" onclick="adjustWgTimer(-15)">−15</button>
-                <button type="button" class="dial-step" onclick="adjustWgTimer(15)">+15</button>
-                <button type="button" class="dial-step" onclick="adjustWgTimer(30)">+30</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="wordgame:-30">−30</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="wordgame:-15">−15</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="wordgame:15">+15</button>
+                <button type="button" class="dial-step" data-a="sure" data-v="wordgame:30">+30</button>
               </div>
             </div>
           </div>
@@ -1460,26 +172,20 @@
         <div class="sub-card">
           <h4>3. Seviye, Ses ve İpuçları</h4>
           <div class="field">
-            <label>CEFR Seviyesi</label>
-            <div class="chips" id="levelChips">
-              <button type="button" class="chip active" data-lvl="A1" onclick="toggleLevel(this)">A1</button>
-              <button type="button" class="chip" data-lvl="A2" onclick="toggleLevel(this)">A2</button>
-              <button type="button" class="chip" data-lvl="B1" onclick="toggleLevel(this)">B1</button>
-              <button type="button" class="chip" data-lvl="B2" onclick="toggleLevel(this)">B2</button>
-              <button type="button" class="chip" data-lvl="ALL" onclick="toggleLevel(this)">Karma</button>
-            </div>
+            <label>Seviye</label>
+            <div class="chips" id="levelChips"></div>
           </div>
 
           <div class="field" id="passFlowField">
             <label>Pas Geçişi & Ses</label>
             <div class="seg-group" style="margin-bottom:8px;">
-              <button type="button" class="seg-btn active" id="passAuto" onclick="setPassFlow('auto')">Otomatik Pas</button>
-              <button type="button" class="seg-btn" id="passManual" onclick="setPassFlow('manual')">Manuel Pas</button>
+              <button type="button" class="seg-btn active" id="passAuto" data-a="pasAkisi" data-v="auto">Otomatik Pas</button>
+              <button type="button" class="seg-btn" id="passManual" data-a="pasAkisi" data-v="manual">Manuel Pas</button>
             </div>
           </div>
 
           <div class="field">
-            <button type="button" class="pill-btn active" style="width:100%;justify-content:center;" id="setupSoundBtn" onclick="toggleSoundEnabled()">🔊 Ses Efektleri: Açık</button>
+            <button type="button" class="pill-btn active" style="width:100%;justify-content:center;" id="setupSoundBtn" data-a="ses">🔊 Ses Efektleri: Açık</button>
           </div>
 
           <div class="field" style="margin-bottom:0;">
@@ -1494,8 +200,8 @@
         <div class="sub-card">
           <h4>1. Mod ve Takım Bilgisi</h4>
           <div class="seg-group">
-            <button type="button" class="seg-btn active" id="tabuModeTeam" onclick="setTabuPlayMode('team')">👥 Takımlı</button>
-            <button type="button" class="seg-btn" id="tabuModeSolo" onclick="setTabuPlayMode('solo')">🙋 Bireysel</button>
+            <button type="button" class="seg-btn active" id="tabuModeTeam" data-a="tabuModu" data-v="team">👥 Takımlı</button>
+            <button type="button" class="seg-btn" id="tabuModeSolo" data-a="tabuModu" data-v="solo">🙋 Bireysel</button>
           </div>
 
           <div id="tabuTeamNamesBox">
@@ -1529,10 +235,10 @@
               </div>
             </div>
             <div class="rotary-steps">
-              <button type="button" class="dial-step" onclick="adjustTabuTimer(-15)">−15</button>
-              <button type="button" class="dial-step" onclick="adjustTabuTimer(-5)">−5</button>
-              <button type="button" class="dial-step" onclick="adjustTabuTimer(5)">+5</button>
-              <button type="button" class="dial-step" onclick="adjustTabuTimer(15)">+15</button>
+              <button type="button" class="dial-step" data-a="sure" data-v="taboo:-15">−15</button>
+              <button type="button" class="dial-step" data-a="sure" data-v="taboo:-5">−5</button>
+              <button type="button" class="dial-step" data-a="sure" data-v="taboo:5">+5</button>
+              <button type="button" class="dial-step" data-a="sure" data-v="taboo:15">+15</button>
             </div>
           </div>
         </div>
@@ -1543,37 +249,31 @@
             <label>Toplam Tur (3–10) & Ara Tur (0–5)</label>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:8px;">
-                <button type="button" class="dial-step" onclick="adjustTabuRounds(-1)">−</button>
+                <button type="button" class="dial-step" data-a="tabuTur" data-v="tur:-1">−</button>
                 <strong id="tabuRoundsValue" style="color:var(--accent);font-size:0.95rem;">3 Tur</strong>
-                <button type="button" class="dial-step" onclick="adjustTabuRounds(1)">+</button>
+                <button type="button" class="dial-step" data-a="tabuTur" data-v="tur:1">+</button>
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
-                <button type="button" class="dial-step" onclick="adjustTabuSubRounds(-1)">−</button>
+                <button type="button" class="dial-step" data-a="tabuTur" data-v="ara:-1">−</button>
                 <strong id="tabuSubRoundsValue" style="color:var(--orange);font-size:0.95rem;">1 Ara</strong>
-                <button type="button" class="dial-step" onclick="adjustTabuSubRounds(1)">+</button>
+                <button type="button" class="dial-step" data-a="tabuTur" data-v="ara:1">+</button>
               </div>
             </div>
           </div>
 
           <div class="field">
-            <label>CEFR Seviyesi</label>
-            <div class="chips" id="tabuLevelChips">
-              <button type="button" class="chip active" data-tlvl="A1" onclick="toggleTabuLevel(this)">A1</button>
-              <button type="button" class="chip" data-tlvl="A2" onclick="toggleTabuLevel(this)">A2</button>
-              <button type="button" class="chip" data-tlvl="B1" onclick="toggleTabuLevel(this)">B1</button>
-              <button type="button" class="chip" data-tlvl="B2" onclick="toggleTabuLevel(this)">B2</button>
-              <button type="button" class="chip" data-tlvl="ALL" onclick="toggleTabuLevel(this)">Karma</button>
-            </div>
+            <label>Seviye</label>
+            <div class="chips" id="tabuLevelChips"></div>
           </div>
 
           <div class="field" style="margin-bottom:0;">
-            <button type="button" class="pill-btn active" style="width:100%;justify-content:center;" id="setupTabuSoundBtn" onclick="toggleSoundEnabled()">🔊 Ses Efektleri: Açık</button>
+            <button type="button" class="pill-btn active" style="width:100%;justify-content:center;" id="setupTabuSoundBtn" data-a="ses">🔊 Ses Efektleri: Açık</button>
           </div>
         </div>
       </div>
 
       <div class="start-bar">
-        <button type="button" class="primary-btn" id="btnStartArena" onclick="startSelectedGame()">🚀 Oyuna Başla</button>
+        <button type="button" class="primary-btn" id="btnStartArena" data-a="basla">🚀 Oyuna Başla</button>
       </div>
     </div>
   </section>
@@ -1588,7 +288,7 @@
         <span class="stat-pill stat-orange">↻ <span id="hudPass">0</span></span>
       </div>
       <div class="timer-display" id="hudTimer">02:00</div>
-      <button type="button" class="pill-btn" onclick="finishGame('manual')">🏁 Bitir</button>
+      <button type="button" class="pill-btn" data-a="ppBitir">🏁 Bitir</button>
     </div>
 
     <div id="stageContainer" class="stage-smartboard">
@@ -1622,14 +322,14 @@
 
         <div class="clue-stack" id="clueStack"></div>
 
-        <button type="button" class="next-clue-btn" id="btnNextClue" onclick="revealNextClue()">💡 Sonraki İpucunu Göster</button>
+        <button type="button" class="next-clue-btn" id="btnNextClue" data-a="ppIpucu">💡 Sonraki İpucunu Göster</button>
 
         <div class="teacher-controls" id="teacherControls">
-          <button type="button" class="act-btn btn-check" id="btnCheckAnswer" onclick="triggerCheckAnswer()">👁️ CHECK (Cevabı Gör & Pası İptal Et)</button>
-          <button type="button" class="act-btn btn-correct" onclick="markAnswer('correct')">✓ DOĞRU (Yeşil)</button>
-          <button type="button" class="act-btn btn-pass" id="btnPassAnswer" onclick="markAnswer('pass')">↻ PAS (Turuncu)</button>
-          <button type="button" class="act-btn btn-wrong" onclick="markAnswer('wrong')">✕ YANLIŞ (Kırmızı)</button>
-          <button type="button" class="act-btn btn-undo" onclick="undoLastAction()">↩ Son İşlemi Geri Al</button>
+          <button type="button" class="act-btn btn-check" id="btnCheckAnswer" data-a="ppCevap">👁️ CHECK (Cevabı Gör & Pası İptal Et)</button>
+          <button type="button" class="act-btn btn-correct" data-a="ppIsaret" data-v="correct">✓ DOĞRU (Yeşil)</button>
+          <button type="button" class="act-btn btn-pass" id="btnPassAnswer" data-a="ppIsaret" data-v="pass">↻ PAS (Turuncu)</button>
+          <button type="button" class="act-btn btn-wrong" data-a="ppIsaret" data-v="wrong">✕ YANLIŞ (Kırmızı)</button>
+          <button type="button" class="act-btn btn-undo" data-a="ppGeriAl">↩ Son İşlemi Geri Al</button>
         </div>
 
         <div class="student-controls hidden" id="studentControls">
@@ -1637,8 +337,13 @@
             <div><span class="mic-wave" id="micWaveDot"></span><strong id="micStateText">Bas-Konuş için butona basın</strong></div>
             <div id="heardTranscript" style="color:var(--accent);font-size:0.92rem;font-weight:700;margin-top:5px;">Algılanan: —</div>
           </div>
-          <button type="button" class="ptt-btn" id="btnPushToTalk" onclick="togglePushToTalk()">🎙️ BAS & KONUŞ</button>
-          <button type="button" class="act-btn btn-pass" style="width:100%;padding:12px;" onclick="markAnswer('pass')">↻ PAS GEÇ</button>
+          <button type="button" class="ptt-btn" id="btnPushToTalk" data-a="ppKonus">🎙️ BAS & KONUŞ</button>
+          <div class="guess-input-row">
+            <input type="text" id="ppGuessInput" placeholder="…ya da cevabı yaz" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" />
+            <button type="button" class="pill-btn active" data-a="ppYaz">Gönder</button>
+          </div>
+          <div class="guess-feedback" id="ppGuessFeedback"></div>
+          <button type="button" class="act-btn btn-pass" style="width:100%;padding:12px;" data-a="ppIsaret" data-v="pass">↻ PAS GEÇ</button>
         </div>
       </div>
     </div>
@@ -1649,13 +354,13 @@
     <div class="game-hud">
       <div class="hud-stats">
         <strong id="wgHudPlayer" style="color:var(--accent);font-size:0.86rem;">Player</strong>
-        <span class="stat-pill stat-blue">Q: <span id="wgHudQNum">1</span>/14</span>
-        <span class="stat-pill stat-green">PTS: <span id="wgHudScore">0</span></span>
+        <span class="stat-pill stat-blue"><span data-t="wgSoruNo">Q</span>: <span id="wgHudQNum">1/14</span></span>
+        <span class="stat-pill stat-green"><span data-t="wgPts">PTS</span>: <span id="wgHudScore">0</span></span>
         <span class="stat-pill stat-green">✓ <span id="wgHudCorrect">0</span></span>
         <span class="stat-pill stat-red">✕ <span id="wgHudWrong">0</span></span>
       </div>
       <div class="timer-display" id="wgHudTimer">04:00</div>
-      <button type="button" class="pill-btn" onclick="finishWordGame('manual')">Finish</button>
+      <button type="button" class="pill-btn" data-a="wgBitir" data-t="wgBitir">Finish</button>
     </div>
 
     <div id="wgStageContainer" class="wg-stage-smartboard">
@@ -1663,17 +368,17 @@
         <div class="wg-meta-row">
           <span class="rule-badge" id="wgLengthBadge">4 LETTERS</span>
           <span class="level-badge" id="wgLevelPosBadge">A1 • Noun</span>
-          <span class="wg-pts-pill">Value: <span id="wgWordValue">400</span> pts</span>
+          <span class="wg-pts-pill"><span data-t="wgDeger">Value</span>: <span id="wgWordValue">400</span> <span data-t="wgPuan">pts</span></span>
         </div>
 
         <div class="main-question-banner">
-          <small>Clue / Question</small>
+          <small data-t="wgSoru">Clue / Question</small>
           <p id="wgQuestionText"></p>
         </div>
 
         <div class="answer-reveal-box hidden" id="wgAnswerRevealBox">
           <div>
-            <small>Answer</small>
+            <small data-t="wgCevap">Answer</small>
             <div class="answer-word" id="wgRevealedWord">—</div>
           </div>
           <div class="answer-tr" id="wgRevealedTr">—</div>
@@ -1682,20 +387,20 @@
         <div class="tiles-row" id="wgTilesRow"></div>
 
         <div class="wg-action-grid" id="wgNormalActions">
-          <button type="button" class="act-btn btn-get-letter" id="btnWgGetLetter" onclick="wgGetLetter()">🔤 Get Letter</button>
-          <button type="button" class="act-btn btn-stop-timer" id="btnWgStopTimer" onclick="wgStopTimer()">⏸️ Stop Timer</button>
+          <button type="button" class="act-btn btn-get-letter" id="btnWgGetLetter" data-a="wgHarf" data-t="wgHarfAl">🔤 Get Letter</button>
+          <button type="button" class="act-btn btn-stop-timer" id="btnWgStopTimer" data-a="wgDurdur" data-t="wgDurdur">⏸️ Stop Timer</button>
         </div>
 
         <div class="guess-window-box hidden" id="wgGuessWindowBox">
           <div class="guess-window-header">
-            <strong style="color:var(--orange);font-size:0.9rem;">⏱️ Guess Window (15s)</strong>
+            <strong style="color:var(--orange);font-size:0.9rem;" data-t="wgPencere">⏱️ Guess Window (15s)</strong>
             <span class="guess-countdown" id="wgGuessCountdown">15s</span>
           </div>
 
           <div id="wgStudentGuessArea">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="ptt-btn" id="btnWgPtt" style="flex:1;padding:13px;" onclick="toggleWgPushToTalk()">🎙️ Push to Talk</button>
-              <button type="button" class="pill-btn" id="btnWgToggleKeyboard" style="padding:13px;" onclick="toggleWgKeyboard()">⌨️ Keyboard</button>
+              <button type="button" class="ptt-btn" id="btnWgPtt" style="flex:1;padding:13px;" data-a="wgKonus">🎙️ Push to Talk</button>
+              <button type="button" class="pill-btn" id="btnWgToggleKeyboard" style="padding:13px;" data-a="wgKlavye" data-t="wgKlavye">⌨️ Keyboard</button>
             </div>
             <div class="mic-status" style="margin-top:8px;padding:10px;">
               <div><span class="mic-wave" id="wgMicDot"></span><span id="wgMicState" style="font-size:0.84rem;font-weight:700;">Press Push to Talk to answer</span></div>
@@ -1703,16 +408,16 @@
             </div>
 
             <div class="guess-input-row hidden" id="wgTypingRow">
-              <input type="text" id="wgGuessInput" placeholder="Type word..." autocomplete="off" onkeydown="if(event.key==='Enter') submitWgTypedGuess()" />
-              <button type="button" class="pill-btn active" style="padding:0 16px;" onclick="submitWgTypedGuess()">Send</button>
+              <input type="text" id="wgGuessInput" placeholder="Type word..." data-t="wgYaz" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" />
+              <button type="button" class="pill-btn active" style="padding:0 16px;" data-a="wgYaz" data-t="wgGonder">Send</button>
             </div>
           </div>
 
           <div id="wgTeacherGuessArea" class="hidden">
             <div class="teacher-controls">
-              <button type="button" class="act-btn btn-check" id="btnWgCheck" onclick="wgRevealTeacherAnswer()">👁️ Check Answer</button>
-              <button type="button" class="act-btn btn-correct" style="grid-column:span 1;" onclick="wgResolveCurrentWord(true)">✓ Correct</button>
-              <button type="button" class="act-btn btn-wrong" style="grid-column:span 1;" onclick="wgResolveCurrentWord(false)">✕ Wrong</button>
+              <button type="button" class="act-btn btn-check" id="btnWgCheck" data-a="wgCevap" data-t="wgKontrol">👁️ Check Answer</button>
+              <button type="button" class="act-btn btn-correct" style="grid-column:span 1;" data-a="wgSonuc" data-v="true" data-t="wgDogru">✓ Correct</button>
+              <button type="button" class="act-btn btn-wrong" style="grid-column:span 1;" data-a="wgSonuc" data-v="false" data-t="wgYanlis">✕ Wrong</button>
             </div>
           </div>
 
@@ -1722,11 +427,11 @@
 
       <div class="question-panel">
         <div class="q-header">
-          <span class="rule-badge">Extra Hints</span>
+          <span class="rule-badge" data-t="wgEkIpucu">Extra Hints</span>
           <span class="level-badge" id="wgProgressText">Word 1 of 14</span>
         </div>
         <div class="clue-stack" id="wgClueStack"></div>
-        <button type="button" class="next-clue-btn" id="btnWgNextClue" onclick="wgRevealNextClue()">💡 Show Next Hint</button>
+        <button type="button" class="next-clue-btn" id="btnWgNextClue" data-a="wgIpucu" data-t="wgSonrakiIpucu">💡 Show Next Hint</button>
       </div>
     </div>
   </section>
@@ -1754,7 +459,7 @@
           <span class="tabu-ready-pill" id="tabuReadyDurationPill">90 sn</span>
           <span class="tabu-ready-pill">3 Pas Hakkı</span>
         </div>
-        <button type="button" class="primary-btn" style="width:100%;padding:15px 20px;font-size:1.05rem;" onclick="confirmTabuReady()">
+        <button type="button" class="primary-btn" style="width:100%;padding:15px 20px;font-size:1.05rem;" data-a="tabuHazir">
           🚀 Hazırım, Başla!
         </button>
       </div>
@@ -1765,7 +470,7 @@
           ⏸️ Oyun Duraklatıldı
         </div>
 
-        <div class="tabu-card tabu-lvl-a1" id="tabuActiveCard">
+        <div class="tabu-card tabu-lvl-a1" id="tabuActiveCard"><!-- JS ile çizilir -->
           <div class="tabu-card-head">
             <span id="tabuCardLevel">A1 • NOUN</span>
             <span id="tabuCardPts">TABU KARTI</span>
@@ -1777,14 +482,14 @@
         </div>
 
         <div class="tabu-main-actions">
-          <button type="button" class="act-btn tabu-btn-correct" id="btnTabuCorrect" onclick="handleTabuAction('correct')">✓ DOĞRU (+1)</button>
-          <button type="button" class="act-btn tabu-btn-taboo" id="btnTabuTaboo" onclick="handleTabuAction('taboo')">🚫 TABU (-1)</button>
-          <button type="button" class="act-btn tabu-btn-pass" id="btnTabuPass" onclick="handleTabuAction('pass')">↻ PAS (0)</button>
+          <button type="button" class="act-btn tabu-btn-correct" id="btnTabuCorrect" data-a="tabuEylem" data-v="correct">✓ DOĞRU (+1)</button>
+          <button type="button" class="act-btn tabu-btn-taboo" id="btnTabuTaboo" data-a="tabuEylem" data-v="taboo">🚫 TABU (-1)</button>
+          <button type="button" class="act-btn tabu-btn-pass" id="btnTabuPass" data-a="tabuEylem" data-v="pass">↻ PAS (0)</button>
         </div>
 
         <div class="tabu-sub-actions">
-          <button type="button" class="tabu-small-btn" id="btnTabuPause" onclick="toggleTabuPause()">⏸️ Duraklat</button>
-          <button type="button" class="tabu-small-btn" onclick="finishTabuGame()">🏁 Bitir</button>
+          <button type="button" class="tabu-small-btn" id="btnTabuPause" data-a="tabuDuraklat">⏸️ Duraklat</button>
+          <button type="button" class="tabu-small-btn" data-a="tabuBitir">🏁 Bitir</button>
         </div>
       </div>
     </div>
@@ -1802,21 +507,21 @@
     </div>
 
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
-      <button type="button" class="pill-btn" style="padding:12px;text-align:left;" onclick="toggleCollapsible('tabuDetailsCollapse')">
+      <button type="button" class="pill-btn" style="padding:12px;text-align:left;" data-a="tabuDetay">
         ▾ Detaylar (Tur & İstatistik)
       </button>
       <div class="collapsible-box hidden" id="tabuDetailsCollapse">
         <div id="tabuDetailsContent" style="font-size:0.86rem;line-height:1.55;color:var(--muted);"></div>
       </div>
 
-      <button type="button" class="pill-btn active" style="padding:12px;justify-content:center;" onclick="openTabuPlayedCardsScreen()">
+      <button type="button" class="pill-btn active" style="padding:12px;justify-content:center;" data-a="tabuKartlar">
         🃏 Oynanan Kartları Görüntüle (<span id="tabuPlayedCountBtn">0</span>)
       </button>
     </div>
 
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
-      <button type="button" class="primary-btn" style="padding:13px 22px;font-size:0.98rem;" onclick="startTabuGame()">🔄 Tekrar Oyna</button>
-      <button type="button" class="pill-btn" style="padding:13px 18px;" onclick="goHome()">🏠 Ana Menü</button>
+      <button type="button" class="primary-btn" style="padding:13px 22px;font-size:0.98rem;" data-a="tekrarOyna">🔄 Tekrar Oyna</button>
+      <button type="button" class="pill-btn" style="padding:13px 18px;" data-a="anaMenu">🏠 Ana Menü</button>
     </div>
   </section>
 
@@ -1824,7 +529,7 @@
   <section id="tabuCardsArchiveScreen" class="end-card hidden" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
       <h3>🃏 Oynanan Kartlar</h3>
-      <button type="button" class="pill-btn" onclick="showScreen('tabuEndScreen')">← Bitiş Ekranı</button>
+      <button type="button" class="pill-btn" data-a="tabuSonEkran">← Bitiş Ekranı</button>
     </div>
     <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Kartlar oyun ekranındaki sabit kart görünümüyle listelenir.</p>
     <div class="played-cards-grid" id="tabuPlayedCardsList"></div>
@@ -1834,8 +539,8 @@
     <h2>İlk Tur Tamamlandı!</h2>
     <p style="color:var(--muted);margin:10px 0 20px;">Çemberde <strong id="remainingPassCount" style="color:var(--orange);">0</strong> adet turuncu (Pas) harf bekliyor.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <button type="button" class="primary-btn" onclick="continuePassRound()">↻ Turuncu Harflere Geç</button>
-      <button type="button" class="pill-btn" style="padding:14px 22px;" onclick="finishGame('completed')">Oyunu Şimdi Bitir</button>
+      <button type="button" class="primary-btn" data-a="ppPasTuru">↻ Turuncu Harflere Geç</button>
+      <button type="button" class="pill-btn" style="padding:14px 22px;" data-a="ppPasBitir">Oyunu Şimdi Bitir</button>
     </div>
   </section>
 
@@ -1845,7 +550,7 @@
         <h2 id="endTitle">Oyun Tamamlandı</h2>
         <p id="endSubtitle" style="color:var(--muted);font-size:0.9rem;"></p>
       </div>
-      <span id="saveStatusText" class="pill-btn" style="cursor:default;">Skor kaydedildi</span>
+      <span id="saveStatusText" class="pill-btn save-badge" role="status">—</span>
     </div>
 
     <div class="summary-grid" id="endSummaryGrid"></div>
@@ -1871,20 +576,25 @@
     </div>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
-      <button type="button" class="primary-btn" id="btnNextTournamentStudent" onclick="nextTournamentStudent()">➕ Sıradaki Öğrenci</button>
-      <button type="button" class="pill-btn" style="padding:14px 20px;" id="btnFinishTournament" onclick="showTournamentScoreboard()">🏆 Turnuva Skorboard</button>
-      <button type="button" class="pill-btn" style="padding:14px 20px;" onclick="restartSameSettings()">🔄 Yeni Oyun</button>
-      <button type="button" class="pill-btn" style="padding:14px 20px;" onclick="goHome()">🏠 Ana Menü</button>
+      <button type="button" class="primary-btn" id="btnNextTournamentStudent" data-a="siradakiOgrenci">➕ Sıradaki Öğrenci</button>
+      <button type="button" class="pill-btn" style="padding:14px 20px;" id="btnFinishTournament" data-a="turnuvaTablosu">🏆 Turnuva Skorboard</button>
+      <button type="button" class="pill-btn" style="padding:14px 20px;" data-a="tekrarOyna">🔄 Yeni Oyun</button>
+      <button type="button" class="pill-btn" style="padding:14px 20px;" data-a="anaMenu">🏠 Ana Menü</button>
     </div>
   </section>
 
   <section id="leaderboardView" class="end-card hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-      <h2>🏆 Liderlik Tablosu</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="pill-btn active" id="btnLbPassaparola" onclick="openLeaderboard('passaparola')">Passaparola</button>
-        <button type="button" class="pill-btn" id="btnLbWordGame" onclick="openLeaderboard('wordgame')">Kelime Oyunu</button>
-        <button type="button" class="pill-btn" onclick="goHome()">✕ Kapat</button>
+      <h2>🏆 Liderlik Tablosu <small id="lbBaslikDil" class="muted"></small></h2>
+      <div class="lb-filters">
+        <button type="button" class="pill-btn" data-a="lbFiltre" data-lb="passaparola" data-v="passaparola">Passaparola</button>
+        <button type="button" class="pill-btn" data-a="lbFiltre" data-lb="wordgame" data-v="wordgame">Kelime Oyunu</button>
+        <span id="lbModFiltre" class="lb-mode">
+          <button type="button" class="pill-btn" data-a="lbFiltre" data-lb="all" data-v="all">Tüm Modlar</button>
+          <button type="button" class="pill-btn" data-a="lbFiltre" data-lb="Timer" data-v="Timer">⏳ Geri Sayım</button>
+          <button type="button" class="pill-btn" data-a="lbFiltre" data-lb="Rally" data-v="Rally">⏱️ Kronometre</button>
+        </span>
+        <button type="button" class="pill-btn" data-a="anaMenu">✕ Kapat</button>
       </div>
     </div>
     <div class="word-review-list">
@@ -1900,23 +610,23 @@
 </div>
 
 <!-- ==================== OYUN İÇİ DİŞLİ (⚙️) AYARLAR MODALI ==================== -->
-<div class="gear-modal-backdrop hidden" id="gearModalBackdrop" onclick="if(event.target===this) closeGearModal()">
+<div class="gear-modal-backdrop hidden" id="gearModalBackdrop" >
   <div class="gear-modal">
     <div class="gear-modal-head">
       <h3>⚙️ Oyun İçi Ayarlar</h3>
-      <button type="button" class="pill-btn" onclick="closeGearModal()">✕</button>
+      <button type="button" class="pill-btn" data-a="disliKapat">✕</button>
     </div>
 
     <div class="gear-section">
       <label>Ses Efektleri</label>
-      <button type="button" class="pill-btn active" style="width:100%;justify-content:center;padding:10px;" id="modalSoundBtn" onclick="toggleSoundEnabled()">🔊 Ses Açık</button>
+      <button type="button" class="pill-btn active" style="width:100%;justify-content:center;padding:10px;" id="modalSoundBtn" data-a="ses">🔊 Ses Açık</button>
     </div>
 
     <div class="gear-section" id="gearViewSection">
       <label>Ekran Görünümü</label>
       <div class="seg-group" style="margin-bottom:0;">
-        <button type="button" class="seg-btn" id="modalViewSmart" onclick="setDeviceMode('smartboard')">🖥️ Tahta</button>
-        <button type="button" class="seg-btn active" id="modalViewMobile" onclick="setDeviceMode('mobile')">📱 Mobil</button>
+        <button type="button" class="seg-btn" id="modalViewSmart" data-a="cihaz" data-v="smartboard">🖥️ Tahta</button>
+        <button type="button" class="seg-btn active" id="modalViewMobile" data-a="cihaz" data-v="mobile">📱 Mobil</button>
       </div>
     </div>
 
@@ -1932,2267 +642,18 @@
           </div>
         </div>
         <div class="rotary-steps">
-          <button type="button" class="dial-step" onclick="adjustActiveModuleTimer(-15)">−15</button>
-          <button type="button" class="dial-step" onclick="adjustActiveModuleTimer(15)">+15</button>
+          <button type="button" class="dial-step" data-a="sure" data-v="aktif:-15">−15</button>
+          <button type="button" class="dial-step" data-a="sure" data-v="aktif:15">+15</button>
         </div>
       </div>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-      <button type="button" class="primary-btn" style="padding:11px;font-size:0.9rem;" onclick="closeGearModal()">Oyuna Dön</button>
-      <button type="button" class="pill-btn" style="padding:11px;justify-content:center;" onclick="closeGearModal(); goHome();">Ana Menüye Dön</button>
+      <button type="button" class="primary-btn" style="padding:11px;font-size:0.9rem;" data-a="disliKapat">Oyuna Dön</button>
+      <button type="button" class="pill-btn" style="padding:11px;justify-content:center;" data-a="disliMenu">Ana Menüye Dön</button>
     </div>
   </div>
 </div>
 
-<script>
-const EMBEDDED_API_URL = 'https://script.google.com/macros/s/AKfycbyF5zXRIgRspq2dcfrL_XdizxHYCyiIWUZdBC5q7BPNhBLz0EJU8L213XkTLf0xYvqB3Q/exec';
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-const CONTAINS_LETTERS = ['Q', 'X', 'Z'];
-const WG_LENGTH_LADDER = [4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10];
-const WG_ALLOWED_POS = ['noun', 'verb', 'adj', 'adjective', 'adv', 'adverb'];
-const TABU_ALLOWED_POS = ['noun', 'verb'];
-
-const FALLBACK_WORDS = [
-  { word: 'apple', level: 'A1', pos: 'Noun', tr: 'elma', definition: 'A round fruit with red, green, or yellow skin.', synonyms: 'fruit', antonyms: '', category: 'Food / Nature', questionPrompt: 'What is a round fruit with red, green, or yellow skin?' },
-  { word: 'book', level: 'A1', pos: 'Noun', tr: 'kitap', definition: 'A set of printed pages fastened together inside a cover.', synonyms: 'novel, volume', antonyms: '', category: 'Education', questionPrompt: 'What has printed pages inside a cover that you read?' },
-  { word: 'cat', level: 'A1', pos: 'Noun', tr: 'kedi', definition: 'A small animal with fur and four legs kept as a pet.', synonyms: 'kitten, feline', antonyms: 'dog', category: 'Animals', questionPrompt: 'What is a small furry pet that says meow?' },
-  { word: 'dog', level: 'A1', pos: 'Noun', tr: 'köpek', definition: 'A common animal with four legs that barks.', synonyms: 'puppy, hound', antonyms: 'cat', category: 'Animals', questionPrompt: 'What is a four-legged pet that barks?' },
-  { word: 'eat', level: 'A1', pos: 'Verb', tr: 'yemek yemek', definition: 'To put food into the mouth and chew and swallow it.', synonyms: 'consume, chew', antonyms: 'starve, fast', category: 'Action / Food', questionPrompt: 'What do you do when you put food in your mouth and swallow it?' },
-  { word: 'friend', level: 'A1', pos: 'Noun', tr: 'arkadaş', definition: 'A person you know well and like.', synonyms: 'buddy, pal, companion', antonyms: 'enemy, foe', category: 'People / Social', questionPrompt: 'Who is someone you know well and like spending time with?' },
-  { word: 'good', level: 'A1', pos: 'Adj', tr: 'iyi', definition: 'Of a high standard or pleasant.', synonyms: 'nice, fine', antonyms: 'bad', questionPrompt: 'How do you describe something nice and of a high standard?' },
-  { word: 'house', level: 'A1', pos: 'Noun', tr: 'ev', definition: 'A building where people live.', synonyms: 'home, building, cabin', antonyms: '', category: 'Places / Living', questionPrompt: 'What is a building where people live?' },
-  { word: 'ice', level: 'A1', pos: 'Noun', tr: 'buz', definition: 'Water frozen into a solid state.', synonyms: 'frost, glacier', antonyms: 'steam, heat', category: 'Nature / Weather', questionPrompt: 'What is water when it freezes into a hard solid?' },
-  { word: 'jump', level: 'A1', pos: 'Verb', tr: 'zıplamak, atlamak', definition: 'To push yourself off the ground into the air.', synonyms: 'leap, hop, bounce', antonyms: 'land, crouch', category: 'Action / Movement', questionPrompt: 'What do you do when you push off the ground into the air?' },
-  { word: 'key', level: 'A1', pos: 'Noun', tr: 'anahtar', definition: 'A metal piece used to open a lock or start a car.', synonyms: 'opener, latchkey', antonyms: 'lock', category: 'Objects / Tools', questionPrompt: 'What do you use to unlock a door?' },
-  { word: 'love', level: 'A1', pos: 'Verb', tr: 'sevmek', definition: 'To feel strong affection for someone or something.', synonyms: 'like, adore, cherish', antonyms: 'hate, detest', category: 'Emotion / Action', questionPrompt: 'What do you feel when you care deeply for someone or something?' },
-  { word: 'milk', level: 'A1', pos: 'Noun', tr: 'süt', definition: 'A white liquid produced by cows.', synonyms: 'cream, dairy', antonyms: '', category: 'Food / Drink', questionPrompt: 'What is the white drink that comes from cows?' },
-  { word: 'name', level: 'A1', pos: 'Noun', tr: 'isim, ad', definition: 'The word or words that a person or thing is known by.', synonyms: 'title, label', antonyms: '', category: 'Identity', questionPrompt: 'What is a person or thing called?' },
-  { word: 'open', level: 'A1', pos: 'Verb', tr: 'açmak', definition: 'To move a door or window so things can go through.', synonyms: 'unlock, unfasten', antonyms: 'close, shut', category: 'Action / Movement', questionPrompt: 'What do you do to a door so people can walk through?' },
-  { word: 'pen', level: 'A1', pos: 'Noun', tr: 'tükenmez kalem', definition: 'An instrument for writing or drawing with ink.', synonyms: 'marker, stylus', antonyms: '', category: 'School / Objects', questionPrompt: 'What do you write with using ink?' },
-  { word: 'quiet', level: 'A1', pos: 'Adj', tr: 'sessiz, sakin', definition: 'Making very little or no noise.', synonyms: 'silent', antonyms: 'noisy, loud', questionPrompt: 'How do you describe a place with very little or no noise?' },
-  { word: 'run', level: 'A1', pos: 'Verb', tr: 'koşmak', definition: 'To move faster than a walk using your legs.', synonyms: 'jog, sprint, dash', antonyms: 'walk, crawl', category: 'Action / Movement', questionPrompt: 'What do you do when you move faster than a walk?' },
-  { word: 'school', level: 'A1', pos: 'Noun', tr: 'okul', definition: 'A place where children go to be educated.', synonyms: 'academy, college', antonyms: '', category: 'Education', questionPrompt: 'Where do students go to study and learn?' },
-  { word: 'tree', level: 'A1', pos: 'Noun', tr: 'ağaç', definition: 'A tall plant with a wooden trunk and branches.', synonyms: 'timber, oak, pine', antonyms: '', category: 'Nature / Plants', questionPrompt: 'What tall plant has a wooden trunk and branches?' },
-  { word: 'umbrella', level: 'A1', pos: 'Noun', tr: 'şemsiye', definition: 'An object used to protect yourself from rain or sun.', synonyms: 'parasol, canopy', antonyms: '', category: 'Objects / Weather', questionPrompt: 'What do you hold over your head when it rains?' },
-  { word: 'very', level: 'A1', pos: 'Adv', tr: 'çok', definition: 'Used to add force to an adjective or adverb.', synonyms: 'extremely', antonyms: '', questionPrompt: 'What word makes "good" stronger in "___ good"?' },
-  { word: 'water', level: 'A1', pos: 'Noun', tr: 'su', definition: 'A clear liquid without color or taste that we drink.', synonyms: 'liquid, fluid, rain', antonyms: '', category: 'Nature / Drink', questionPrompt: 'What clear liquid do we drink every day?' },
-  { word: 'box', level: 'A1', pos: 'Noun', tr: 'kutu', definition: 'A container with flat sides and a lid.', synonyms: 'crate, carton, chest', antonyms: '', category: 'Objects / Containers', questionPrompt: 'What container has flat sides and a lid?' },
-  { word: 'yellow', level: 'A1', pos: 'Adj', tr: 'sarı', definition: 'Having the color of lemon or gold.', synonyms: '', antonyms: '', questionPrompt: 'What color is a ripe lemon or the sun?' },
-  { word: 'zoo', level: 'A1', pos: 'Noun', tr: 'hayvanat bahçesi', definition: 'A park where wild animals are kept for people to see.', synonyms: 'safari, park, wildlife', antonyms: '', category: 'Places / Animals', questionPrompt: 'Where can you see many wild animals in one place?' },
-  { word: 'benefit', level: 'A2', pos: 'Noun', tr: 'fayda, yarar', definition: 'A helpful or good effect.', synonyms: 'advantage, gain, profit', antonyms: 'disadvantage, loss', category: 'Abstract / Value', questionPrompt: 'What is a helpful or good effect?' },
-  { word: 'calculate', level: 'B1', pos: 'Verb', tr: 'hesaplamak', definition: 'To find a number or amount by using math.', synonyms: 'compute, count, estimate, measure', antonyms: 'guess', category: 'Action / Math', questionPrompt: 'What do you do when you find a total using numbers?' },
-  { word: 'abandon', level: 'B2', pos: 'Verb', tr: 'terk etmek', definition: 'To leave a place or thing permanently.', synonyms: 'leave, desert, forsake, quit', antonyms: 'keep, stay, protect, rescue', category: 'Action / Movement', questionPrompt: 'What does it mean to leave a place or thing for good?' },
-  { word: 'bridge', level: 'A1', pos: 'Noun', tr: 'köprü', definition: 'A structure built over a river, road, or railway for people to cross.', synonyms: 'viaduct, span, crossing', antonyms: '', category: 'Places / Structure', questionPrompt: 'What is built over a river so people can cross it?' },
-  { word: 'garden', level: 'A1', pos: 'Noun', tr: 'bahçe', definition: 'A piece of ground next to a house with flowers, plants, or grass.', synonyms: 'yard, lawn, courtyard', antonyms: '', category: 'Places / Nature', questionPrompt: 'Where do flowers and plants grow next to a house?' },
-  { word: 'silver', level: 'A2', pos: 'Noun', tr: 'gümüş', definition: 'A shiny grey-white precious metal used for coins and jewelry.', synonyms: 'metal, bullion, pewter', antonyms: 'gold', category: 'Materials', questionPrompt: 'What shiny grey-white metal is used for coins and jewelry?' },
-  { word: 'journey', level: 'A2', pos: 'Noun', tr: 'yolculuk', definition: 'The act of traveling from one place to another.', synonyms: 'trip, travel, voyage, tour', antonyms: 'stay', category: 'Travel / Movement', questionPrompt: 'What do you call traveling from one place to another?' },
-  { word: 'discover', level: 'A2', pos: 'Verb', tr: 'keşfetmek', definition: 'To find something for the first time.', synonyms: 'find, uncover, detect, spot', antonyms: 'hide, conceal, miss', category: 'Action / Discovery', questionPrompt: 'What do you do when you find something for the first time?' },
-  { word: 'mountain', level: 'A1', pos: 'Noun', tr: 'dağ', definition: 'A very high, steep hill.', synonyms: 'peak, summit, ridge', antonyms: 'valley', category: 'Nature / Geography', questionPrompt: 'What is a very high, steep natural elevation of land?' },
-  { word: 'customer', level: 'A2', pos: 'Noun', tr: 'müşteri', definition: 'A person who buys goods or services from a shop or business.', synonyms: 'client, buyer, shopper', antonyms: 'seller, vendor', category: 'Business / People', questionPrompt: 'Who buys things from a store or business?' },
-  { word: 'friendly', level: 'A1', pos: 'Adj', tr: 'arkadaş canlısı', definition: 'Kind and pleasant to others.', synonyms: 'kind, warm', antonyms: 'unfriendly, cold', questionPrompt: 'How do you describe someone kind and pleasant to others?' },
-  { word: 'solution', level: 'B1', pos: 'Noun', tr: 'çözüm', definition: 'A way of solving a problem or dealing with a difficult situation.', synonyms: 'answer, fix, remedy, resolution', antonyms: 'problem, issue, crisis', category: 'Abstract / Problem', questionPrompt: 'What is a way to solve a problem?' },
-  { word: 'celebrate', level: 'A2', pos: 'Verb', tr: 'kutlamak', definition: 'To do something special for an important event or holiday.', synonyms: 'observe, honor, mark, party', antonyms: 'mourn, ignore', category: 'Action / Event', questionPrompt: 'What do you do on a birthday or special holiday?' },
-  { word: 'important', level: 'A1', pos: 'Adj', tr: 'önemli', definition: 'Having great value, meaning, or effect.', synonyms: 'significant, key', antonyms: 'unimportant, minor', questionPrompt: 'How do you describe something that matters a lot?' }
-];
-
-const state = {
-  apiUrl: EMBEDDED_API_URL,
-  activeModule: 'passaparola',
-  soundEnabled: localStorage.getItem('passaparola_sound_enabled') !== 'false',
-  audioCtx: null,
-  wordBank: [...FALLBACK_WORDS],
-  deviceMode: window.innerWidth < 900 ? 'mobile' : 'smartboard',
-  playMode: 'teacher',
-  isTournament: false,
-  tournamentSession: [],
-  usedTournamentWords: new Set(),
-  timeMode: 'timer',
-  timerSeconds: 120,
-  wgTimerSeconds: 240,
-  selectedLevels: ['A1'],
-  passFlow: 'auto',
-  hintOrder: [
-    { id: 'synant', label: 'Antonym / Synonym', enabled: true },
-    { id: 'definition', label: 'İngilizce Anlam', enabled: true },
-    { id: 'tr', label: 'Türkçe Anlam', enabled: true }
-  ],
-  deck: [],
-  currentIndex: 0,
-  revealedClueCount: 0,
-  answerRevealed: false,
-  passCancelledForCurrent: false,
-  remainingTime: 120,
-  elapsedTime: 0,
-  timerInterval: null,
-  history: [],
-  recognition: null,
-  isListeningPtt: false,
-  gameActive: false,
-
-  // Modül 2
-  wgDeck: [],
-  wgIndex: 0,
-  wgScore: 0,
-  wgTotalRevealedLetters: 0,
-  wgRemainingTime: 240,
-  wgElapsedTime: 0,
-  wgMainInterval: null,
-  wgGuessInterval: null,
-  wgInGuessWindow: false,
-  wgGuessRemaining: 15,
-  wgActive: false,
-
-  // Modül 3: Tabu
-  tabuPlayMode: 'team',
-  tabuTeamA: 'Team A',
-  tabuTeamB: 'Team B',
-  tabuSoloName: '',
-  tabuDurationSec: 90,
-  tabuTotalRounds: 3,
-  tabuSubRounds: 1,
-  tabuLevels: ['A1'],
-  tabuCurrentRound: 1,
-  tabuCurrentSubRound: 1,
-  tabuTurnIndex: 0,
-  tabuActiveTeam: 'A',
-  tabuScoreA: 0,
-  tabuScoreB: 0,
-  tabuScoreSolo: 0,
-  tabuCorrectCount: 0,
-  tabuTabooCount: 0,
-  tabuPassCount: 0,
-  tabuTurnPassesUsed: 0,
-  tabuRemainingTime: 90,
-  tabuPaused: false,
-  tabuWaitingReady: false,
-  tabuActive: false,
-  tabuInterval: null,
-  tabuCardPool: [],
-  tabuCurrentCard: null,
-  tabuPlayedCards: []
-};
-
-window.addEventListener('DOMContentLoaded', () => {
-  initAllRotaryDials();
-  setDeviceMode(state.deviceMode);
-  updateSoundToggleUI();
-  renderHintOrderList();
-  updateDialUI();
-  updateWgDialUI();
-  updateTabuDialUI();
-  updateTabuRoundLabels();
-  updateTournamentPoolBadge();
-  selectModule('passaparola');
-  fetchWordsFromSheet();
-});
-
-window.addEventListener('resize', () => {
-  if (state.deck.length && !document.getElementById('gameScreen').classList.contains('hidden')) renderWheel();
-});
-
-/* ==================== DÖNER RADYO DÜĞMESİ (ROTARY DIAL) ==================== */
-function initAllRotaryDials() {
-  buildRotaryTicks('ticksPass', 24);
-  buildRotaryTicks('ticksWg', 24);
-  buildRotaryTicks('ticksTabu', 24);
-  buildRotaryTicks('ticksModal', 20, 62);
-
-  bindRotaryDrag('rotaryPass', 30, 300, 5, val => setTimerSeconds(val));
-  bindRotaryDrag('rotaryWg', 60, 480, 15, val => setWgTimerSeconds(val));
-  bindRotaryDrag('rotaryTabu', 30, 300, 5, val => setTabuTimerSeconds(val));
-  bindRotaryDrag('rotaryModal', 30, 300, 5, val => {
-    if (state.activeModule === 'taboo') setTabuTimerSeconds(val);
-    else if (state.activeModule === 'wordgame') setWgTimerSeconds(val);
-    else setTimerSeconds(val);
-    syncGearModalUI();
-  });
-}
-
-function buildRotaryTicks(containerId, count, radius = 78) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = '';
-  for (let i = 0; i < count; i++) {
-    const tick = document.createElement('div');
-    tick.className = 'rotary-tick';
-    const deg = -135 + (i / (count - 1)) * 270;
-    tick.style.transformOrigin = `50% ${radius}px`;
-    tick.style.transform = `translateX(-50%) rotate(${deg}deg)`;
-    el.appendChild(tick);
-  }
-}
-
-function updateRotaryVisual(pointerId, ticksId, value, min, max) {
-  const ratio = Math.min(1, Math.max(0, (value - min) / (max - min)));
-  const deg = -135 + ratio * 270;
-  const ptr = document.getElementById(pointerId);
-  if (ptr) ptr.style.transform = `rotate(${deg}deg)`;
-
-  const ticksEl = document.getElementById(ticksId);
-  if (ticksEl) {
-    const ticks = [...ticksEl.querySelectorAll('.rotary-tick')];
-    const litCount = Math.round(ratio * ticks.length);
-    ticks.forEach((t, idx) => t.classList.toggle('lit', idx <= litCount));
-  }
-}
-
-function bindRotaryDrag(dialId, min, max, step, onChange) {
-  const dial = document.getElementById(dialId);
-  if (!dial) return;
-  let dragging = false;
-
-  const updateFromEvent = (clientX, clientY) => {
-    const rect = dial.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    let angle = Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI) + 90;
-    if (angle > 180) angle -= 360;
-    const clamped = Math.min(135, Math.max(-135, angle));
-    const ratio = (clamped + 135) / 270;
-    const raw = min + ratio * (max - min);
-    const snapped = Math.round(raw / step) * step;
-    onChange(Math.min(max, Math.max(min, snapped)));
-  };
-
-  dial.addEventListener('pointerdown', e => {
-    dragging = true;
-    dial.setPointerCapture(e.pointerId);
-    updateFromEvent(e.clientX, e.clientY);
-  });
-  dial.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    updateFromEvent(e.clientX, e.clientY);
-  });
-  dial.addEventListener('pointerup', () => { dragging = false; });
-  dial.addEventListener('pointercancel', () => { dragging = false; });
-}
-
-/* ==================== SES EFEKTLERİ ==================== */
-function getAudioContext() {
-  if (!state.audioCtx) {
-    const AudioCtor = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtor) state.audioCtx = new AudioCtor();
-  }
-  if (state.audioCtx && state.audioCtx.state === 'suspended') {
-    state.audioCtx.resume().catch(() => {});
-  }
-  return state.audioCtx;
-}
-
-function playTone(freq, duration, type = 'sine', delay = 0, gainPeak = 0.16) {
-  if (!state.soundEnabled) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  const startTime = ctx.currentTime + delay;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, startTime);
-
-  gain.gain.setValueAtTime(0.0001, startTime);
-  gain.gain.exponentialRampToValueAtTime(gainPeak, startTime + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(startTime);
-  osc.stop(startTime + duration + 0.02);
-}
-
-function playSfx(kind) {
-  if (!state.soundEnabled) return;
-  if (kind === 'correct') {
-    playTone(523.25, 0.14, 'triangle', 0, 0.18);
-    playTone(659.25, 0.16, 'triangle', 0.11, 0.18);
-    playTone(783.99, 0.28, 'triangle', 0.22, 0.2);
-  } else if (kind === 'wrong' || kind === 'taboo') {
-    playTone(233.08, 0.18, 'sawtooth', 0, 0.14);
-    playTone(174.61, 0.28, 'sawtooth', 0.15, 0.15);
-  } else if (kind === 'pass') {
-    playTone(440, 0.11, 'sine', 0, 0.14);
-    playTone(392, 0.14, 'sine', 0.09, 0.12);
-  } else if (kind === 'check' || kind === 'letter') {
-    playTone(587.33, 0.09, 'sine', 0, 0.12);
-  } else if (kind === 'stop') {
-    playTone(493.88, 0.12, 'triangle', 0, 0.15);
-    playTone(369.99, 0.16, 'triangle', 0.1, 0.14);
-  } else if (kind === 'finish') {
-    playTone(523.25, 0.15, 'triangle', 0, 0.16);
-    playTone(659.25, 0.15, 'triangle', 0.14, 0.16);
-    playTone(783.99, 0.15, 'triangle', 0.28, 0.16);
-    playTone(1046.5, 0.35, 'triangle', 0.42, 0.18);
-  }
-}
-
-function playStartSound() {
-  if (!state.soundEnabled) return;
-  playTone(392.0, 0.12, 'triangle', 0, 0.16);
-  playTone(523.25, 0.12, 'triangle', 0.11, 0.16);
-  playTone(659.25, 0.14, 'triangle', 0.22, 0.17);
-  playTone(783.99, 0.28, 'triangle', 0.34, 0.19);
-}
-
-function toggleSoundEnabled() {
-  state.soundEnabled = !state.soundEnabled;
-  localStorage.setItem('passaparola_sound_enabled', String(state.soundEnabled));
-  updateSoundToggleUI();
-  syncGearModalUI();
-}
-
-function updateSoundToggleUI() {
-  const txt = state.soundEnabled ? '🔊 Ses Efektleri: Açık' : '🔇 Ses Efektleri: Kapalı';
-  ['setupSoundBtn', 'setupTabuSoundBtn'].forEach(id => {
-    const b = document.getElementById(id);
-    if (b) {
-      b.textContent = txt;
-      b.classList.toggle('active', state.soundEnabled);
-    }
-  });
-}
-
-/* ==================== MODÜL SEÇİMİ & TOPBAR DURUMU ==================== */
-function selectModule(mod) {
-  state.activeModule = mod;
-  const isPass = mod === 'passaparola';
-  const isWg = mod === 'wordgame';
-  const isTabu = mod === 'taboo';
-
-  document.getElementById('cardMod1').classList.toggle('selected', isPass);
-  document.getElementById('cardMod2').classList.toggle('selected', isWg);
-  document.getElementById('cardMod3').classList.toggle('selected', isTabu);
-
-  document.getElementById('mod12SetupGrid').classList.toggle('hidden', isTabu);
-  document.getElementById('tabuSetupGrid').classList.toggle('hidden', !isTabu);
-
-  document.getElementById('passaparolaTimeControls').classList.toggle('hidden', !isPass);
-  document.getElementById('wordGameTimeControls').classList.toggle('hidden', !isWg);
-  document.getElementById('passFlowField').classList.toggle('hidden', !isPass);
-
-  if (!isPass) setTournamentMode(false);
-  document.getElementById('teacherTournamentToggle').classList.toggle('hidden', !(isPass && state.playMode === 'teacher'));
-
-  if (isPass) {
-    document.getElementById('settingsHeaderLabel').textContent = 'Passaparola — Oyun Ayarları';
-    document.getElementById('topModuleTitle').textContent = 'Passaparola';
-    document.getElementById('btnStartArena').textContent = '🚀 Passaparola Oyununu Başlat';
-  } else if (isWg) {
-    document.getElementById('settingsHeaderLabel').textContent = 'Kelime Oyunu — Oyun Ayarları';
-    document.getElementById('topModuleTitle').textContent = 'Kelime Oyunu';
-    document.getElementById('btnStartArena').textContent = '🚀 Kelime Oyununu Başlat';
-  } else {
-    document.getElementById('settingsHeaderLabel').textContent = 'Tabu — Oyun Ayarları';
-    document.getElementById('topModuleTitle').textContent = 'Tabu';
-    document.getElementById('btnStartArena').textContent = '🚀 Tabu Oyununu Başlat';
-  }
-
-  updateTopbarForScreen('setupScreen');
-}
-
-function updateTopbarForScreen(screenId) {
-  const isInSetup = screenId === 'setupScreen';
-  const isTabu = state.activeModule === 'taboo';
-
-  document.getElementById('btnTopLeaderboard').classList.toggle('hidden', !isInSetup || isTabu);
-  document.getElementById('btnTopHome').classList.toggle('hidden', isInSetup);
-  document.getElementById('btnTopGear').classList.toggle('hidden', isInSetup);
-}
-
-function startSelectedGame() {
-  if (state.activeModule === 'taboo') startTabuGame();
-  else if (state.activeModule === 'wordgame') startWordGame();
-  else startGame();
-}
-
-function updateTournamentPoolBadge() {
-  const el = document.getElementById('tournamentPoolInfo');
-  if (el) el.textContent = `Turnuva havuzu: ${state.usedTournamentWords.size} kelime`;
-}
-
-function resetTournamentUsedPool() {
-  state.usedTournamentWords.clear();
-  state.tournamentSession = [];
-  updateTournamentPoolBadge();
-}
-
-function setDeviceMode(mode) {
-  state.deviceMode = mode;
-  if (state.activeModule !== 'taboo') {
-    document.body.classList.toggle('mobile-view', mode === 'mobile');
-  }
-  ['setupViewSmart', 'modalViewSmart'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('active', mode === 'smartboard');
-  });
-  ['setupViewMobile', 'modalViewMobile'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('active', mode === 'mobile');
-  });
-  document.getElementById('stageContainer').className = mode === 'smartboard' ? 'stage-smartboard' : 'stage-mobile';
-  document.getElementById('wgStageContainer').className = mode === 'smartboard' ? 'wg-stage-smartboard' : 'wg-stage-mobile';
-  if (state.deck.length && !document.getElementById('gameScreen').classList.contains('hidden')) renderWheel();
-}
-
-function setPlayMode(mode) {
-  state.playMode = mode;
-  document.getElementById('modeTeacher').classList.toggle('active', mode === 'teacher');
-  document.getElementById('modeStudent').classList.toggle('active', mode === 'student');
-  document.getElementById('teacherTournamentToggle').classList.toggle('hidden', !(state.activeModule === 'passaparola' && mode === 'teacher'));
-  if (mode === 'student') setTournamentMode(false);
-}
-
-function setTournamentMode(isTourn) {
-  state.isTournament = isTourn;
-  document.getElementById('tournSingle').classList.toggle('active', !isTourn);
-  document.getElementById('tournMulti').classList.toggle('active', isTourn);
-  document.getElementById('tournamentNameField').classList.toggle('hidden', !isTourn);
-  if (!isTourn) {
-    state.usedTournamentWords.clear();
-    updateTournamentPoolBadge();
-  }
-}
-
-function setTimeMode(mode) {
-  state.timeMode = mode;
-  document.getElementById('timeTimer').classList.toggle('active', mode === 'timer');
-  document.getElementById('timeRally').classList.toggle('active', mode === 'rally');
-  document.getElementById('timerDialBox').classList.toggle('hidden', mode !== 'timer');
-  document.getElementById('rallyInfoBox').classList.toggle('hidden', mode !== 'rally');
-}
-
-function adjustTimer(delta) {
-  setTimerSeconds(Math.min(300, Math.max(30, state.timerSeconds + delta)));
-}
-
-function setTimerSeconds(sec) {
-  state.timerSeconds = sec;
-  updateDialUI();
-}
-
-function updateDialUI() {
-  document.getElementById('dialSecondsText').textContent = state.timerSeconds;
-  updateRotaryVisual('pointerPass', 'ticksPass', state.timerSeconds, 30, 300);
-}
-
-function adjustWgTimer(delta) {
-  setWgTimerSeconds(Math.min(480, Math.max(60, state.wgTimerSeconds + delta)));
-}
-
-function setWgTimerSeconds(sec) {
-  state.wgTimerSeconds = sec;
-  updateWgDialUI();
-}
-
-function updateWgDialUI() {
-  document.getElementById('wgDialSecondsText').textContent = state.wgTimerSeconds;
-  updateRotaryVisual('pointerWg', 'ticksWg', state.wgTimerSeconds, 60, 480);
-}
-
-function toggleLevel(btn) {
-  const lvl = btn.dataset.lvl;
-  const allBtns = [...document.querySelectorAll('#levelChips .chip')];
-  if (lvl === 'ALL') {
-    state.selectedLevels = ['A1', 'A2', 'B1', 'B2'];
-    allBtns.forEach(b => b.classList.toggle('active', b.dataset.lvl === 'ALL'));
-  } else {
-    document.querySelector('#levelChips .chip[data-lvl="ALL"]').classList.remove('active');
-    btn.classList.toggle('active');
-    const activeLvls = allBtns
-      .filter(b => b.classList.contains('active') && b.dataset.lvl !== 'ALL')
-      .map(b => b.dataset.lvl);
-    state.selectedLevels = activeLvls.length ? activeLvls : ['A1'];
-    if (!activeLvls.length) document.querySelector('#levelChips .chip[data-lvl="A1"]').classList.add('active');
-  }
-}
-
-function setPassFlow(flow) {
-  state.passFlow = flow;
-  document.getElementById('passAuto').classList.toggle('active', flow === 'auto');
-  document.getElementById('passManual').classList.toggle('active', flow === 'manual');
-}
-
-function renderHintOrderList() {
-  const list = document.getElementById('hintOrderList');
-  list.innerHTML = '';
-  state.hintOrder.forEach((item, idx) => {
-    const row = document.createElement('div');
-    row.className = 'hint-item';
-    row.innerHTML = `
-      <label class="hint-left">
-        <input type="checkbox" ${item.enabled ? 'checked' : ''} onchange="toggleHintEnabled(${idx})" />
-        <span>${idx + 1}. ${item.label}</span>
-      </label>
-      <div class="hint-arrows">
-        <button type="button" onclick="moveHint(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
-        <button type="button" onclick="moveHint(${idx}, 1)" ${idx === state.hintOrder.length - 1 ? 'disabled' : ''}>↓</button>
-      </div>
-    `;
-    list.appendChild(row);
-  });
-}
-
-function toggleHintEnabled(idx) {
-  state.hintOrder[idx].enabled = !state.hintOrder[idx].enabled;
-  renderHintOrderList();
-}
-
-function moveHint(idx, dir) {
-  const target = idx + dir;
-  if (target < 0 || target >= state.hintOrder.length) return;
-  const temp = state.hintOrder[idx];
-  state.hintOrder[idx] = state.hintOrder[target];
-  state.hintOrder[target] = temp;
-  renderHintOrderList();
-}
-
-async function fetchWordsFromSheet() {
-  const badge = document.getElementById('dbStatusBadge');
-  try {
-    const res = await fetch(`${state.apiUrl}?action=words&level=ALL`);
-    const data = await res.json();
-    if (data.status === 'ok' && Array.isArray(data.words) && data.words.length > 0) {
-      state.wordBank = data.words;
-      badge.textContent = `✓ ${data.words.length} kelime hazır`;
-      badge.style.color = '#34d399';
-    }
-  } catch (err) {
-    badge.textContent = '✓ Yerleşik havuz hazır';
-  }
-}
-
-function normalizeQuestionPrompt(rawPrompt, fallbackDef, fallbackTr) {
-  let text = String(rawPrompt || '').trim();
-  if (!text) {
-    const cleanDef = String(fallbackDef || '').replace(/\.$/, '').trim();
-    if (cleanDef) {
-      const lower = cleanDef.charAt(0).toLowerCase() + cleanDef.slice(1);
-      return `Which word means ${lower}?`;
-    }
-    return `What is the English word for "${fallbackTr || ''}"?`;
-  }
-  text = text.replace(/\b(Which|What)\s+(A1|A2|B1|B2)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi, '$1 ');
-  text = text.replace(/\b(Which|What)\s+(noun|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|article|word)\s+/gi, '$1 ');
-  return text.replace(/\s+/g, ' ').trim();
-}
-
-/* ==================== MODÜL 1: PASSAPAROLA ==================== */
-function buildDeck() {
-  const allowedLevels = state.selectedLevels.map(l => l.toUpperCase());
-  const levelPool = state.wordBank.filter(w => allowedLevels.includes(String(w.level || '').toUpperCase()));
-  const fallbackLevelPool = FALLBACK_WORDS.filter(w => allowedLevels.includes(String(w.level || '').toUpperCase()));
-  const usedInThisDeck = new Set();
-
-  return ALPHABET.map(letter => {
-    const isContains = CONTAINS_LETTERS.includes(letter);
-    const matchFn = w => {
-      const clean = String(w.word || '').toLowerCase().trim();
-      if (!clean) return false;
-      return isContains ? clean.includes(letter.toLowerCase()) : clean.startsWith(letter.toLowerCase());
-    };
-
-    let candidates = levelPool.filter(matchFn);
-    if (!candidates.length) candidates = fallbackLevelPool.filter(matchFn);
-    if (!candidates.length && fallbackLevelPool.length) {
-      candidates = [fallbackLevelPool[Math.floor(Math.random() * fallbackLevelPool.length)]];
-    }
-
-    let freshCandidates = candidates.filter(w => {
-      const key = w.word.toLowerCase();
-      return !usedInThisDeck.has(key) && !(state.isTournament && state.usedTournamentWords.has(key));
-    });
-
-    if (!freshCandidates.length && state.isTournament) {
-      candidates.forEach(w => state.usedTournamentWords.delete(w.word.toLowerCase()));
-      freshCandidates = candidates.filter(w => !usedInThisDeck.has(w.word.toLowerCase()));
-    }
-
-    const finalPool = freshCandidates.length ? freshCandidates : candidates;
-    const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
-    usedInThisDeck.add(chosen.word.toLowerCase());
-    if (state.isTournament) state.usedTournamentWords.add(chosen.word.toLowerCase());
-
-    return {
-      letter,
-      ruleType: isContains ? 'CONTAINS' : 'STARTS WITH',
-      wordData: chosen,
-      status: 'pending'
-    };
-  });
-}
-
-function startGame() {
-  const studentName = document.getElementById('inputStudentName').value.trim();
-  if (!studentName) {
-    alert('Lütfen başlamadan önce Öğrenci / Oyuncu Adı girin.');
-    return;
-  }
-
-  playStartSound();
-  state.activeModule = 'passaparola';
-  document.body.classList.toggle('mobile-view', state.deviceMode === 'mobile');
-  state.deck = buildDeck();
-  updateTournamentPoolBadge();
-  state.currentIndex = 0;
-  state.revealedClueCount = 0;
-  state.answerRevealed = false;
-  state.passCancelledForCurrent = false;
-  state.history = [];
-  state.gameActive = true;
-
-  state.remainingTime = state.timerSeconds;
-  state.elapsedTime = 0;
-
-  const className = document.getElementById('inputClassName').value.trim();
-  document.getElementById('hudPlayerInfo').textContent = `${studentName}${className ? ' (' + className + ')' : ''}`;
-
-  const isTeacher = state.playMode === 'teacher';
-  document.getElementById('teacherControls').classList.toggle('hidden', !isTeacher);
-  document.getElementById('studentControls').classList.toggle('hidden', isTeacher);
-
-  showScreen('gameScreen');
-  renderWheel();
-  updateHUD();
-  renderCurrentQuestion(true);
-  startClock();
-
-  if (!isTeacher) resetPushToTalkForQuestion();
-}
-
-function renderWheel() {
-  const wheel = document.getElementById('wheelBox');
-  wheel.querySelectorAll('.letter-node').forEach(n => n.remove());
-  const size = wheel.offsetWidth || (state.deviceMode === 'mobile' ? 265 : 500);
-  const nodeSize = state.deviceMode === 'mobile' ? 24 : 38;
-  const radius = size * 0.42;
-  const center = size / 2;
-
-  state.deck.forEach((item, idx) => {
-    const angle = (idx / 26) * 2 * Math.PI - Math.PI / 2;
-    const x = center + radius * Math.cos(angle);
-    const y = center + radius * Math.sin(angle);
-
-    const node = document.createElement('div');
-    node.className = 'letter-node';
-    if (item.status !== 'pending') node.classList.add(item.status);
-    if (idx === state.currentIndex) node.classList.add('active');
-    node.style.width = `${nodeSize}px`;
-    node.style.height = `${nodeSize}px`;
-    node.style.fontSize = state.deviceMode === 'mobile' ? '0.68rem' : '0.92rem';
-    node.style.left = `${x - nodeSize / 2}px`;
-    node.style.top = `${y - nodeSize / 2}px`;
-    node.textContent = item.letter;
-    wheel.appendChild(node);
-  });
-
-  const activeItem = state.deck[state.currentIndex];
-  if (activeItem) {
-    document.getElementById('centerLetter').textContent = activeItem.letter;
-    document.getElementById('centerRule').textContent = `${activeItem.ruleType} "${activeItem.letter}"`;
-  }
-}
-
-function getQuestionText(item) {
-  const w = item.wordData;
-  return normalizeQuestionPrompt(w.questionPrompt, w.definition, w.tr);
-}
-
-function triggerCheckAnswer() {
-  state.answerRevealed = true;
-  state.passCancelledForCurrent = true;
-  playSfx('check');
-  updateAnswerRevealUI();
-}
-
-function updateAnswerRevealUI() {
-  const item = state.deck[state.currentIndex];
-  const box = document.getElementById('answerRevealBox');
-  const btnCheck = document.getElementById('btnCheckAnswer');
-  const btnPass = document.getElementById('btnPassAnswer');
-  if (!item) return;
-
-  btnPass.disabled = state.passCancelledForCurrent;
-
-  if (state.playMode === 'teacher' && state.answerRevealed) {
-    box.classList.remove('hidden');
-    document.getElementById('revealedWordText').textContent = item.wordData.word;
-    document.getElementById('revealedTrText').textContent = item.wordData.tr || '';
-    btnCheck.classList.add('revealed');
-    btnCheck.textContent = '✓ Cevap Açıldı (Pas İptal)';
-  } else {
-    box.classList.add('hidden');
-    btnCheck.classList.remove('revealed');
-    btnCheck.textContent = '👁️ CHECK (Cevabı Gör & Pası İptal Et)';
-  }
-}
-
-function renderCurrentQuestion(animate = false) {
-  const item = state.deck[state.currentIndex];
-  if (!item) return;
-  const panel = document.getElementById('questionPanel');
-  if (animate) {
-    panel.classList.add('folding');
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        populateQuestionContent(item);
-        panel.classList.remove('folding');
-        if (state.playMode === 'student' && state.gameActive) resetPushToTalkForQuestion();
-      }, 110);
-    });
-  } else {
-    populateQuestionContent(item);
-    panel.classList.remove('folding');
-    if (state.playMode === 'student' && state.gameActive) resetPushToTalkForQuestion();
-  }
-}
-
-function populateQuestionContent(item) {
-  const w = item.wordData;
-  document.getElementById('qRuleBadge').textContent = `${item.ruleType} "${item.letter}"`;
-  document.getElementById('qLevelBadge').textContent = `${w.level} • ${w.pos || 'Word'}`;
-  document.getElementById('mainQuestionText').textContent = getQuestionText(item);
-  updateAnswerRevealUI();
-
-  const activeHints = state.hintOrder.filter(h => h.enabled);
-  const stack = document.getElementById('clueStack');
-  stack.innerHTML = '';
-
-  activeHints.slice(0, state.revealedClueCount).forEach(h => {
-    let text = '—';
-    if (h.id === 'synant') {
-      const parts = [];
-      if (w.synonyms) parts.push(`Synonym: ${w.synonyms}`);
-      if (w.antonyms) parts.push(`Antonym: ${w.antonyms}`);
-      text = parts.length ? parts.join(' | ') : '(Eş/zıt anlam kaydı yok)';
-    } else if (h.id === 'definition') {
-      text = w.definition || '—';
-    } else if (h.id === 'tr') {
-      text = w.tr || '—';
-    }
-    const box = document.createElement('div');
-    box.className = 'clue-box';
-    box.innerHTML = `<small>${h.label}</small><p>${text}</p>`;
-    stack.appendChild(box);
-  });
-
-  document.getElementById('btnNextClue').classList.toggle('hidden', state.revealedClueCount >= activeHints.length);
-}
-
-function revealNextClue() {
-  state.revealedClueCount++;
-  playSfx('check');
-  populateQuestionContent(state.deck[state.currentIndex]);
-}
-
-function markAnswer(result) {
-  if (!state.gameActive) return;
-  if (result === 'pass' && state.passCancelledForCurrent) return;
-
-  stopRecognitionNow();
-  playSfx(result);
-
-  const idx = state.currentIndex;
-  const prevStatus = state.deck[idx].status;
-  state.history.push({ index: idx, prevStatus });
-  state.deck[idx].status = result;
-
-  updateHUD();
-  renderWheel();
-  setTimeout(() => advanceTurn(), 150);
-}
-
-function undoLastAction() {
-  if (!state.history.length) return;
-  const last = state.history.pop();
-  state.deck[last.index].status = last.prevStatus;
-  state.currentIndex = last.index;
-  state.revealedClueCount = 0;
-  state.answerRevealed = false;
-  state.passCancelledForCurrent = false;
-  updateHUD();
-  renderWheel();
-  renderCurrentQuestion(true);
-}
-
-function advanceTurn() {
-  state.answerRevealed = false;
-  state.passCancelledForCurrent = false;
-
-  const nextPending = state.deck.findIndex((d, i) => i > state.currentIndex && d.status === 'pending');
-  if (nextPending !== -1) {
-    state.currentIndex = nextPending;
-    state.revealedClueCount = 0;
-    renderWheel();
-    renderCurrentQuestion(true);
-    return;
-  }
-
-  const passList = state.deck.filter(d => d.status === 'pass');
-  if (passList.length > 0) {
-    if (state.passFlow === 'manual' && !state.deck.some(d => d.status === 'pending') && !state.inPassRound) {
-      state.inPassRound = true;
-      document.getElementById('remainingPassCount').textContent = passList.length;
-      showScreen('passPromptScreen');
-      return;
-    }
-    let nextPass = state.deck.findIndex((d, i) => i > state.currentIndex && d.status === 'pass');
-    if (nextPass === -1) nextPass = state.deck.findIndex(d => d.status === 'pass');
-    state.currentIndex = nextPass;
-    state.revealedClueCount = 0;
-    renderWheel();
-    renderCurrentQuestion(true);
-    return;
-  }
-
-  finishGame('completed');
-}
-
-function continuePassRound() {
-  state.answerRevealed = false;
-  state.passCancelledForCurrent = false;
-  showScreen('gameScreen');
-  const firstPass = state.deck.findIndex(d => d.status === 'pass');
-  if (firstPass !== -1) {
-    state.currentIndex = firstPass;
-    state.revealedClueCount = 0;
-    renderWheel();
-    renderCurrentQuestion(true);
-  }
-}
-
-function updateHUD() {
-  document.getElementById('hudCorrect').textContent = state.deck.filter(d => d.status === 'correct').length;
-  document.getElementById('hudWrong').textContent = state.deck.filter(d => d.status === 'wrong').length;
-  document.getElementById('hudPass').textContent = state.deck.filter(d => d.status === 'pass').length;
-}
-
-function startClock() {
-  clearInterval(state.timerInterval);
-  renderClock();
-  state.timerInterval = setInterval(() => {
-    if (!state.gameActive) return;
-    if (state.timeMode === 'timer') {
-      state.remainingTime--;
-      state.elapsedTime++;
-      renderClock();
-      if (state.remainingTime <= 0) finishGame('timeout');
-    } else {
-      state.elapsedTime++;
-      renderClock();
-    }
-  }, 1000);
-}
-
-function renderClock() {
-  const sec = state.timeMode === 'timer' ? Math.max(0, state.remainingTime) : state.elapsedTime;
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  const el = document.getElementById('hudTimer');
-  el.textContent = `${m}:${s}`;
-  el.classList.toggle('danger', state.timeMode === 'timer' && sec <= 15);
-}
-
-function stopRecognitionNow() {
-  state.isListeningPtt = false;
-  if (state.recognition) {
-    try {
-      state.recognition.onend = null;
-      state.recognition.abort();
-    } catch (e) {}
-    state.recognition = null;
-  }
-  const btn = document.getElementById('btnPushToTalk');
-  const dot = document.getElementById('micWaveDot');
-  if (btn) {
-    btn.classList.remove('listening');
-    btn.textContent = '🎙️ BAS & KONUŞ';
-  }
-  if (dot) dot.classList.remove('listening');
-
-  const wgBtn = document.getElementById('btnWgPtt');
-  const wgDot = document.getElementById('wgMicDot');
-  if (wgBtn) {
-    wgBtn.classList.remove('listening');
-    wgBtn.textContent = '🎙️ Push to Talk';
-  }
-  if (wgDot) wgDot.classList.remove('listening');
-}
-
-function resetPushToTalkForQuestion() {
-  stopRecognitionNow();
-  const statusEl = document.getElementById('micStateText');
-  const heardEl = document.getElementById('heardTranscript');
-  if (statusEl) statusEl.textContent = 'Bu soru için BAS & KONUŞ butonuna basın';
-  if (heardEl) heardEl.textContent = 'Algılanan: —';
-}
-
-function togglePushToTalk() {
-  if (!state.gameActive || state.playMode !== 'student') return;
-  if (state.isListeningPtt) {
-    stopRecognitionNow();
-    document.getElementById('micStateText').textContent = 'Mikrofon kapatıldı — tekrar konuşmak için basın';
-    return;
-  }
-  startPassaparolaPtt();
-}
-
-function startPassaparolaPtt() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const statusEl = document.getElementById('micStateText');
-  const heardEl = document.getElementById('heardTranscript');
-  const btn = document.getElementById('btnPushToTalk');
-  const dot = document.getElementById('micWaveDot');
-
-  if (!SpeechRec) {
-    statusEl.textContent = 'Bu tarayıcı SpeechRecognition desteklemiyor.';
-    return;
-  }
-
-  stopRecognitionNow();
-  const rec = new SpeechRec();
-  rec.lang = 'en-US';
-  rec.continuous = false;
-  rec.interimResults = true;
-  rec.maxAlternatives = 5;
-
-  state.isListeningPtt = true;
-  state.recognition = rec;
-  btn.classList.add('listening');
-  btn.textContent = '🛑 DİNLENİYOR... (Kapatmak için Bas)';
-  dot.classList.add('listening');
-
-  rec.onstart = () => { statusEl.textContent = '🎙️ Dinleniyor... Kelimeyi söyleyin'; };
-  rec.onerror = (event) => {
-    stopRecognitionNow();
-    statusEl.textContent = event.error === 'no-speech'
-      ? 'Ses duyulmadı — tekrar BAS & KONUŞ yapın.'
-      : `Mikrofon uyarısı (${event.error}) — tekrar BAS & KONUŞ yapın.`;
-  };
-  rec.onresult = (event) => {
-    if (!state.gameActive || state.playMode !== 'student') return;
-    const collected = [];
-    for (let i = 0; i < event.results.length; i++) {
-      for (let j = 0; j < event.results[i].length; j++) {
-        const alt = event.results[i][j].transcript.trim().toLowerCase();
-        if (alt) collected.push(alt);
-      }
-    }
-    const joined = collected.join(' | ');
-    if (!joined) return;
-    heardEl.textContent = `Algılanan: "${joined}"`;
-
-    const allWords = joined.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
-    if (allWords.includes('pass') || allWords.includes('pas')) {
-      markAnswer('pass');
-      return;
-    }
-    const currentItem = state.deck[state.currentIndex];
-    if (!currentItem) return;
-    const target = String(currentItem.wordData.word || '').toLowerCase().replace(/[^a-z]/g, '');
-    if (target && allWords.includes(target)) {
-      markAnswer('correct');
-    }
-  };
-  rec.onend = () => {
-    if (state.isListeningPtt && state.gameActive && state.playMode === 'student') {
-      stopRecognitionNow();
-      statusEl.textContent = 'Algılama bitti — tekrar konuşmak için BAS & KONUŞ yapın';
-    }
-  };
-
-  try { rec.start(); } catch (e) {
-    stopRecognitionNow();
-    statusEl.textContent = 'Mikrofon açılamadı — tekrar BAS & KONUŞ yapın.';
-  }
-}
-
-function finishGame(reason) {
-  state.gameActive = false;
-  state.inPassRound = false;
-  state.answerRevealed = false;
-  state.passCancelledForCurrent = false;
-  clearInterval(state.timerInterval);
-  stopRecognitionNow();
-  playSfx('finish');
-
-  const correct = state.deck.filter(d => d.status === 'correct').length;
-  const wrong = state.deck.filter(d => d.status === 'wrong').length;
-  const pass = state.deck.filter(d => d.status === 'pass' || d.status === 'pending').length;
-
-  const studentName = document.getElementById('inputStudentName').value.trim();
-  const className = document.getElementById('inputClassName').value.trim();
-  const tournamentName = document.getElementById('inputTournamentName').value.trim() || 'Genel Turnuva';
-  const levelStr = state.selectedLevels.join(',');
-  const modeStr = state.timeMode === 'timer' ? 'Timer' : 'Rally';
-  const durationSec = state.timeMode === 'timer' ? state.remainingTime : state.elapsedTime;
-  const score = correct * 100 + (state.timeMode === 'timer' ? state.remainingTime * 2 : Math.max(0, 300 - state.elapsedTime));
-
-  document.getElementById('endTitle').textContent = reason === 'timeout' ? '⏰ Süre Doldu!' : '🏁 Oyun Tamamlandı';
-  document.getElementById('endSubtitle').textContent = `${studentName} ${className ? '(' + className + ')' : ''} • Seviye: ${levelStr} • Mod: ${modeStr}`;
-
-  document.getElementById('endSummaryGrid').innerHTML = `
-    <div class="sum-box"><strong style="color:var(--green);">${correct}</strong><span>Doğru</span></div>
-    <div class="sum-box"><strong style="color:var(--red);">${wrong}</strong><span>Yanlış</span></div>
-    <div class="sum-box"><strong style="color:var(--orange);">${pass}</strong><span>Pas</span></div>
-    <div class="sum-box"><strong style="color:var(--accent);">${durationSec} sn</strong><span>${state.timeMode === 'timer' ? 'Kalan Süre' : 'Bitirme Süresi'}</span></div>
-  `;
-
-  document.getElementById('reviewTableHead').innerHTML = `
-    <tr><th>Harf</th><th>Kural</th><th>Kelime</th><th>Türkçe Anlam</th><th>Durum</th></tr>
-  `;
-  const tbody = document.getElementById('reviewTableBody');
-  tbody.innerHTML = '';
-  state.deck.forEach(item => {
-    const st = item.status === 'correct' ? ['st-correct', 'Doğru']
-      : item.status === 'wrong' ? ['st-wrong', 'Yanlış']
-      : ['st-pass', 'Pas / Boş'];
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><strong>${item.letter}</strong></td>
-      <td>${item.ruleType}</td>
-      <td><strong>${item.wordData.word}</strong></td>
-      <td>${item.wordData.tr}</td>
-      <td><span class="status-dot ${st[0]}">${st[1]}</span></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  if (state.playMode === 'teacher' && state.isTournament) {
-    state.tournamentSession.push({ studentName, className, correct, wrong, pass, seconds: durationSec });
-  }
-  document.getElementById('btnNextTournamentStudent').classList.toggle('hidden', !(state.playMode === 'teacher' && state.isTournament));
-  document.getElementById('btnFinishTournament').classList.toggle('hidden', !(state.playMode === 'teacher' && state.isTournament));
-  document.getElementById('tournamentBoardBox').classList.add('hidden');
-
-  sendResultToSheets({
-    type: state.playMode === 'teacher' ? 'tournament' : 'leaderboard',
-    tournamentName: state.isTournament ? tournamentName : 'Tekli Oyun',
-    studentName,
-    className,
-    level: levelStr,
-    mode: modeStr,
-    correct,
-    wrong,
-    pass,
-    seconds: durationSec,
-    score
-  });
-
-  showScreen('endScreen');
-}
-
-/* ==================== MODÜL 2: KELİME OYUNU ==================== */
-function isCleanSingleWordForWg(wordStr) {
-  const clean = String(wordStr || '').trim().toLowerCase();
-  return /^[a-z]+$/.test(clean);
-}
-
-function buildWordGameDeck() {
-  const allowedLevels = state.selectedLevels.map(l => l.toUpperCase());
-  const posFilter = w => WG_ALLOWED_POS.includes(String(w.pos || '').toLowerCase().trim());
-
-  const levelPool = state.wordBank.filter(w =>
-    allowedLevels.includes(String(w.level || '').toUpperCase()) &&
-    posFilter(w) &&
-    isCleanSingleWordForWg(w.word)
-  );
-  const fallbackPool = FALLBACK_WORDS.filter(w =>
-    posFilter(w) && isCleanSingleWordForWg(w.word)
-  );
-
-  const usedWords = new Set();
-
-  return WG_LENGTH_LADDER.map((targetLen, idx) => {
-    const cleanWord = w => String(w.word || '').trim().toLowerCase();
-    let matches = levelPool.filter(w => cleanWord(w).length === targetLen && !usedWords.has(cleanWord(w)));
-
-    if (!matches.length) {
-      matches = fallbackPool.filter(w => cleanWord(w).length === targetLen && !usedWords.has(cleanWord(w)));
-    }
-    if (!matches.length) {
-      const anyLen = levelPool.filter(w => !usedWords.has(cleanWord(w)));
-      matches = anyLen.length ? anyLen : fallbackPool;
-    }
-
-    const chosen = matches[Math.floor(Math.random() * matches.length)];
-    const wordLower = cleanWord(chosen);
-    usedWords.add(wordLower);
-
-    const len = wordLower.length;
-    return {
-      index: idx,
-      targetLength: targetLen,
-      word: wordLower,
-      revealedIndices: new Set(),
-      maxPoints: len * 100,
-      currentPoints: len * 100,
-      earnedPoints: 0,
-      wordData: chosen,
-      revealedClueCount: 0,
-      status: 'pending'
-    };
-  });
-}
-
-function startWordGame() {
-  const studentName = document.getElementById('inputStudentName').value.trim();
-  if (!studentName) {
-    alert('Lütfen başlamadan önce Öğrenci / Oyuncu Adı girin.');
-    return;
-  }
-
-  playStartSound();
-  state.activeModule = 'wordgame';
-  document.body.classList.toggle('mobile-view', state.deviceMode === 'mobile');
-  state.wgDeck = buildWordGameDeck();
-  state.wgIndex = 0;
-  state.wgScore = 0;
-  state.wgTotalRevealedLetters = 0;
-  state.wgRemainingTime = state.wgTimerSeconds;
-  state.wgElapsedTime = 0;
-  state.wgInGuessWindow = false;
-  state.wgGuessRemaining = 15;
-  state.wgActive = true;
-
-  const className = document.getElementById('inputClassName').value.trim();
-  document.getElementById('wgHudPlayer').textContent = `${studentName}${className ? ' (' + className + ')' : ''}`;
-
-  showScreen('wordGameScreen');
-  updateWgHud();
-  renderWgQuestion();
-  startWgMainClock();
-}
-
-function startWgMainClock() {
-  clearInterval(state.wgMainInterval);
-  renderWgMainClock();
-  state.wgMainInterval = setInterval(() => {
-    if (!state.wgActive || state.wgInGuessWindow) return;
-    state.wgRemainingTime--;
-    state.wgElapsedTime++;
-    renderWgMainClock();
-    if (state.wgRemainingTime <= 0) finishWordGame('timeout');
-  }, 1000);
-}
-
-function renderWgMainClock() {
-  const sec = Math.max(0, state.wgRemainingTime);
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  const el = document.getElementById('wgHudTimer');
-  el.textContent = `${m}:${s}`;
-  el.classList.toggle('danger', sec <= 20);
-  el.classList.toggle('paused', state.wgInGuessWindow);
-}
-
-function updateWgHud() {
-  document.getElementById('wgHudQNum').textContent = Math.min(state.wgIndex + 1, state.wgDeck.length);
-  document.getElementById('wgHudScore').textContent = state.wgScore;
-  document.getElementById('wgHudCorrect').textContent = state.wgDeck.filter(d => d.status === 'correct').length;
-  document.getElementById('wgHudWrong').textContent = state.wgDeck.filter(d => d.status !== 'correct').length;
-}
-
-function renderWgQuestion() {
-  clearInterval(state.wgGuessInterval);
-  state.wgInGuessWindow = false;
-  state.wgGuessRemaining = 15;
-  stopRecognitionNow();
-
-  const item = state.wgDeck[state.wgIndex];
-  if (!item) {
-    finishWordGame('completed');
-    return;
-  }
-
-  const w = item.wordData;
-  document.getElementById('wgLengthBadge').textContent = `${item.word.length} LETTERS`;
-  document.getElementById('wgLevelPosBadge').textContent = `${w.level} • ${w.pos || 'Word'}`;
-  document.getElementById('wgWordValue').textContent = item.currentPoints;
-  document.getElementById('wgQuestionText').textContent = normalizeQuestionPrompt(w.questionPrompt, w.definition, w.tr);
-  document.getElementById('wgProgressText').textContent = `Word ${state.wgIndex + 1} of ${state.wgDeck.length}`;
-
-  document.getElementById('wgAnswerRevealBox').classList.add('hidden');
-  document.getElementById('wgNormalActions').classList.remove('hidden');
-  document.getElementById('wgGuessWindowBox').classList.add('hidden');
-  document.getElementById('wgGuessFeedback').textContent = '';
-  document.getElementById('wgGuessInput').value = '';
-  document.getElementById('wgTypingRow').classList.add('hidden');
-
-  const allOpened = item.revealedIndices.size >= item.word.length;
-  document.getElementById('btnWgGetLetter').disabled = allOpened;
-  document.getElementById('btnWgStopTimer').disabled = false;
-
-  renderWgTiles(item);
-  renderWgClues(item);
-  renderWgMainClock();
-}
-
-function renderWgTiles(item) {
-  const row = document.getElementById('wgTilesRow');
-  row.innerHTML = '';
-  item.word.split('').forEach((ch, idx) => {
-    const tile = document.createElement('div');
-    tile.className = 'letter-tile';
-    const isRevealed = item.revealedIndices.has(idx);
-    if (item.status === 'correct') {
-      tile.classList.add('solved');
-      tile.textContent = ch;
-    } else if (item.status === 'wrong') {
-      tile.classList.add('failed');
-      tile.textContent = ch;
-    } else if (isRevealed) {
-      tile.classList.add('revealed');
-      tile.textContent = ch;
-    } else {
-      tile.textContent = '_';
-    }
-    row.appendChild(tile);
-  });
-}
-
-function renderWgClues(item) {
-  const w = item.wordData;
-  const activeHints = state.hintOrder.filter(h => h.enabled);
-  const stack = document.getElementById('wgClueStack');
-  stack.innerHTML = '';
-
-  activeHints.slice(0, item.revealedClueCount).forEach(h => {
-    let text = '—';
-    if (h.id === 'synant') {
-      const parts = [];
-      if (w.synonyms) parts.push(`Synonym: ${w.synonyms}`);
-      if (w.antonyms) parts.push(`Antonym: ${w.antonyms}`);
-      text = parts.length ? parts.join(' | ') : '(No synonym/antonym recorded)';
-    } else if (h.id === 'definition') {
-      text = w.definition || '—';
-    } else if (h.id === 'tr') {
-      text = w.tr || '—';
-    }
-    const box = document.createElement('div');
-    box.className = 'clue-box';
-    box.innerHTML = `<small>${h.label}</small><p>${text}</p>`;
-    stack.appendChild(box);
-  });
-
-  document.getElementById('btnWgNextClue').classList.toggle('hidden', item.revealedClueCount >= activeHints.length);
-}
-
-function wgRevealNextClue() {
-  const item = state.wgDeck[state.wgIndex];
-  if (!item) return;
-  item.revealedClueCount++;
-  playSfx('check');
-  renderWgClues(item);
-}
-
-function wgGetLetter() {
-  if (!state.wgActive || state.wgInGuessWindow) return;
-  const item = state.wgDeck[state.wgIndex];
-  if (!item) return;
-
-  const hiddenIndices = [];
-  for (let i = 0; i < item.word.length; i++) {
-    if (!item.revealedIndices.has(i)) hiddenIndices.push(i);
-  }
-  if (!hiddenIndices.length) return;
-
-  const chosenIdx = hiddenIndices[Math.floor(Math.random() * hiddenIndices.length)];
-  item.revealedIndices.add(chosenIdx);
-  state.wgTotalRevealedLetters++;
-  item.currentPoints = Math.max(0, item.currentPoints - 100);
-
-  playSfx('letter');
-  document.getElementById('wgWordValue').textContent = item.currentPoints;
-  document.getElementById('btnWgGetLetter').disabled = item.revealedIndices.size >= item.word.length;
-  renderWgTiles(item);
-}
-
-function wgStopTimer() {
-  if (!state.wgActive || state.wgInGuessWindow) return;
-  playSfx('stop');
-  state.wgInGuessWindow = true;
-  state.wgGuessRemaining = 15;
-  renderWgMainClock();
-
-  document.getElementById('btnWgGetLetter').disabled = true;
-  document.getElementById('btnWgStopTimer').disabled = true;
-  document.getElementById('wgGuessWindowBox').classList.remove('hidden');
-  document.getElementById('wgGuessCountdown').textContent = '15s';
-  document.getElementById('wgGuessFeedback').textContent = '';
-  document.getElementById('wgHeardText').textContent = 'Heard: —';
-
-  const isTeacher = state.playMode === 'teacher';
-  document.getElementById('wgStudentGuessArea').classList.toggle('hidden', isTeacher);
-  document.getElementById('wgTeacherGuessArea').classList.toggle('hidden', !isTeacher);
-
-  if (!isTeacher) {
-    document.getElementById('wgMicState').textContent = 'Press Push to Talk to answer';
-    if (state.deviceMode !== 'mobile') {
-      document.getElementById('wgTypingRow').classList.remove('hidden');
-      setTimeout(() => document.getElementById('wgGuessInput').focus(), 50);
-    } else {
-      document.getElementById('wgTypingRow').classList.add('hidden');
-    }
-  }
-
-  clearInterval(state.wgGuessInterval);
-  state.wgGuessInterval = setInterval(() => {
-    if (!state.wgActive || !state.wgInGuessWindow) return;
-    state.wgGuessRemaining--;
-    document.getElementById('wgGuessCountdown').textContent = `${Math.max(0, state.wgGuessRemaining)}s`;
-    if (state.wgGuessRemaining <= 0) {
-      clearInterval(state.wgGuessInterval);
-      wgResolveCurrentWord(false);
-    }
-  }, 1000);
-}
-
-function toggleWgKeyboard() {
-  const row = document.getElementById('wgTypingRow');
-  const isHidden = row.classList.contains('hidden');
-  row.classList.toggle('hidden', !isHidden);
-  if (isHidden) setTimeout(() => document.getElementById('wgGuessInput').focus(), 50);
-}
-
-function submitWgTypedGuess() {
-  if (!state.wgActive || !state.wgInGuessWindow) return;
-  const input = document.getElementById('wgGuessInput');
-  const guess = String(input.value || '').trim().toLowerCase().replace(/[^a-z]/g, '');
-  if (!guess) return;
-
-  const item = state.wgDeck[state.wgIndex];
-  if (guess === item.word) {
-    wgResolveCurrentWord(true);
-  } else {
-    playSfx('wrong');
-    document.getElementById('wgGuessFeedback').style.color = 'var(--red)';
-    document.getElementById('wgGuessFeedback').textContent = `"${guess.toUpperCase()}" — Try again!`;
-    input.value = '';
-    input.focus();
-  }
-}
-
-function toggleWgPushToTalk() {
-  if (!state.wgActive || !state.wgInGuessWindow || state.playMode !== 'student') return;
-  if (state.isListeningPtt) {
-    stopRecognitionNow();
-    document.getElementById('wgMicState').textContent = 'Mic stopped — press Push to Talk';
-    return;
-  }
-  startWgPtt();
-}
-
-function startWgPtt() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const statusEl = document.getElementById('wgMicState');
-  const heardEl = document.getElementById('wgHeardText');
-  const btn = document.getElementById('btnWgPtt');
-  const dot = document.getElementById('wgMicDot');
-
-  if (!SpeechRec) {
-    statusEl.textContent = 'SpeechRecognition not supported.';
-    return;
-  }
-
-  stopRecognitionNow();
-  const rec = new SpeechRec();
-  rec.lang = 'en-US';
-  rec.continuous = false;
-  rec.interimResults = true;
-  rec.maxAlternatives = 5;
-
-  state.isListeningPtt = true;
-  state.recognition = rec;
-  btn.classList.add('listening');
-  btn.textContent = '🛑 LISTENING...';
-  dot.classList.add('listening');
-
-  rec.onstart = () => { statusEl.textContent = '🎙️ Listening... Say the word'; };
-  rec.onerror = (ev) => {
-    stopRecognitionNow();
-    statusEl.textContent = ev.error === 'no-speech'
-      ? 'No speech heard — press Push to Talk again'
-      : `Mic notice (${ev.error}) — press Push to Talk again`;
-  };
-  rec.onresult = (ev) => {
-    if (!state.wgActive || !state.wgInGuessWindow) return;
-    const collected = [];
-    for (let i = 0; i < ev.results.length; i++) {
-      for (let j = 0; j < ev.results[i].length; j++) {
-        const t = ev.results[i][j].transcript.trim().toLowerCase();
-        if (t) collected.push(t);
-      }
-    }
-    const joined = collected.join(' | ');
-    if (!joined) return;
-    heardEl.textContent = `Heard: "${joined}"`;
-
-    const words = joined.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
-    const item = state.wgDeck[state.wgIndex];
-    if (item && words.includes(item.word)) {
-      wgResolveCurrentWord(true);
-    } else {
-      document.getElementById('wgGuessFeedback').style.color = 'var(--orange)';
-      document.getElementById('wgGuessFeedback').textContent = 'Not a match yet — try again!';
-    }
-  };
-  rec.onend = () => {
-    if (state.isListeningPtt && state.wgActive && state.wgInGuessWindow) {
-      stopRecognitionNow();
-      statusEl.textContent = 'Press Push to Talk to try again';
-    }
-  };
-
-  try { rec.start(); } catch (e) {
-    stopRecognitionNow();
-    statusEl.textContent = 'Could not start mic — press Push to Talk';
-  }
-}
-
-function wgRevealTeacherAnswer() {
-  const item = state.wgDeck[state.wgIndex];
-  if (!item) return;
-  playSfx('check');
-  document.getElementById('wgAnswerRevealBox').classList.remove('hidden');
-  document.getElementById('wgRevealedWord').textContent = item.word.toUpperCase();
-  document.getElementById('wgRevealedTr').textContent = item.wordData.tr || '';
-}
-
-function wgResolveCurrentWord(isCorrect) {
-  if (!state.wgActive) return;
-  clearInterval(state.wgGuessInterval);
-  stopRecognitionNow();
-  state.wgInGuessWindow = false;
-
-  const item = state.wgDeck[state.wgIndex];
-  if (!item) return;
-
-  if (isCorrect) {
-    item.status = 'correct';
-    item.earnedPoints = item.currentPoints;
-    state.wgScore += item.earnedPoints;
-    playSfx('correct');
-    document.getElementById('wgGuessFeedback').style.color = 'var(--green)';
-    document.getElementById('wgGuessFeedback').textContent = `✓ Correct! +${item.earnedPoints} pts (${item.word.toUpperCase()})`;
-  } else {
-    item.status = 'wrong';
-    item.earnedPoints = 0;
-    playSfx('wrong');
-    document.getElementById('wgGuessFeedback').style.color = 'var(--red)';
-    document.getElementById('wgGuessFeedback').textContent = `✕ Time up / Wrong! Answer: ${item.word.toUpperCase()}`;
-  }
-
-  renderWgTiles(item);
-  updateWgHud();
-
-  setTimeout(() => {
-    if (!state.wgActive) return;
-    if (state.wgIndex + 1 < state.wgDeck.length) {
-      state.wgIndex++;
-      updateWgHud();
-      renderWgQuestion();
-    } else {
-      finishWordGame('completed');
-    }
-  }, 1050);
-}
-
-function finishWordGame(reason) {
-  state.wgActive = false;
-  state.wgInGuessWindow = false;
-  clearInterval(state.wgMainInterval);
-  clearInterval(state.wgGuessInterval);
-  stopRecognitionNow();
-  playSfx('finish');
-
-  const correct = state.wgDeck.filter(d => d.status === 'correct').length;
-  const wrong = state.wgDeck.filter(d => d.status !== 'correct').length;
-  const studentName = document.getElementById('inputStudentName').value.trim();
-  const className = document.getElementById('inputClassName').value.trim();
-  const levelStr = state.selectedLevels.join(',');
-  const remainingSec = Math.max(0, state.wgRemainingTime);
-  const elapsedSec = Math.max(1, state.wgElapsedTime);
-
-  document.getElementById('endTitle').textContent = reason === 'timeout' ? '⏰ Süre Doldu!' : '🏁 Kelime Oyunu Tamamlandı';
-  document.getElementById('endSubtitle').textContent = `${studentName} ${className ? '(' + className + ')' : ''} • Seviye: ${levelStr} • Puan: ${state.wgScore}`;
-
-  document.getElementById('endSummaryGrid').innerHTML = `
-    <div class="sum-box"><strong style="color:var(--accent);">${state.wgScore}</strong><span>Toplam Puan</span></div>
-    <div class="sum-box"><strong style="color:var(--green);">${correct}</strong><span>Doğru</span></div>
-    <div class="sum-box"><strong style="color:var(--red);">${wrong}</strong><span>Yanlış</span></div>
-    <div class="sum-box"><strong style="color:var(--orange);">${state.wgTotalRevealedLetters}</strong><span>Açılan Harf</span></div>
-  `;
-
-  document.getElementById('reviewTableHead').innerHTML = `
-    <tr><th>#</th><th>Harf</th><th>Kelime</th><th>Açık Harf</th><th>Puan</th><th>Durum</th></tr>
-  `;
-  const tbody = document.getElementById('reviewTableBody');
-  tbody.innerHTML = '';
-  state.wgDeck.forEach((item, idx) => {
-    const isOk = item.status === 'correct';
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${idx + 1}</td>
-      <td>${item.word.length}</td>
-      <td><strong>${item.word.toUpperCase()}</strong></td>
-      <td>${item.revealedIndices.size}</td>
-      <td><strong>${item.earnedPoints}</strong></td>
-      <td><span class="status-dot ${isOk ? 'st-correct' : 'st-wrong'}">${isOk ? 'Doğru' : 'Yanlış'}</span></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  document.getElementById('btnNextTournamentStudent').classList.add('hidden');
-  document.getElementById('btnFinishTournament').classList.add('hidden');
-  document.getElementById('tournamentBoardBox').classList.add('hidden');
-
-  sendResultToSheets({
-    type: 'wordgame_leaderboard',
-    studentName,
-    className,
-    level: levelStr,
-    seconds: elapsedSec,
-    correct,
-    wrong,
-    revealedLetters: state.wgTotalRevealedLetters,
-    remainingSeconds: remainingSec,
-    score: state.wgScore
-  });
-
-  showScreen('endScreen');
-}
-
-/* ==================== MODÜL 3: TABU ==================== */
-function setTabuPlayMode(mode) {
-  state.tabuPlayMode = mode;
-  document.getElementById('tabuModeTeam').classList.toggle('active', mode === 'team');
-  document.getElementById('tabuModeSolo').classList.toggle('active', mode === 'solo');
-  document.getElementById('tabuTeamNamesBox').classList.toggle('hidden', mode !== 'team');
-  document.getElementById('tabuSoloNameBox').classList.toggle('hidden', mode !== 'solo');
-}
-
-function adjustTabuTimer(delta) {
-  setTabuTimerSeconds(Math.min(300, Math.max(30, state.tabuDurationSec + delta)));
-}
-
-function setTabuTimerSeconds(sec) {
-  state.tabuDurationSec = Math.min(300, Math.max(30, sec));
-  updateTabuDialUI();
-}
-
-function updateTabuDialUI() {
-  document.getElementById('tabuDialSecondsText').textContent = state.tabuDurationSec;
-  updateRotaryVisual('pointerTabu', 'ticksTabu', state.tabuDurationSec, 30, 300);
-}
-
-function adjustTabuRounds(delta) {
-  state.tabuTotalRounds = Math.min(10, Math.max(3, state.tabuTotalRounds + delta));
-  updateTabuRoundLabels();
-}
-
-function adjustTabuSubRounds(delta) {
-  state.tabuSubRounds = Math.min(5, Math.max(0, state.tabuSubRounds + delta));
-  updateTabuRoundLabels();
-}
-
-function updateTabuRoundLabels() {
-  document.getElementById('tabuRoundsValue').textContent = `${state.tabuTotalRounds} Tur`;
-  document.getElementById('tabuSubRoundsValue').textContent = `${state.tabuSubRounds} Ara`;
-}
-
-function toggleTabuLevel(btn) {
-  const lvl = btn.dataset.tlvl;
-  const allBtns = [...document.querySelectorAll('#tabuLevelChips .chip')];
-  if (lvl === 'ALL') {
-    state.tabuLevels = ['A1', 'A2', 'B1', 'B2'];
-    allBtns.forEach(b => b.classList.toggle('active', b.dataset.tlvl === 'ALL'));
-  } else {
-    document.querySelector('#tabuLevelChips .chip[data-tlvl="ALL"]').classList.remove('active');
-    btn.classList.toggle('active');
-    const activeLvls = allBtns
-      .filter(b => b.classList.contains('active') && b.dataset.tlvl !== 'ALL')
-      .map(b => b.dataset.tlvl);
-    state.tabuLevels = activeLvls.length ? activeLvls : ['A1'];
-    if (!activeLvls.length) document.querySelector('#tabuLevelChips .chip[data-tlvl="A1"]').classList.add('active');
-  }
-}
-
-function isCleanTabooCandidate(wordStr) {
-  const clean = String(wordStr || '').trim().toLowerCase();
-  return /^[a-z]+$/.test(clean) && clean.length >= 2;
-}
-
-function sanitizeTabooToken(tok, targetLower) {
-  const clean = String(tok || '').trim().toLowerCase().replace(/[^a-z]/g, '');
-  if (!clean || clean.length < 2) return '';
-  if (clean === targetLower) return '';
-  if (clean.startsWith(targetLower) || targetLower.startsWith(clean)) return '';
-  return clean;
-}
-
-function buildTabooWordsForEntry(entry, allPool) {
-  const rawList = entry.taboo || entry.tabooWords || entry.forbiddenWords || entry.forbidden || entry.yasakli || [];
-  const lvl = String(entry.level || 'A1').toUpperCase();
-  const targetCount = (lvl === 'B1' || lvl === 'B2') ? 5 : 4;
-  const targetLower = String(entry.word || '').trim().toLowerCase();
-  const result = [];
-  const used = new Set([targetLower]);
-
-  const addToken = raw => {
-    if (!raw) return;
-    if (Array.isArray(raw)) {
-      raw.forEach(addToken);
-      return;
-    }
-    String(raw).split(/[,;/|]+/).forEach(part => {
-      if (result.length >= targetCount) return;
-      const tok = sanitizeTabooToken(part, targetLower);
-      if (tok && !used.has(tok)) {
-        used.add(tok);
-        result.push(tok.toUpperCase());
-      }
-    });
-  };
-
-  addToken(rawList);
-  addToken(entry.synonyms);
-  addToken(entry.antonyms);
-
-  const catLower = String(entry.category || entry.semanticCategory || '').trim().toLowerCase();
-  if (catLower) {
-    const sameCat = (allPool || state.wordBank).filter(w =>
-      String(w.category || w.semanticCategory || '').trim().toLowerCase() === catLower &&
-      String(w.word || '').trim().toLowerCase() !== targetLower
-    );
-    sameCat.sort(() => Math.random() - 0.5).forEach(w => addToken(w.word));
-    catLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).forEach(addToken);
-  }
-
-  const sameLevelPos = (allPool || state.wordBank).filter(w =>
-    String(w.level || '').toUpperCase() === lvl &&
-    String(w.pos || '').toLowerCase() === String(entry.pos || '').toLowerCase()
-  );
-  sameLevelPos.sort(() => Math.random() - 0.5).forEach(w => addToken(w.word));
-
-  FALLBACK_WORDS.forEach(w => addToken(w.word));
-  ['thing', 'action', 'place', 'event', 'idea', 'state', 'object', 'person', 'work', 'life', 'word', 'meaning'].forEach(addToken);
-
-  return result.slice(0, targetCount);
-}
-
-function getGuaranteedTabooList(cardOrItem) {
-  const existing = Array.isArray(cardOrItem?.forbidden) && cardOrItem.forbidden.length > 0
-    ? cardOrItem.forbidden
-    : [];
-  if (existing.length > 0) return existing;
-  return buildTabooWordsForEntry(cardOrItem || {}, state.wordBank);
-}
-
-function buildTabuCardPool() {
-  const allowedLevels = state.tabuLevels.map(l => l.toUpperCase());
-  const isNounOrVerb = w => TABU_ALLOWED_POS.includes(String(w.pos || '').toLowerCase().trim());
-
-  let pool = state.wordBank.filter(w =>
-    allowedLevels.includes(String(w.level || '').toUpperCase()) &&
-    isNounOrVerb(w) &&
-    isCleanTabooCandidate(w.word)
-  );
-
-  const fallbackNv = FALLBACK_WORDS.filter(w => isNounOrVerb(w) && isCleanTabooCandidate(w.word));
-  if (pool.length < 15) pool = [...pool, ...fallbackNv];
-
-  return [...pool].sort(() => Math.random() - 0.5).map(entry => {
-    const lvl = String(entry.level || 'A1').toUpperCase();
-    return {
-      word: String(entry.word || '').trim().toUpperCase(),
-      level: lvl,
-      pos: String(entry.pos || 'Noun').trim(),
-      synonyms: entry.synonyms || '',
-      antonyms: entry.antonyms || '',
-      category: entry.category || '',
-      forbidden: buildTabooWordsForEntry(entry, pool),
-      outcome: null
-    };
-  });
-}
-
-function startTabuGame() {
-  playStartSound();
-  state.activeModule = 'taboo';
-  document.body.classList.add('mobile-view');
-
-  state.tabuTeamA = (document.getElementById('inputTeamA').value || 'Team A').trim();
-  state.tabuTeamB = (document.getElementById('inputTeamB').value || 'Team B').trim();
-  state.tabuSoloName = (document.getElementById('inputSoloPlayer').value || 'Player').trim();
-
-  state.tabuCurrentRound = 1;
-  state.tabuCurrentSubRound = 1;
-  state.tabuTurnIndex = 0;
-  state.tabuActiveTeam = 'A';
-  state.tabuScoreA = 0;
-  state.tabuScoreB = 0;
-  state.tabuScoreSolo = 0;
-  state.tabuCorrectCount = 0;
-  state.tabuTabooCount = 0;
-  state.tabuPassCount = 0;
-  state.tabuTurnPassesUsed = 0;
-  state.tabuRemainingTime = state.tabuDurationSec;
-  state.tabuPaused = false;
-  state.tabuWaitingReady = true;
-  state.tabuActive = true;
-  state.tabuPlayedCards = [];
-  state.tabuCardPool = buildTabuCardPool();
-
-  showScreen('tabuGameScreen');
-  drawNextTabuCard();
-  enterTabuReadyState(true);
-  renderTabuHud();
-  startTabuTimer();
-}
-
-function enterTabuReadyState(isInitialStart = false) {
-  state.tabuWaitingReady = true;
-  state.tabuPaused = false;
-
-  const holderName = state.tabuPlayMode === 'team'
-    ? (state.tabuActiveTeam === 'A' ? state.tabuTeamA : state.tabuTeamB)
-    : state.tabuSoloName;
-
-  const subInfo = state.tabuSubRounds > 0 ? ` • Ara ${state.tabuCurrentSubRound}/${state.tabuSubRounds}` : '';
-  document.getElementById('tabuReadyBadge').textContent = isInitialStart ? 'OYUN BAŞLANGICI' : 'SIRA DEVİR';
-  document.getElementById('tabuReadyTitle').textContent = `${holderName} - Hazır mısın?`;
-  document.getElementById('tabuReadyDesc').textContent = state.tabuPlayMode === 'team'
-    ? `Sıra ${holderName} takımında! Kartları görmek ve süreyi başlatmak için butona bas.`
-    : `Yeni tur başlıyor! Kartları görmek ve süreyi başlatmak için butona bas.`;
-  document.getElementById('tabuReadyRoundPill').textContent = `Tur ${state.tabuCurrentRound}/${state.tabuTotalRounds}${subInfo}`;
-  document.getElementById('tabuReadyDurationPill').textContent = `${state.tabuDurationSec} sn`;
-
-  document.getElementById('tabuReadyScreen').classList.remove('hidden');
-  document.getElementById('tabuActivePlayArea').classList.add('hidden');
-}
-
-function confirmTabuReady() {
-  if (!state.tabuActive || !state.tabuWaitingReady) return;
-  playSfx('check');
-  state.tabuWaitingReady = false;
-  state.tabuRemainingTime = state.tabuDurationSec;
-  document.getElementById('tabuReadyScreen').classList.add('hidden');
-  document.getElementById('tabuActivePlayArea').classList.remove('hidden');
-  renderTabuHud();
-}
-
-function drawNextTabuCard() {
-  if (!state.tabuCardPool.length) state.tabuCardPool = buildTabuCardPool();
-  state.tabuCurrentCard = state.tabuCardPool.pop();
-  if (!state.tabuCurrentCard.forbidden || !state.tabuCurrentCard.forbidden.length) {
-    state.tabuCurrentCard.forbidden = buildTabooWordsForEntry(state.tabuCurrentCard, state.wordBank);
-  }
-  renderTabuCard(state.tabuCurrentCard);
-}
-
-function renderTabuCard(card) {
-  if (!card) return;
-  const cardEl = document.getElementById('tabuActiveCard');
-  cardEl.className = 'tabu-card';
-  const lvlKey = (card.level || 'A1').toLowerCase();
-  cardEl.classList.add(['a1', 'a2', 'b1', 'b2'].includes(lvlKey) ? `tabu-lvl-${lvlKey}` : 'tabu-lvl-a1');
-
-  document.getElementById('tabuCardLevel').textContent = `${card.level} • ${card.pos.toUpperCase()}`;
-  document.getElementById('tabuCardPts').textContent = 'TABU KARTI';
-  document.getElementById('tabuTargetWord').textContent = card.word;
-
-  const forbiddenWords = getGuaranteedTabooList(card);
-  card.forbidden = forbiddenWords;
-
-  const bodyEl = cardEl.querySelector('.tabu-card-body');
-  if (bodyEl) {
-    const itemsHtml = forbiddenWords
-      .map(w => `<li>${escapeHtml(w)}</li>`)
-      .join('');
-    bodyEl.innerHTML = `
-      <div class="tabu-forbidden-box">
-        <div class="tabu-forbidden-title">YASAKLI KELİMELER</div>
-        <ul class="tabu-forbidden-list">
-          ${itemsHtml}
-        </ul>
-      </div>
-    `;
-  }
-}
-
-function renderTabuHud() {
-  const activeHolder = state.tabuPlayMode === 'team'
-    ? (state.tabuActiveTeam === 'A' ? state.tabuTeamA : state.tabuTeamB)
-    : state.tabuSoloName;
-
-  const subInfo = state.tabuSubRounds > 0 ? ` • Ara ${state.tabuCurrentSubRound}/${state.tabuSubRounds}` : '';
-  document.getElementById('tabuTurnLabel').textContent = `Tur ${state.tabuCurrentRound}/${state.tabuTotalRounds}${subInfo} • ${activeHolder}`;
-
-  const leftPass = Math.max(0, 3 - state.tabuTurnPassesUsed);
-  document.getElementById('tabuPassLeftLabel').textContent = `Pas Hakkı: ${leftPass} / 3`;
-  document.getElementById('btnTabuPass').disabled = leftPass <= 0 || state.tabuPaused || state.tabuWaitingReady;
-  document.getElementById('btnTabuCorrect').disabled = state.tabuPaused || state.tabuWaitingReady;
-  document.getElementById('btnTabuTaboo').disabled = state.tabuPaused || state.tabuWaitingReady;
-
-  const strip = document.getElementById('tabuScoreStrip');
-  if (state.tabuPlayMode === 'team') {
-    strip.innerHTML = `
-      <div class="tabu-score-chip ${state.tabuActiveTeam === 'A' ? 'active-team' : ''}">
-        <span>${escapeHtml(state.tabuTeamA)}</span>
-        <strong style="color:var(--accent);">${state.tabuScoreA}</strong>
-      </div>
-      <div class="tabu-score-chip ${state.tabuActiveTeam === 'B' ? 'active-team' : ''}">
-        <span>${escapeHtml(state.tabuTeamB)}</span>
-        <strong style="color:var(--accent);">${state.tabuScoreB}</strong>
-      </div>
-    `;
-  } else {
-    strip.innerHTML = `
-      <div class="tabu-score-chip active-team">
-        <span>${escapeHtml(state.tabuSoloName)}</span>
-        <strong style="color:var(--accent);">${state.tabuScoreSolo} Puan</strong>
-      </div>
-    `;
-  }
-
-  renderTabuTimer();
-}
-
-function startTabuTimer() {
-  clearInterval(state.tabuInterval);
-  renderTabuTimer();
-  state.tabuInterval = setInterval(() => {
-    if (!state.tabuActive || state.tabuPaused || state.tabuWaitingReady) return;
-    state.tabuRemainingTime--;
-    renderTabuTimer();
-    if (state.tabuRemainingTime <= 0) handleTabuTurnTimeUp();
-  }, 1000);
-}
-
-function renderTabuTimer() {
-  const sec = Math.max(0, state.tabuRemainingTime);
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  const el = document.getElementById('tabuTimerDisplay');
-  el.textContent = `${m}:${s}`;
-  el.classList.toggle('danger', sec <= 15 && !state.tabuPaused && !state.tabuWaitingReady);
-  el.classList.toggle('paused', state.tabuPaused || state.tabuWaitingReady);
-}
-
-function toggleTabuPause() {
-  if (!state.tabuActive || state.tabuWaitingReady) return;
-  state.tabuPaused = !state.tabuPaused;
-  document.getElementById('tabuPauseBanner').classList.toggle('hidden', !state.tabuPaused);
-  document.getElementById('btnTabuPause').textContent = state.tabuPaused ? '▶ Devam Et' : '⏸️ Duraklat';
-  renderTabuHud();
-}
-
-function handleTabuAction(type) {
-  if (!state.tabuActive || state.tabuPaused || state.tabuWaitingReady || !state.tabuCurrentCard) return;
-
-  if (type === 'pass') {
-    if (state.tabuTurnPassesUsed >= 3) return;
-    state.tabuTurnPassesUsed++;
-    state.tabuPassCount++;
-    playSfx('pass');
-    recordPlayedTabuCard(state.tabuCurrentCard, 'pass');
-    drawNextTabuCard();
-    renderTabuHud();
-    return;
-  }
-
-  if (type === 'correct') {
-    state.tabuCorrectCount++;
-    if (state.tabuPlayMode === 'team') {
-      if (state.tabuActiveTeam === 'A') state.tabuScoreA += 1;
-      else state.tabuScoreB += 1;
-    } else {
-      state.tabuScoreSolo += 1;
-    }
-    playSfx('correct');
-    recordPlayedTabuCard(state.tabuCurrentCard, 'correct');
-    drawNextTabuCard();
-    renderTabuHud();
-    return;
-  }
-
-  if (type === 'taboo') {
-    state.tabuTabooCount++;
-    if (state.tabuPlayMode === 'team') {
-      if (state.tabuActiveTeam === 'A') state.tabuScoreA -= 1;
-      else state.tabuScoreB -= 1;
-    } else {
-      state.tabuScoreSolo -= 1;
-    }
-    playSfx('taboo');
-    recordPlayedTabuCard(state.tabuCurrentCard, 'taboo');
-    drawNextTabuCard();
-    renderTabuHud();
-  }
-}
-
-function recordPlayedTabuCard(card, outcome) {
-  state.tabuPlayedCards.push({
-    word: card.word,
-    level: card.level,
-    pos: card.pos,
-    forbidden: getGuaranteedTabooList(card),
-    outcome,
-    round: state.tabuCurrentRound,
-    holder: state.tabuPlayMode === 'team'
-      ? (state.tabuActiveTeam === 'A' ? state.tabuTeamA : state.tabuTeamB)
-      : state.tabuSoloName
-  });
-}
-
-function handleTabuTurnTimeUp() {
-  playSfx('stop');
-
-  const stepsPerRound = state.tabuPlayMode === 'team'
-    ? (2 * Math.max(1, state.tabuSubRounds))
-    : Math.max(1, state.tabuSubRounds);
-
-  state.tabuTurnIndex++;
-  if (state.tabuTurnIndex >= stepsPerRound) {
-    state.tabuTurnIndex = 0;
-    state.tabuCurrentRound++;
-  }
-
-  if (state.tabuCurrentRound > state.tabuTotalRounds) {
-    finishTabuGame();
-    return;
-  }
-
-  if (state.tabuSubRounds > 0) {
-    state.tabuCurrentSubRound = (state.tabuTurnIndex % state.tabuSubRounds) + 1;
-  }
-
-  if (state.tabuPlayMode === 'team') {
-    state.tabuActiveTeam = state.tabuActiveTeam === 'A' ? 'B' : 'A';
-  }
-
-  state.tabuTurnPassesUsed = 0;
-  state.tabuRemainingTime = state.tabuDurationSec;
-  state.tabuPaused = false;
-  document.getElementById('tabuPauseBanner').classList.add('hidden');
-  document.getElementById('btnTabuPause').textContent = '⏸️ Duraklat';
-
-  drawNextTabuCard();
-  enterTabuReadyState(false);
-  renderTabuHud();
-}
-
-function finishTabuGame() {
-  state.tabuActive = false;
-  state.tabuPaused = false;
-  state.tabuWaitingReady = false;
-  clearInterval(state.tabuInterval);
-  playSfx('finish');
-
-  const winnerNameEl = document.getElementById('tabuWinnerName');
-  const winnerScoreEl = document.getElementById('tabuWinnerScore');
-  const loserInfoEl = document.getElementById('tabuLoserInfo');
-
-  if (state.tabuPlayMode === 'team') {
-    if (state.tabuScoreA > state.tabuScoreB) {
-      winnerNameEl.textContent = `🏆 ${state.tabuTeamA}`;
-      winnerScoreEl.textContent = `${state.tabuScoreA} Puan`;
-      loserInfoEl.textContent = `${state.tabuTeamB}: ${state.tabuScoreB} Puan`;
-    } else if (state.tabuScoreB > state.tabuScoreA) {
-      winnerNameEl.textContent = `🏆 ${state.tabuTeamB}`;
-      winnerScoreEl.textContent = `${state.tabuScoreB} Puan`;
-      loserInfoEl.textContent = `${state.tabuTeamA}: ${state.tabuScoreA} Puan`;
-    } else {
-      winnerNameEl.textContent = `🤝 Berabere`;
-      winnerScoreEl.textContent = `${state.tabuScoreA} Puan`;
-      loserInfoEl.textContent = `${state.tabuTeamA}: ${state.tabuScoreA} • ${state.tabuTeamB}: ${state.tabuScoreB}`;
-    }
-  } else {
-    winnerNameEl.textContent = `🏆 ${state.tabuSoloName}`;
-    winnerScoreEl.textContent = `${state.tabuScoreSolo} Puan`;
-    loserInfoEl.textContent = `Doğru: ${state.tabuCorrectCount} • Tabu: ${state.tabuTabooCount} • Pas: ${state.tabuPassCount}`;
-  }
-
-  document.getElementById('tabuDetailsContent').innerHTML = `
-- Mod: <strong>${state.tabuPlayMode === 'team' ? 'Takımlı' : 'Bireysel'}</strong><br>
-- Tur / Ara Tur: <strong>${state.tabuTotalRounds} Tur / ${state.tabuSubRounds} Ara Tur</strong><br>
-- Tur Süresi: <strong>${state.tabuDurationSec} sn</strong><br>
-- Toplam Doğru: <strong style="color:var(--green);">${state.tabuCorrectCount}</strong> • Tabu: <strong style="color:var(--red);">${state.tabuTabooCount}</strong> • Pas: <strong style="color:var(--orange);">${state.tabuPassCount}</strong>
-  `;
-
-  document.getElementById('tabuDetailsCollapse').classList.add('hidden');
-  document.getElementById('tabuPlayedCountBtn').textContent = state.tabuPlayedCards.length;
-
-  launchConfetti();
-  showScreen('tabuEndScreen');
-}
-
-function toggleCollapsible(id) {
-  document.getElementById(id).classList.toggle('hidden');
-}
-
-function openTabuPlayedCardsScreen() {
-  const list = document.getElementById('tabuPlayedCardsList');
-  list.innerHTML = '';
-
-  if (!state.tabuPlayedCards.length) {
-    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:16px;">Henüz oynanmış kart bulunmuyor.</p>';
-    showScreen('tabuCardsArchiveScreen');
-    return;
-  }
-
-  state.tabuPlayedCards.forEach((item, idx) => {
-    const lvlKey = (item.level || 'A1').toLowerCase();
-    const lvlClass = ['a1', 'a2', 'b1', 'b2'].includes(lvlKey) ? `tabu-lvl-${lvlKey}` : 'tabu-lvl-a1';
-    const badge = item.outcome === 'correct'
-      ? '<span class="played-card-tag st-correct">✓ DOĞRU (+1)</span>'
-      : item.outcome === 'taboo'
-      ? '<span class="played-card-tag st-wrong">🚫 TABU (-1)</span>'
-      : '<span class="played-card-tag st-pass">↻ PAS (0)</span>';
-
-    const forbiddenWords = getGuaranteedTabooList(item);
-    const itemsHtml = forbiddenWords
-      .map(w => `<li>${escapeHtml(w)}</li>`)
-      .join('');
-
-    const wrap = document.createElement('div');
-    wrap.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        ${badge}
-        <small style="color:var(--muted);font-weight:700;">#${idx + 1} • ${escapeHtml(item.holder)}</small>
-      </div>
-      <div class="tabu-card ${lvlClass}">
-        <div class="tabu-card-head">
-          <span>${item.level} • ${item.pos.toUpperCase()}</span>
-          <span>TUR ${item.round}</span>
-        </div>
-        <div class="tabu-main-word-banner">
-          <div class="tabu-target-word">${escapeHtml(item.word)}</div>
-        </div>
-        <div class="tabu-card-body">
-          <div class="tabu-forbidden-box">
-            <div class="tabu-forbidden-title">YASAKLI KELİMELER</div>
-            <ul class="tabu-forbidden-list">
-              ${itemsHtml}
-            </ul>
-          </div>
-        </div>
-      </div>
-    `;
-    list.appendChild(wrap);
-  });
-
-  showScreen('tabuCardsArchiveScreen');
-}
-
-function launchConfetti() {
-  const colors = ['#22c55e', '#38bdf8', '#facc15', '#ef4444', '#a855f7'];
-  for (let i = 0; i < 42; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti-piece';
-    piece.style.left = `${Math.random() * 100}vw`;
-    piece.style.background = colors[i % colors.length];
-    piece.style.animationDelay = `${Math.random() * 0.65}s`;
-    piece.style.animationDuration = `${2.1 + Math.random() * 1.2}s`;
-    document.body.appendChild(piece);
-    setTimeout(() => piece.remove(), 3600);
-  }
-}
-
-/* ==================== OYUN İÇİ DİŞLİ (⚙️) AYARLAR MODALI ==================== */
-function openGearModal() {
-  syncGearModalUI();
-  document.getElementById('gearModalBackdrop').classList.remove('hidden');
-}
-
-function closeGearModal() {
-  document.getElementById('gearModalBackdrop').classList.add('hidden');
-}
-
-function adjustActiveModuleTimer(delta) {
-  if (state.activeModule === 'taboo') adjustTabuTimer(delta);
-  else if (state.activeModule === 'wordgame') adjustWgTimer(delta);
-  else adjustTimer(delta);
-  syncGearModalUI();
-}
-
-function syncGearModalUI() {
-  const btn = document.getElementById('modalSoundBtn');
-  if (btn) {
-    btn.textContent = state.soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
-    btn.classList.toggle('active', state.soundEnabled);
-  }
-
-  const isTabu = state.activeModule === 'taboo';
-  document.getElementById('gearViewSection').classList.toggle('hidden', isTabu);
-
-  let currentSec = state.timerSeconds;
-  let min = 30;
-  let max = 300;
-  if (state.activeModule === 'wordgame') {
-    currentSec = state.wgTimerSeconds;
-    min = 60;
-    max = 480;
-  } else if (state.activeModule === 'taboo') {
-    currentSec = state.tabuDurationSec;
-  }
-
-  document.getElementById('modalDialSecondsText').textContent = currentSec;
-  updateRotaryVisual('pointerModal', 'ticksModal', currentSec, min, max);
-}
-
-function escapeHtml(str) {
-  return String(str || '').replace(/[&<>"']/g, m => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[m]));
-}
-
-/* ==================== ORTAK SKOR, LİDERLİK VE NAVİGASYON ==================== */
-async function sendResultToSheets(payload) {
-  const badge = document.getElementById('saveStatusText');
-  badge.textContent = 'Skor kaydediliyor...';
-  try {
-    await fetch(state.apiUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    badge.textContent = '✓ Skor kaydedildi';
-  } catch (e) {
-    badge.textContent = 'Kayıt hatası';
-  }
-}
-
-function nextTournamentStudent() {
-  document.getElementById('inputStudentName').value = '';
-  showScreen('setupScreen');
-  document.getElementById('inputStudentName').focus();
-}
-
-function showTournamentScoreboard() {
-  const box = document.getElementById('tournamentBoardBox');
-  const tbody = document.getElementById('tournamentTableBody');
-  tbody.innerHTML = '';
-
-  const sorted = [...state.tournamentSession].sort((a, b) =>
-    b.correct - a.correct || (state.timeMode === 'timer' ? b.seconds - a.seconds : a.seconds - b.seconds)
-  );
-
-  sorted.forEach((row, i) => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><strong>${i + 1}</strong></td>
-      <td><strong>${row.studentName}</strong></td>
-      <td>${row.className || '—'}</td>
-      <td style="color:var(--green);font-weight:800;">${row.correct}</td>
-      <td style="color:var(--red);">${row.wrong}</td>
-      <td style="color:var(--orange);">${row.pass}</td>
-      <td>${row.seconds} sn</td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  box.classList.remove('hidden');
-}
-
-function restartSameSettings() {
-  startSelectedGame();
-}
-
-function goHome() {
-  state.gameActive = false;
-  state.wgActive = false;
-  state.wgInGuessWindow = false;
-  state.tabuActive = false;
-  state.tabuPaused = false;
-  state.tabuWaitingReady = false;
-  state.answerRevealed = false;
-  state.passCancelledForCurrent = false;
-  clearInterval(state.timerInterval);
-  clearInterval(state.wgMainInterval);
-  clearInterval(state.wgGuessInterval);
-  clearInterval(state.tabuInterval);
-  stopRecognitionNow();
-  closeGearModal();
-  selectModule(state.activeModule || 'passaparola');
-  showScreen('setupScreen');
-}
-
-async function openLeaderboard(boardType) {
-  showScreen('leaderboardView');
-  const isWg = boardType === 'wordgame';
-  document.getElementById('btnLbPassaparola').classList.toggle('active', !isWg);
-  document.getElementById('btnLbWordGame').classList.toggle('active', isWg);
-
-  const thead = document.getElementById('leaderboardTableHead');
-  const tbody = document.getElementById('leaderboardTableBody');
-
-  if (isWg) {
-    thead.innerHTML = `<tr><th>#</th><th>Öğrenci</th><th>Sınıf</th><th>Seviye</th><th>Doğru</th><th>Açık Harf</th><th>Kalan Sn</th><th>Puan</th></tr>`;
-  } else {
-    thead.innerHTML = `<tr><th>#</th><th>Öğrenci</th><th>Sınıf</th><th>Seviye</th><th>Mod</th><th>Doğru</th><th>Süre</th><th>Puan</th></tr>`;
-  }
-
-  tbody.innerHTML = '<tr><td colspan="8">Yükleniyor...</td></tr>';
-
-  try {
-    const action = isWg ? 'wordgame_leaderboard' : 'leaderboard';
-    const res = await fetch(`${state.apiUrl}?action=${action}`);
-    const data = await res.json();
-    if (data.status === 'ok' && Array.isArray(data.leaderboard) && data.leaderboard.length) {
-      tbody.innerHTML = '';
-      data.leaderboard.forEach((r, i) => {
-        const tr = document.createElement('tr');
-        if (isWg) {
-          tr.innerHTML = `
-            <td><strong>${i + 1}</strong></td>
-            <td><strong>${r.studentName}</strong></td>
-            <td>${r.className || '—'}</td>
-            <td>${r.level}</td>
-            <td style="color:var(--green);font-weight:800;">${r.correct}</td>
-            <td>${r.revealedLetters ?? 0}</td>
-            <td>${r.remainingSeconds ?? 0} sn</td>
-            <td><strong>${r.score}</strong></td>
-          `;
-        } else {
-          tr.innerHTML = `
-            <td><strong>${i + 1}</strong></td>
-            <td><strong>${r.studentName}</strong></td>
-            <td>${r.className || '—'}</td>
-            <td>${r.level}</td>
-            <td>${r.mode}</td>
-            <td style="color:var(--green);font-weight:800;">${r.correct}</td>
-            <td>${r.seconds} sn</td>
-            <td><strong>${r.score}</strong></td>
-          `;
-        }
-        tbody.appendChild(tr);
-      });
-    } else {
-      tbody.innerHTML = '<tr><td colspan="8">Henüz leaderboard kaydı bulunmuyor.</td></tr>';
-    }
-  } catch (e) {
-    tbody.innerHTML = '<tr><td colspan="8">Leaderboard yüklenemedi.</td></tr>';
-  }
-}
-
-function showScreen(id) {
-  [
-    'setupScreen',
-    'gameScreen',
-    'wordGameScreen',
-    'tabuGameScreen',
-    'tabuEndScreen',
-    'tabuCardsArchiveScreen',
-    'passPromptScreen',
-    'endScreen',
-    'leaderboardView'
-  ].forEach(s => {
-    document.getElementById(s).classList.toggle('hidden', s !== id);
-  });
-  updateTopbarForScreen(id);
-}
-</script>
 </body>
 </html>
